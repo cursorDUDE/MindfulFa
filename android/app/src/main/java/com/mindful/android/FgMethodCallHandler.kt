@@ -103,7 +103,7 @@ class FgMethodCallHandler(
             // ==============================================================================================================
 
             "updateLocale" -> {
-                updateLocale(call.arguments() ?: "en")
+                updateLocale(call.arguments() ?: "fa")
                 result.success(true)
             }
 

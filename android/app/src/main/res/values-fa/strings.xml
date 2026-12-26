@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name" tools:ignore="ExtraTranslation">مایندفول</string>
+    <string name="accessibility_description">برنامه مایندفول از سرویس دسترسی‌پذیری برای مسدودسازی وب‌سایت‌ها و ویدیوهای کوتاه در برنامه‌ها استفاده می‌کند. این سرویس نشانی‌ها و محتوا را با فهرست مسدودی‌های شما تطبیق می‌دهد تا به حفظ تمرکزتان کمک کند.\n\n⚠️ توجه: حریم خصوصی شما اولویت ماست. مایندفول ۱۰۰٪ امن است و کاملاً آفلاین کار می‌کند. هیچ داده شخصی جمع‌آوری یا ذخیره نمی‌شود.</string>
+    <string name="admin_description">مایندفول هیچ داده کاربری جمع‌آوری، ذخیره یا ارسال نمی‌کند. به عنوان یک نرم‌افزار آزاد و متن‌باز (FOSS)، می‌توانید کد منبع آن را بررسی و ویرایش کنید. دسترسی مدیر دستگاه صرفاً برای عملکردهای ضروری سیستم و محافظت از محدودیت‌ها بدون به خطر انداختن حریم خصوصی شما مورد نیاز است.</string>
+    <string name="toast_enable_notification">لطفاً اعلان‌ها را فعال کنید</string>
+    <string name="toast_blocked_content">محتوا مسدود شد! در حال بازگشت</string>
+    <string name="toast_redirecting">در حال فیلتر نتایج جست‌وجو</string>
+    <string name="toast_dnd_utilized_by_feature" formatted="true">«%s» در حال حاضر از حالت مزاحم نشوید استفاده می‌کند.</string>
+    <string name="service_running_notification_title">مایندفول در حال اجراست</string>
+    <string name="shortcut_focus_mode_label">حالت تمرکز</string>
+    <string name="shortcut_focus_mode_description">شروع سریع جلسه تمرکز با پروفایل‌های دلخواه.</string>
+    <string name="shortcut_upcoming_notifications_label">اعلان‌های دسته‌بندی‌شده</string>
+    <string name="shortcut_upcoming_notifications_description">مشاهده اعلان‌های دسته‌بندی‌شده پیش‌رو.</string>
+    <string name="shortcut_parental_controls_label">کنترل والدین</string>
+    <string name="shortcut_parental_controls_description">مدیریت کنترل والدین و تنظیمات امنیتی.</string>
+    <string name="focus_quick_tile_status_active">فعال</string>
+    <string name="usage_widget_description">نمایش روزانه میزان زمان صفحه و مصرف اینترنت شما</string>
+    <string name="widget_screen_time_label">زمان صفحه</string>
+    <string name="widget_mobile_data_label">همراه</string>
+    <string name="widget_wifi_data_label">وای‌فای</string>
+    <string name="widget_aggregated_usage_label">مصرف کل</string>
+    <string name="internet_blocker_running_notification_info">مایندفول در حال مدیریت دسترسی اینترنت برنامه‌ها برای حفظ تمرکز شماست.</string>
+    <string name="app_blocker_running_notification_info">مایندفول در حال پایش استفاده از برنامه‌ها برای کمک به تمرکز و مدیریت عادت‌های دیجیتال شماست.</string>
+    <string name="overlay_permission_denied_notification_title">مجوز رد شد</string>
+    <string name="overlay_permission_denied_notification_info">لطفاً با لمس این اعلان، مجوز نمایش روی سایر برنامه‌ها را به مایندفول بدهید. در صفحه بعدی، مایندفول را پیدا کرده و گزینه مجاز را فعال کنید.</string>
+    <string name="app_paused_reason_focus_session">وقت تمرکز است! این برنامه متوقف شده تا در مسیر هدفتان بمانید و بیشترین بهره را از جلسه ببرید.</string>
+    <string name="app_paused_reason_bedtime">وقت خواب است! این برنامه برای امشب متوقف شده تا با آرامش بیشتری به خواب بروید.</string>
+    <string name="app_paused_reason_launch_count_out">به حداکثر تعداد دفعات مجاز باز کردن این برنامه در امروز رسیده‌اید. وقت آن است کمی فاصله بگیرید و روی اولویت‌هایتان تمرکز کنید.</string>
+    <string name="app_paused_reason_app_timer_left">مدتی است از این برنامه استفاده می‌کنید. بیایید کمی از صفحه فاصله بگیریم و به کاری پربازده بپردازیم.</string>
+    <string name="app_paused_reason_app_timer_out">سقف مصرف روزانه این برنامه به پایان رسیده است. از این فرصت برای افزایش بهره‌وری خود استفاده کنید.</string>
+    <string name="app_paused_reason_app_active_period_over">دسترسی به این برنامه متوقف شده زیرا خارج از بازه زمانی مجاز تعیین‌شده است. این زمان را به کارهای مهم‌تر اختصاص دهید و در ساعات مجاز برگردید.</string>
+    <string name="app_paused_reason_group_timer_left" formatted="true">مدتی است از برنامه‌های گروه «%s» استفاده می‌کنید. وقت آن است کمی مکث کنید و روی کارهایتان تمرکز نمایید.</string>
+    <string name="app_paused_reason_group_timer_out" formatted="true">به سقف زمانی روزانه گروه «%s» رسیده‌اید. کمی استراحت کنید و تمرکزتان را بازیابی نمایید.</string>
+    <string name="app_paused_reason_group_active_period_over" formatted="true">برنامه‌های گروه «%s» اکنون متوقف شده‌اند زیرا خارج از بازه مجاز هستند. از این فرصت برای استراحت یا رسیدگی به کارهایتان استفاده کنید.</string>
+
+    <string name="app_paused_restriction_focus_mode">حالت تمرکز</string>
+    <string name="app_paused_restriction_bedtime_mode">حالت خواب</string>
+    <string name="app_paused_restriction_launch_count">سقف دفعات اجرا</string>
+    <string name="app_paused_restriction_app_timer">محدودیت زمانی برنامه</string>
+    <string name="app_paused_restriction_app_active_period">بازه مجاز برنامه</string>
+    <string name="app_paused_restriction_group_timer">محدودیت زمانی گروه</string>
+    <string name="app_paused_restriction_group_active_period">بازه مجاز گروه</string>
+
+    <string name="app_paused_overlay_button_emergency">اضطراری</string>
+    <string name="app_paused_overlay_label_spent_today">مصرف امروز</string>
+    <string name="app_paused_overlay_label_left_today">باقی‌مانده امروز</string>
+    <string name="app_paused_overlay_ask_need_more_time">چند دقیقه بیشتر نیاز دارید؟</string>
+    <string name="app_paused_overlay_button_two_minutes">۲ دقیقه</string>
+    <string name="app_paused_overlay_button_five_minutes">۵ دقیقه</string>
+    <string name="app_paused_overlay_button_ten_minutes">۱۰ دقیقه</string>
+    <string name="app_paused_overlay_button_twenty_minutes">۲۰ دقیقه</string>
+    <string name="app_paused_overlay_button_close_app" formatted="true">بستن %s</string>
+
+    <string name="app_screen_time_usage_info" formatted="true">مدت استفاده: %s</string>
+
+    <string name="bedtime_upcoming_notification_info">حالت خواب تا ۳۰ دقیقه دیگر شروع می‌شود. از این فرصت برای جمع‌بندی کارها و آماده‌شدن برای شروعی پرانرژی در فردا استفاده کنید.</string>
+    <string name="bedtime_started_notification_info">وقت آرامش است. برنامه خواب شروع شده تا به شما برای داشتن خوابی عمیق و راحت کمک کند.</string>
+    <string name="bedtime_ended_notification_info">صبح بخیر! برنامه خواب به پایان رسید؛ آماده شروعی پرانرژی و سرحال باشید.</string>
+    <string name="emergency_pause_notification_title">توقف اضطراری</string>
+    <string name="emergency_pause_notification_info" formatted="true">مسدودکننده برنامه‌ها پس از %s دوباره فعال می‌شود</string>
+    <string name="emergency_pause_ended_notification_info">زمان توقف اضطراری تمام شد و مسدودکننده برنامه‌ها دوباره فعال است. تمرکزتان را حفظ کنید!</string>
+    <string name="focus_session_notification_title">جلسه تمرکز</string>
+    <string name="focus_session_notification_info" formatted="true">جلسه تمرکز تا %s دیگر به پایان می‌رسد</string>
+    <string name="focus_session_infinite_notification_info" formatted="true">مدت تمرکز شما: %s</string>
+    <string name="focus_session_success_notification_info">تبریک! جلسه تمرکز خود را با موفقیت به پایان رساندید. آفرین به این اراده و پیگیری، همین‌طور ادامه دهید!</string>
+    <string name="focus_session_giveup_notification_info">این بار متوقفش کردید! نگران نباشید، دفعه بعد بهتر عمل می‌کنید. هر تلاشی ارزشمند است — ادامه دهید.</string>
+
+    <string name="notification_schedule_batch_title">اعلان‌های خوانده‌نشده</string>
+    <string name="notification_schedule_batch_summery" formatted="true">در نبود شما %d اعلان خوانده‌نشده دریافت شده است. این اعلان‌ها پس از ۲۴ ساعت خوانده‌شده علامت‌گذاری می‌شوند.</string>
+</resources>
