@@ -10,10 +10,9 @@
 
 import 'package:flutter/material.dart';
 
-class RoundedContainer extends StatelessWidget {
-  /// A decorated container with the provided properties
-  ///
-  /// If [onPressed] is not null then it build a inkwell widget, otherwise build a normal container with the decorations
+class RoundedContainer extends StatefulWidget {
+  /// A Liquid Glass–styled decorated container with specular rim border and
+  /// tactile press micro-interaction when [onPressed] is provided.
   const RoundedContainer({
     super.key,
     this.height,
@@ -22,7 +21,7 @@ class RoundedContainer extends StatelessWidget {
     this.borderRadius,
     this.child,
     this.onPressed,
-    this.circularRadius = 18,
+    this.circularRadius = 20,
     this.margin = EdgeInsets.zero,
     this.padding = EdgeInsets.zero,
     this.alignment = Alignment.center,
@@ -32,58 +31,112 @@ class RoundedContainer extends StatelessWidget {
   final double? width;
   final Color? color;
   final double circularRadius;
-  final BorderRadius? borderRadius;
-  final EdgeInsets margin;
-  final EdgeInsets padding;
+  final BorderRadiusGeometry? borderRadius;
+  final EdgeInsetsGeometry margin;
+  final EdgeInsetsGeometry padding;
   final Widget? child;
   final VoidCallback? onPressed;
   final AlignmentGeometry alignment;
 
   @override
+  State<RoundedContainer> createState() => _RoundedContainerState();
+}
+
+class _RoundedContainerState extends State<RoundedContainer> {
+  bool _isPressed = false;
+
+  @override
   Widget build(BuildContext context) {
-    final bgColor = color ?? Theme.of(context).colorScheme.surfaceContainer;
-    final radius = borderRadius ?? BorderRadius.circular(circularRadius);
-    return onPressed == null
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
+    final radius = widget.borderRadius ??
+        BorderRadius.circular(widget.circularRadius);
+    final resolvedRadius = radius.resolve(Directionality.of(context));
 
-        /// Static container
-        ? Container(
-            width: width,
-            height: height,
-            margin: margin,
-            padding: padding,
-            alignment: alignment,
-            decoration: BoxDecoration(
-              color: bgColor,
-              borderRadius: radius,
-            ),
-            child: child,
-          )
+    final bgColor = widget.color ??
+        (isDark
+            ? cs.surfaceContainerHigh.withValues(alpha: 0.72)
+            : cs.surfaceContainerLow.withValues(alpha: 0.88));
 
-        /// Interactive container
-        : Container(
-            height: height,
-            width: width,
-            margin: margin,
-            child: Material(
-              color: bgColor,
-              elevation: 0,
-              shape: RoundedRectangleBorder(
-                borderRadius: radius,
-              ),
-              child: InkWell(
-                onTap: onPressed,
-                splashFactory: InkSparkle.splashFactory,
-                splashColor: Theme.of(context).colorScheme.secondaryContainer,
-                borderRadius: radius,
-                child: Padding(
-                  padding: padding,
-                  child: Align(
-                    alignment: alignment,
-                    child: child,
-                  ),
-                ),
+    final specularBorderColor = isDark
+        ? Colors.white.withValues(alpha: 0.085)
+        : Colors.white.withValues(alpha: 0.82);
+
+    final subtleShadow = isDark
+        ? <BoxShadow>[]
+        : <BoxShadow>[
+            BoxShadow(
+              color: cs.shadow.withValues(alpha: 0.04),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ];
+
+    if (widget.onPressed == null) {
+      return Container(
+        width: widget.width,
+        height: widget.height,
+        margin: widget.margin,
+        padding: widget.padding,
+        alignment: widget.alignment,
+        decoration: BoxDecoration(
+          color: bgColor,
+          borderRadius: resolvedRadius,
+          border: Border.all(
+            color: specularBorderColor,
+            width: 0.9,
+          ),
+          boxShadow: subtleShadow,
+        ),
+        child: widget.child,
+      );
+    }
+
+    return AnimatedScale(
+      scale: _isPressed ? 0.985 : 1.0,
+      duration: const Duration(milliseconds: 140),
+      curve: Curves.easeOutCubic,
+      child: Container(
+        height: widget.height,
+        width: widget.width,
+        margin: widget.margin,
+        decoration: BoxDecoration(
+          borderRadius: resolvedRadius,
+          boxShadow: subtleShadow,
+        ),
+        child: Material(
+          color: bgColor,
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: resolvedRadius,
+            side: BorderSide(
+              color: specularBorderColor,
+              width: 0.9,
+            ),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: widget.onPressed,
+            onHighlightChanged: (v) {
+              if (_isPressed != v && mounted) {
+                setState(() => _isPressed = v);
+              }
+            },
+            splashFactory: InkSparkle.splashFactory,
+            splashColor: cs.primary.withValues(alpha: 0.12),
+            highlightColor: cs.primary.withValues(alpha: 0.05),
+            borderRadius: resolvedRadius,
+            child: Padding(
+              padding: widget.padding,
+              child: Align(
+                alignment: widget.alignment,
+                child: widget.child,
               ),
             ),
-          );
+          ),
+        ),
+      ),
+    );
   }
 }

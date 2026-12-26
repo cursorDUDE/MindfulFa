@@ -32,7 +32,9 @@ Future<String?> showWebsiteInputDialog({
         dialogIcon: FluentIcons.globe_search_20_filled,
         fieldIcon: FluentIcons.globe_20_regular,
         title: context.locale.add_website_dialog_title,
-        fieldLabel: "Url",
+        fieldLabel: Localizations.localeOf(context).languageCode == 'fa'
+            ? "نشانی وب‌سایت"
+            : "Url",
         hintText: "example.com",
         helperText:
             "${context.locale.add_website_dialog_info}\n\n${context.locale.add_website_dialog_nsfw_warning}",
@@ -89,7 +91,9 @@ Future<String?> showGroupNameInputDialog({
         fieldIcon: FluentIcons.tab_desktop_bottom_20_regular,
         title: context.locale.restriction_group_name_tile_title,
         fieldLabel: context.locale.restriction_group_name_tile_title,
-        hintText: "Social Media, Entertainment, Games, etc",
+        hintText: Localizations.localeOf(context).languageCode == 'fa'
+            ? "شبکه‌های اجتماعی، سرگرمی، بازی‌ها و غیره"
+            : "Social Media, Entertainment, Games, etc",
         helperText: context.locale.restriction_group_name_picker_dialog_info,
         negativeBtnLabel: context.locale.dialog_button_cancel,
         positiveBtnLabel: context.locale.dialog_button_set,
@@ -114,7 +118,9 @@ Future<String?> showNotificationScheduleNameDialog({
         fieldIcon: FluentIcons.alert_snooze_20_regular,
         title: context.locale.new_schedule_fab_button,
         fieldLabel: context.locale.new_schedule_dialog_field_label,
-        hintText: "Morning, Noon, Work, etc",
+        hintText: Localizations.localeOf(context).languageCode == 'fa'
+            ? "صبح، ظهر، ساعت کاری و غیره"
+            : "Morning, Noon, Work, etc",
         helperText: context.locale.new_schedule_dialog_info,
         negativeBtnLabel: context.locale.dialog_button_cancel,
         positiveBtnLabel: context.locale.create_button,
@@ -142,7 +148,9 @@ Future<String?> showFocusReflectionDialog({
         maxLines: 10,
         title: context.locale.active_session_reflection_dialog_title,
         fieldLabel: "",
-        hintText: "Write your goal or accomplishments...",
+        hintText: Localizations.localeOf(context).languageCode == 'fa'
+            ? "هدف یا دستاوردهایتان را بنویسید..."
+            : "Write your goal or accomplishments...",
         helperText:
             "${context.locale.active_session_reflection_dialog_info}\n\n${context.locale.active_session_reflection_dialog_tip}",
         negativeBtnLabel: context.locale.onboarding_skip_btn_label,

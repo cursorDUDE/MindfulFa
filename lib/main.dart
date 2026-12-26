@@ -12,6 +12,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mindful/core/services/bg_executor_service.dart';
 import 'package:mindful/core/services/crash_log_service.dart';
 import 'package:mindful/core/services/drift_db_service.dart';
@@ -28,6 +29,11 @@ Future<void> initBgExecutorService() async {
 /// Flutter main app
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  /// Pre-warm Liquid Glass shaders gracefully
+  try {
+    await LiquidGlassWidgets.initialize(enablePerformanceMonitor: false);
+  } catch (_) {}
 
   /// Initialize method channel and drift Database
   await MethodChannelService.instance.init();

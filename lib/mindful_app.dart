@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mindful/config/navigation/app_routes.dart';
 import 'package:mindful/config/app_themes.dart';
 import 'package:mindful/config/navigation/app_routes_observer.dart';
@@ -46,46 +47,51 @@ class MindfulApp extends ConsumerWidget {
         WidgetsBinding.instance.addPostFrameCallback(
           (timeStamp) => SystemChrome.setSystemUIOverlayStyle(
             const SystemUiOverlayStyle(
-              systemNavigationBarContrastEnforced: true,
+              statusBarColor: Colors.transparent,
+              systemNavigationBarContrastEnforced: false,
               systemNavigationBarDividerColor: Colors.transparent,
               systemNavigationBarColor: Colors.transparent,
             ),
           ),
         );
 
-        return MaterialApp(
-          debugShowCheckedModeBanner: false,
+        return LiquidGlassWidgets.wrap(
+          adaptiveQuality: true,
+          brightnessResolver: Theme.maybeBrightnessOf,
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
 
-          /// Themes
-          themeAnimationCurve: Curves.ease,
-          themeMode: ThemeMode.values[themeMode.index],
-          darkTheme: AppTheme.darkTheme(
-            isAmoled: useAmoledDark,
-            seedColor: useDynamicColors
-                ? dark?.primary
-                : AppTheme.materialColors[accentColor],
+            /// Themes
+            themeAnimationCurve: Curves.easeOutCubic,
+            themeMode: ThemeMode.values[themeMode.index],
+            darkTheme: AppTheme.darkTheme(
+              isAmoled: useAmoledDark,
+              seedColor: useDynamicColors
+                  ? dark?.primary
+                  : AppTheme.materialColors[accentColor],
+            ),
+            theme: AppTheme.lightTheme(
+              seedColor: useDynamicColors
+                  ? light?.primary
+                  : AppTheme.materialColors[accentColor],
+            ),
+
+            /// Localization
+            locale: Locale(localeCode),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+
+            /// Navigation
+            initialRoute: AppRoutes.rootSplashPath,
+            routes: AppRoutes.routes,
+            navigatorKey: NavigationService.navigatorKey,
+            navigatorObservers: [AppRoutesObserver.instance],
           ),
-          theme: AppTheme.lightTheme(
-            seedColor: useDynamicColors
-                ? light?.primary
-                : AppTheme.materialColors[accentColor],
-          ),
-
-          /// Localization
-          locale: Locale(localeCode),
-          supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: const [
-            AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-
-          /// Navigation
-          initialRoute: AppRoutes.rootSplashPath,
-          routes: AppRoutes.routes,
-          navigatorKey: NavigationService.navigatorKey,
-          navigatorObservers: [AppRoutesObserver.instance],
         );
       },
     );

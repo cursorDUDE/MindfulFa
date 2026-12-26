@@ -10,6 +10,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mindful/config/app_constants.dart';
 import 'package:mindful/ui/transitions/default_hero.dart';
 
@@ -26,19 +27,36 @@ class DefaultFabButton extends StatelessWidget {
   final String label;
   final IconData icon;
   final VoidCallback onPressed;
+
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+
     return DefaultHero(
       tag: heroTag ?? "defaultScaffoldFabButton",
-      child: FilledButton.icon(
-        onPressed: onPressed,
-        icon: Icon(icon),
-        label: Text(label),
-        style: const ButtonStyle().copyWith(
-          elevation: WidgetStatePropertyAll(5),
-          padding: const WidgetStatePropertyAll(EdgeInsets.all(16)),
-          shape: WidgetStatePropertyAll(
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: GlassButton.custom(
+        onTap: onPressed,
+        useOwnLayer: true,
+        size: GlassButtonSize.large,
+        color: cs.primary,
+        glowColor: cs.primary.withValues(alpha: 0.35),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, color: cs.onPrimary, size: 20),
+              const SizedBox(width: 8),
+              Text(
+                label,
+                style: TextStyle(
+                  fontFamily: 'Vazirmatn',
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: cs.onPrimary,
+                ),
+              ),
+            ],
           ),
         ),
       ),

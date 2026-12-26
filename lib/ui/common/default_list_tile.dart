@@ -9,6 +9,7 @@
  */
 
 import 'package:flutter/material.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mindful/core/enums/item_position.dart';
 import 'package:mindful/core/extensions/ext_num.dart';
 import 'package:mindful/core/utils/widget_utils.dart';
@@ -119,11 +120,20 @@ class DefaultListTile extends StatelessWidget {
           /// Trailing widget
           switchValue != null
               ? IgnorePointer(
-                  child: Switch(
-                    value: switchValue ?? false,
-                    splashRadius: 0,
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    onChanged: enabled ? (_) {} : null,
+                  child: Opacity(
+                    opacity: enabled ? 1.0 : 0.45,
+                    child: GlassSwitch(
+                      value: switchValue ?? false,
+                      useOwnLayer: true,
+                      width: 56,
+                      height: 28,
+                      activeColor: Theme.of(context).colorScheme.primary,
+                      inactiveColor: Theme.of(context)
+                          .colorScheme
+                          .surfaceContainerHighest
+                          .withValues(alpha: 0.75),
+                      onChanged: (_) {},
+                    ),
                   ),
                 )
               : isSelected != null

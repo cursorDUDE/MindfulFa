@@ -9,6 +9,7 @@
  */
 
 import 'package:flutter/material.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 class DefaultSegmentedButton<T> extends StatelessWidget {
   const DefaultSegmentedButton({
@@ -24,38 +25,54 @@ class DefaultSegmentedButton<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SegmentedButton<T>(
-      showSelectedIcon: false,
-      selected: {selected},
-      onSelectionChanged: (set) => onChanged(set.first),
-      style: const ButtonStyle().copyWith(
-        visualDensity: VisualDensity.standard,
-        foregroundColor: WidgetStatePropertyAll(
-          Theme.of(context).iconTheme.color,
-        ),
-        padding: const WidgetStatePropertyAll(EdgeInsets.all(12)),
-        side: WidgetStatePropertyAll(
-          BorderSide(
-            color: Theme.of(context).colorScheme.secondaryContainer,
-          ),
-        ),
-        shape: WidgetStatePropertyAll(
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        ),
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
+
+    final selectedIndex = segments
+        .indexWhere((e) => e.value == selected)
+        .clamp(0, segments.length - 1);
+
+    final hasBothIconAndLabel =
+        segments.any((e) => e.icon != null && e.label != null);
+
+    return GlassSegmentedControl(
+      useOwnLayer: true,
+      height: hasBothIconAndLabel ? 52 : 42,
+      selectedIndex: selectedIndex,
+      onSegmentSelected: (index) => onChanged(segments[index].value),
+      activeSelectedColor: cs.primary,
+      backgroundColor: isDark
+          ? cs.surfaceContainerHighest.withValues(alpha: 0.45)
+          : cs.surfaceContainerHighest.withValues(alpha: 0.65),
+      indicatorColor: isDark
+          ? cs.primaryContainer.withValues(alpha: 0.65)
+          : Colors.white.withValues(alpha: 0.90),
+      selectedTextStyle: TextStyle(
+        fontFamily: 'Vazirmatn',
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+        color: isDark ? cs.onPrimaryContainer : cs.primary,
+      ),
+      unselectedTextStyle: TextStyle(
+        fontFamily: 'Vazirmatn',
+        fontSize: 13,
+        fontWeight: FontWeight.w500,
+        color: cs.onSurfaceVariant,
       ),
       segments: segments
           .map(
-            (e) => ButtonSegment<T>(
+            (e) => GlassSegment(
+              id: e.value,
+              label: e.label,
               icon: e.icon != null
                   ? Icon(
                       selected == e.value && e.filledIcon != null
                           ? e.filledIcon
                           : e.icon,
-                      color: Theme.of(context).iconTheme.color,
+                      size: 18,
                     )
                   : null,
-              label: e.label != null ? Text(e.label!) : null,
-              value: e.value,
             ),
           )
           .toList(),

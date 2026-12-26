@@ -8,6 +8,8 @@
  *
  */
 
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:mindful/config/app_constants.dart';
 
@@ -33,18 +35,34 @@ class HeroPageRoute<T> extends PageRoute<T> {
   bool get barrierDismissible => isBarrierDismissible;
 
   @override
-  Duration get transitionDuration => AppConstants.defaultAnimDuration * 1.5;
+  Duration get transitionDuration => AppConstants.defaultAnimDuration * 1.4;
 
   @override
   bool get maintainState => true;
 
   @override
-  Color get barrierColor => Colors.black54;
+  Color get barrierColor => Colors.black.withValues(alpha: 0.32);
 
   @override
   Widget buildTransitions(BuildContext context, Animation<double> animation,
       Animation<double> secondaryAnimation, Widget child) {
-    return child;
+    final curved = CurvedAnimation(
+      parent: animation,
+      curve: Curves.easeOutCubic,
+      reverseCurve: Curves.easeInCubic,
+    );
+
+    return AnimatedBuilder(
+      animation: curved,
+      builder: (context, childWidget) {
+        final sigma = 12.0 * curved.value;
+        return BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
+          child: childWidget,
+        );
+      },
+      child: child,
+    );
   }
 
   @override

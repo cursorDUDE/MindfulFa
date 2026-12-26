@@ -8,9 +8,12 @@
  *
  */
 
+import 'dart:ui';
+
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mindful/config/app_constants.dart';
 import 'package:mindful/config/navigation/app_routes.dart';
 import 'package:mindful/core/extensions/ext_build_context.dart';
@@ -171,6 +174,9 @@ class _ScaffoldShellState extends State<ScaffoldShell>
   ) {
     final navItem = widget.items[tabIndex];
     final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
 
     return AnimatedBuilder(
       animation: _appBarScrollOffSet,
@@ -180,15 +186,16 @@ class _ScaffoldShellState extends State<ScaffoldShell>
                 (widget.appBarExpandedHeight - kToolbarHeight))
             .clamp(0.0, 1.0);
 
-        // Interpolate the color for the AppBar
+        // Interpolate the translucent glass tint for the collapsed AppBar
         final appBarColor = Color.lerp(
-          Theme.of(context).colorScheme.surface,
-          Theme.of(context).colorScheme.secondaryContainer,
+          cs.surface.withValues(alpha: 0.0),
+          (isDark ? cs.surfaceContainerHigh : cs.surfaceContainerLowest)
+              .withValues(alpha: 0.78),
           percentage,
         );
 
-        // Interpolate left padding for the AppBar's title
-        final leftPadding = widget.canGoBack ? 44 * percentage : 0.0;
+        // Interpolate start padding for the AppBar's title to clear back button
+        final startPadding = widget.canGoBack ? 48 * percentage : 0.0;
 
         return SliverAppBar(
           expandedHeight: widget.appBarExpandedHeight,
@@ -196,36 +203,56 @@ class _ScaffoldShellState extends State<ScaffoldShell>
           pinned: !_haveMultiTabs,
           stretch: true,
           primary: true,
-          backgroundColor: _haveMultiTabs
-              ? Theme.of(context).colorScheme.surface
-              : appBarColor,
-          surfaceTintColor:
-              _haveMultiTabs ? Theme.of(context).colorScheme.surfaceTint : null,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          backgroundColor: _haveMultiTabs ? cs.surface : appBarColor,
+          surfaceTintColor: Colors.transparent,
           automaticallyImplyLeading: false,
           actions: [
             ...navItem.actions ?? [],
-            widget.bodyPadding.right.hBox,
+            (isRtl ? widget.bodyPadding.left : widget.bodyPadding.right).hBox,
           ],
           leading: widget.canGoBack
-              ? IconButton(
-                  icon: Icon(
-                    FluentIcons.chevron_left_24_filled,
-                    color: Theme.of(context).colorScheme.onSecondaryContainer,
+              ? Center(
+                  child: Padding(
+                    padding: EdgeInsetsDirectional.only(
+                      start: widget.bodyPadding.left / 2,
+                    ),
+                    child: GlassIconButton(
+                      useOwnLayer: true,
+                      size: 40,
+                      iconSize: 20,
+                      iconColor: cs.onSurface,
+                      icon: Icon(
+                        isRtl
+                            ? FluentIcons.chevron_right_24_filled
+                            : FluentIcons.chevron_left_24_filled,
+                      ),
+                      onPressed: () =>
+                          context.popOrPushReplace(AppRoutes.homePath),
+                    ),
                   ),
-                  onPressed: () => context.popOrPushReplace(AppRoutes.homePath),
                 )
               : null,
-          flexibleSpace: FlexibleSpaceBar(
-            expandedTitleScale: 1.75,
-            background: innerBoxIsScrolled ? null : navItem.appBarBg,
-            collapseMode: CollapseMode.parallax,
-            titlePadding: EdgeInsets.only(
-              bottom: 13,
-              left: isRtl ? 0 : widget.bodyPadding.left + leftPadding,
-              right: isRtl ? widget.bodyPadding.right + leftPadding : 0,
+          flexibleSpace: ClipRect(
+            child: BackdropFilter(
+              filter: ImageFilter.blur(
+                sigmaX: _haveMultiTabs ? 0 : 18 * percentage,
+                sigmaY: _haveMultiTabs ? 0 : 18 * percentage,
+              ),
+              child: FlexibleSpaceBar(
+                expandedTitleScale: 1.7,
+                background: innerBoxIsScrolled ? null : navItem.appBarBg,
+                collapseMode: CollapseMode.parallax,
+                titlePadding: EdgeInsetsDirectional.only(
+                  bottom: 13,
+                  start: widget.bodyPadding.left + startPadding,
+                  end: widget.bodyPadding.right,
+                ),
+                title: navItem.titleBuilder?.call(1 - percentage) ??
+                    AppBarTitle(titleText: navItem.titleText!),
+              ),
             ),
-            title: navItem.titleBuilder?.call(1 - percentage) ??
-                AppBarTitle(titleText: navItem.titleText!),
           ),
         );
       },
@@ -233,38 +260,65 @@ class _ScaffoldShellState extends State<ScaffoldShell>
   }
 
   Widget _bottomNavBar() {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
+
     return ValueListenableBuilder<bool>(
       valueListenable: _isBottomNavVisible,
-      builder: (context, isVisible, child) => AnimatedContainer(
-        height: isVisible ? (80 + MediaQuery.of(context).padding.bottom) : 0,
-        duration: 300.ms,
-        curve: isVisible ? Curves.easeOut : Curves.easeOut.flipped,
-        alignment: Alignment.bottomCenter,
-        child: SingleChildScrollView(child: child),
+      builder: (context, isVisible, child) => IgnorePointer(
+        ignoring: !isVisible,
+        child: AnimatedSlide(
+          offset: isVisible ? Offset.zero : const Offset(0, 1.35),
+          duration: 320.ms,
+          curve: isVisible ? Curves.easeOutCubic : Curves.easeInCubic,
+          child: AnimatedOpacity(
+            opacity: isVisible ? 1.0 : 0.0,
+            duration: 240.ms,
+            child: child,
+          ),
+        ),
       ),
-      child: NavigationBar(
+      child: GlassTabBar.bottom(
         selectedIndex: _selectedTabIndex,
-        animationDuration: AppConstants.defaultAnimDuration,
-        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
-        onDestinationSelected: (index) => _tabController.animateTo(
+        barHeight: 64,
+        horizontalPadding: 14,
+        verticalPadding: 12,
+        labelFontSize: 10.5,
+        selectedIconColor: cs.primary,
+        unselectedIconColor: cs.onSurfaceVariant,
+        selectedLabelColor: cs.primary,
+        unselectedLabelColor: cs.onSurfaceVariant,
+        indicatorColor: isDark
+            ? cs.primaryContainer.withValues(alpha: 0.48)
+            : cs.primaryContainer.withValues(alpha: 0.72),
+        selectedLabelStyle: TextStyle(
+          fontFamily: 'Vazirmatn',
+          fontSize: 10.5,
+          fontWeight: FontWeight.w700,
+          color: cs.primary,
+        ),
+        unselectedLabelStyle: TextStyle(
+          fontFamily: 'Vazirmatn',
+          fontSize: 10.5,
+          fontWeight: FontWeight.w500,
+          color: cs.onSurfaceVariant,
+        ),
+        onTabSelected: (index) => _tabController.animateTo(
           index,
           duration: AppConstants.defaultAnimDuration,
           curve: AppConstants.defaultCurve,
         ),
-        destinations: widget.items.map((e) {
+        tabs: widget.items.map((e) {
           final title = e.titleText!;
           final trimmedTitle =
-              title.length >= 14 ? "${title.substring(0, 9)}..." : title;
+              title.length >= 14 ? "${title.substring(0, 10)}…" : title;
 
-          return NavigationDestination(
+          return GlassTab(
             label: trimmedTitle,
-            icon: Icon(e.icon),
-            selectedIcon: Icon(e.filledIcon).animate().scale(
-                  begin: const Offset(0.5, 0.5),
-                  end: const Offset(1.05, 1.05),
-                  curve: Curves.elasticOut,
-                  duration: 1.seconds,
-                ),
+            icon: Icon(e.icon, size: 22),
+            activeIcon: Icon(e.filledIcon, size: 22),
+            glowColor: cs.primary.withValues(alpha: 0.25),
           );
         }).toList(),
       ),
