@@ -20,6 +20,9 @@ import 'package:mindful/models/permissions_model.dart';
 import 'package:mindful/ui/onboarding/onboarding_screen.dart';
 import 'package:mindful/ui/screens/settings/about/contributors_card.dart';
 import 'package:mindful/ui/screens/settings/settings_screen.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:mindful/ui/common/default_fab_button.dart';
+import 'package:mindful/ui/common/scaffold_shell.dart';
 
 const channel = MethodChannel('com.mindful.android.methodchannel.fg');
 const preview = String.fromEnvironment('PREVIEW_DIR');
@@ -296,6 +299,67 @@ void main() {
       expect(find.text('شناسه کپی شد'), findsOneWidget);
     });
   }
+  for (final landscape in [false, true]) {
+    testWidgets(
+        'Android system buttons and RTL tabs stay separate: landscape=$landscape',
+        (t) async {
+      final size = landscape ? const Size(740, 360) : const Size(360, 675);
+      screenSize(t, size);
+      final insets = landscape
+          ? const FakeViewPadding(right: 48)
+          : const FakeViewPadding(bottom: 48);
+      t.view.viewPadding = insets;
+      t.view.padding = insets;
+      addTearDown(t.view.resetPadding);
+      addTearDown(t.view.resetViewPadding);
+      await t.pumpWidget(shell(ScaffoldShell(canGoBack: false, items: [
+        for (final name in ['داشبورد', 'آمار', 'اعلان‌ها', 'حالت خواب'])
+          NavbarItem(
+              titleText: name,
+              icon: Icons.home_outlined,
+              filledIcon: Icons.home,
+              sliverBody: Center(child: Text('صفحه $name'))),
+      ])));
+      await t.pumpAndSettle();
+      final bar = find.byType(GlassTabBar);
+      final bounds = t.getRect(bar);
+      expect(bounds.right, lessThanOrEqualTo(size.width - insets.right));
+      expect(bounds.bottom, lessThanOrEqualTo(size.height - insets.bottom));
+      final last = find.descendant(of: bar, matching: find.text('حالت خواب'));
+      expect(t.getCenter(last).dx, lessThan(bounds.center.dx));
+      await t.tap(last);
+      await t.pumpAndSettle();
+      expect(find.text('صفحه حالت خواب'), findsOneWidget);
+      expect(t.takeException(), isNull);
+    });
+  }
+  testWidgets('primary glass action has readable tint and remains tappable',
+      (t) async {
+    var pressed = false;
+    screenSize(t, const Size(320, 568));
+    await t.pumpWidget(shell(
+        Scaffold(
+            floatingActionButton: DefaultFabButton(
+                label: 'شروع تمرکز',
+                icon: Icons.home,
+                onPressed: () => pressed = true)),
+        scale: 1.5));
+    await t.pumpAndSettle();
+    final btn = t.widget<GlassButton>(find.byType(GlassButton));
+    expect(btn.style, GlassButtonStyle.prominent);
+    final bg =
+        Color.alphaBlend(btn.tintColor!, Colors.white).computeLuminance();
+    final fg = t
+        .widget<Text>(find.text('شروع تمرکز'))
+        .style!
+        .color!
+        .computeLuminance();
+    expect((fg + 0.05) / (bg + 0.05), greaterThanOrEqualTo(4.5));
+    await t.tap(find.text('شروع تمرکز'));
+    await t.pumpAndSettle();
+    expect(pressed, isTrue);
+    expect(t.takeException(), isNull);
+  });
   testWidgets('real settings screen opens About tab in Persian', (t) async {
     screenSize(t, const Size(390, 844));
     await t.pumpWidget(shell(const SettingsScreen(initialTabIndex: 2)));

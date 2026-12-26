@@ -32,13 +32,15 @@ class DefaultFabButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
 
-    return DefaultHero(
+    final button = DefaultHero(
       tag: heroTag ?? "defaultScaffoldFabButton",
       child: GlassButton.custom(
         onTap: onPressed,
         useOwnLayer: true,
         size: GlassButtonSize.large,
-        color: cs.primary,
+        style: GlassButtonStyle.prominent,
+        // Keep the foreground legible over scrolling content.
+        tintColor: cs.primary.withValues(alpha: 0.98),
         glowColor: cs.primary.withValues(alpha: 0.35),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -47,20 +49,26 @@ class DefaultFabButton extends StatelessWidget {
             children: [
               Icon(icon, color: cs.onPrimary, size: 20),
               const SizedBox(width: 8),
-              Text(
-                label,
-                style: TextStyle(
-                  fontFamily: 'Vazirmatn',
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: cs.onPrimary,
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'Vazirmatn',
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: cs.onPrimary,
+                  ),
                 ),
               ),
             ],
           ),
         ),
       ),
-    ).animate().scale(
+    );
+    if (MediaQuery.disableAnimationsOf(context)) return button;
+    return button.animate().scale(
           duration: AppConstants.defaultAnimDuration,
           curve: Curves.easeOutBack,
         );

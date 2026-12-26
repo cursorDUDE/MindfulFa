@@ -111,6 +111,16 @@ class _ScaffoldShellState extends State<ScaffoldShell>
 
   @override
   Widget build(BuildContext context) {
+    // Edge-to-edge Android can put system controls at the bottom or on
+    // either side. The glass bar has no built-in insets. Keep the floating
+    // button, tabs and scroll viewport in the same safe rectangle.
+    return ColoredBox(
+      color: Theme.of(context).scaffoldBackgroundColor,
+      child: SafeArea(top: false, child: _buildScaffold()),
+    );
+  }
+
+  Widget _buildScaffold() {
     return Scaffold(
       floatingActionButton:
           widget.items[_selectedTabIndex].fab ?? const SizedBox.shrink(),
@@ -259,6 +269,7 @@ class _ScaffoldShellState extends State<ScaffoldShell>
   Widget _bottomNavBar() {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
 
     return ValueListenableBuilder<bool>(
       valueListenable: _isBottomNavVisible,
@@ -266,11 +277,11 @@ class _ScaffoldShellState extends State<ScaffoldShell>
         ignoring: !isVisible,
         child: AnimatedSlide(
           offset: isVisible ? Offset.zero : const Offset(0, 1.35),
-          duration: 320.ms,
+          duration: reduceMotion ? Duration.zero : 320.ms,
           curve: isVisible ? Curves.easeOutCubic : Curves.easeInCubic,
           child: AnimatedOpacity(
             opacity: isVisible ? 1.0 : 0.0,
-            duration: 240.ms,
+            duration: reduceMotion ? Duration.zero : 240.ms,
             child: child,
           ),
         ),
@@ -300,7 +311,8 @@ class _ScaffoldShellState extends State<ScaffoldShell>
         ),
         onTabSelected: (index) => _tabController.animateTo(
           index,
-          duration: AppConstants.defaultAnimDuration,
+          duration:
+              reduceMotion ? Duration.zero : AppConstants.defaultAnimDuration,
           curve: AppConstants.defaultCurve,
         ),
         tabs: widget.items.map((e) {

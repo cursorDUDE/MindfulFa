@@ -43,18 +43,6 @@ class MindfulApp extends ConsumerWidget {
 
     return DynamicColorBuilder(
       builder: (light, dark) {
-        /// Apply transparent color to system ui background
-        WidgetsBinding.instance.addPostFrameCallback(
-          (timeStamp) => SystemChrome.setSystemUIOverlayStyle(
-            const SystemUiOverlayStyle(
-              statusBarColor: Colors.transparent,
-              systemNavigationBarContrastEnforced: false,
-              systemNavigationBarDividerColor: Colors.transparent,
-              systemNavigationBarColor: Colors.transparent,
-            ),
-          ),
-        );
-
         return LiquidGlassWidgets.wrap(
           adaptiveQuality: true,
           adaptiveConfig: const GlassAdaptiveScopeConfig(
@@ -65,6 +53,23 @@ class MindfulApp extends ConsumerWidget {
           brightnessResolver: Theme.maybeBrightnessOf,
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
+            builder: (context, child) {
+              final dark = Theme.of(context).brightness == Brightness.dark;
+              return AnnotatedRegion<SystemUiOverlayStyle>(
+                value: (dark
+                        ? SystemUiOverlayStyle.light
+                        : SystemUiOverlayStyle.dark)
+                    .copyWith(
+                  statusBarColor: Colors.transparent,
+                  systemNavigationBarContrastEnforced: false,
+                  systemNavigationBarDividerColor: Colors.transparent,
+                  systemNavigationBarColor: Colors.transparent,
+                  systemNavigationBarIconBrightness:
+                      dark ? Brightness.light : Brightness.dark,
+                ),
+                child: child!,
+              );
+            },
 
             /// Themes
             themeAnimationCurve: Curves.easeOutCubic,
