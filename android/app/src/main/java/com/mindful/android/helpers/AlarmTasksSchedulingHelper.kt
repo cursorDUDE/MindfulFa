@@ -26,7 +26,6 @@ import com.mindful.android.receivers.alarm.BedtimeRoutineReceiver.Companion.EXTR
 import com.mindful.android.receivers.alarm.MidnightResetReceiver
 import com.mindful.android.receivers.alarm.NotificationBatchReceiver
 import com.mindful.android.receivers.alarm.NotificationBatchReceiver.Companion.EXTRA_NOTIFICATION_SETTINGS_JSON
-import com.mindful.android.receivers.alarm.NotificationBatchReceiver.NotificationBatchWorker
 import com.mindful.android.services.tracking.MindfulTrackerService
 import com.mindful.android.utils.DateTimeUtils.todToTodayCal
 import com.mindful.android.utils.Utils
@@ -82,10 +81,7 @@ object AlarmTasksSchedulingHelper {
             requestCode = MIDNIGHT_RESET_ALARM_ID,
             epochTimeMs = cal.timeInMillis
         )
-        Log.d(
-            TAG,
-            "scheduleMidnightTask: Midnight reset task scheduled successfully for " + cal.time
-        )
+
     }
 
     /**
@@ -240,7 +236,7 @@ object AlarmTasksSchedulingHelper {
     fun cancelNotificationBatchTask(context: Context) {
         cancelExactAlarmTasks(
             context = context,
-            receiverClass = NotificationBatchWorker::class.java,
+            receiverClass = NotificationBatchReceiver::class.java,
             requestCode = NOTIFICATION_BATCH_ALARM_ID,
             intentActions = listOf(NotificationBatchReceiver.ACTION_PUSH_BATCH)
         )
@@ -273,27 +269,23 @@ object AlarmTasksSchedulingHelper {
             }
         }
 
+        // A token created before permission is granted is NOT a scheduled alarm.
+        // Do not let FLAG_NO_CREATE mistake such a token for an existing task.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            !alarmManager.canScheduleExactAlarms()) return
+
         val pendingIntent = PendingIntent.getBroadcast(
-            context,
-            requestCode,
-            intent,
+            context, requestCode, intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            if (alarmManager.canScheduleExactAlarms()) {
-                alarmManager.setExactAndAllowWhileIdle(
-                    AlarmManager.RTC_WAKEUP,
-                    epochTimeMs,
-                    pendingIntent
-                )
-            }
-        } else {
+        try {
             alarmManager.setExactAndAllowWhileIdle(
-                AlarmManager.RTC_WAKEUP,
-                epochTimeMs,
-                pendingIntent
+                AlarmManager.RTC_WAKEUP, epochTimeMs, pendingIntent
             )
+        } catch (denied: SecurityException) {
+            // Permission can be revoked between the check and the binder call.
+            pendingIntent.cancel()
+            Log.w(TAG, "Exact alarm permission denied for $intentAction", denied)
         }
     }
 

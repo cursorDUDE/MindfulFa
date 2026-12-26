@@ -28,11 +28,20 @@ class MainActivity : FlutterFragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
 
-        // Store uncaught exceptions
-        Thread.setDefaultUncaughtExceptionHandler { _: Thread?, exception: Throwable ->
-            SharedPrefsHelper.insertCrashLogToPrefs(
-                this, exception
-            )
+        // Keep the platform crash handler and never retain an Activity here.
+        if (!crashReportingInstalled) {
+            val previous = Thread.getDefaultUncaughtExceptionHandler()
+            val app = applicationContext
+            if (previous != null) {
+                Thread.setDefaultUncaughtExceptionHandler { thread, error ->
+                    try {
+                        SharedPrefsHelper.insertCrashLogToPrefs(app, error)
+                    } finally {
+                        previous.uncaughtException(thread, error)
+                    }
+                }
+                crashReportingInstalled = true
+            }
         }
 
         // Register notification channels
@@ -50,9 +59,13 @@ class MainActivity : FlutterFragmentActivity() {
             vpnPermLauncher = vpnPermissionLauncher
         )
 
-        // Schedule midnight 12 task if already not scheduled
-        scheduleMidnightResetTask(this, true)
         super.onCreate(savedInstanceState)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Also runs on return from Android's exact alarm permission screen.
+        scheduleMidnightResetTask(this, true)
     }
 
 
@@ -79,6 +92,6 @@ class MainActivity : FlutterFragmentActivity() {
     }
 
     companion object {
-        private const val TAG = "Mindful.MainActivity"
+        private var crashReportingInstalled = false
     }
 }

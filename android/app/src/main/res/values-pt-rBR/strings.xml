@@ -11,7 +11,7 @@
   ~  */
   -->
 <resources>
-    <string name="accessibility_description">O aplicativo Mindful usa serviços de acessibilidade para bloquear sites e shorts em aplicativos. Verifica URLs e conteúdo em relação à sua lista de bloqueios e impede o acesso para ajudá-lo a manter o foco. \n\n⚠️Note: Sua privacidade é nossa prioridade. O Mindful é 100% seguro e funciona offline. Não recolhemos nem armazenamos quaisquer dados pessoais. </string>
+    <string name="accessibility_description" formatted="false">O aplicativo Mindful usa serviços de acessibilidade para bloquear sites e shorts em aplicativos. Verifica URLs e conteúdo em relação à sua lista de bloqueios e impede o acesso para ajudá-lo a manter o foco. \n\n⚠️Note: Sua privacidade é nossa prioridade. O Mindful é 100% seguro e funciona offline. Não recolhemos nem armazenamos quaisquer dados pessoais. </string>
     <string name="admin_description">Mindful não coleta, armazena ou transmite quaisquer dados do usuário. Como Software Livre e de Código Aberto (FOSS), você pode revisar e modificar o código-fonte. Privilégios administrativos são necessários exclusivamente para operações essenciais do sistema, garantindo que o aplicativo funcione corretamente sem comprometer sua privacidade.</string>
     <string name="toast_enable_notification">Por favor, habilite as notificações</string>
     <string name="toast_blocked_content">Conteúdo bloqueado! Voltando</string>
