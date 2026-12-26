@@ -9,10 +9,8 @@
  */
 
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-import 'package:mindful/ui/common/rounded_container.dart';
 
-class BreathingWidget extends StatelessWidget {
+class BreathingWidget extends StatefulWidget {
   /// Puts the child widget on top of breathing animating containers in a stack
   const BreathingWidget({
     super.key,
@@ -23,7 +21,7 @@ class BreathingWidget extends StatelessWidget {
     this.curve = Curves.easeOutBack,
     this.animateChild = true,
     required this.child,
-  });
+  }) : assert(layers > 0);
 
   final double dimension;
   final double circularRadius;
@@ -34,65 +32,76 @@ class BreathingWidget extends StatelessWidget {
   final bool animateChild;
 
   @override
-  Widget build(BuildContext context) {
-    return SizedBox.square(
-      dimension: dimension,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          /// Background waves
-          ...List.generate(
-            layers,
-            (_) => AspectRatio(
-              aspectRatio: 1,
-              child: RoundedContainer(
-                height: dimension,
-                width: dimension,
-                circularRadius: circularRadius,
-                color: Theme.of(context).colorScheme.primary.withAlpha(50),
-              ),
-            ),
-          ).animate(
-            onPlay: (controller) => controller.repeat(),
-            interval: (duration.inMilliseconds ~/ layers).ms,
-            effects: [
-              ScaleEffect(
-                duration: duration,
-                begin: Offset.zero,
-                end: const Offset(1, 1),
-                curve: curve,
-              ),
-              FadeEffect(
-                duration: (duration.inMilliseconds * 0.9).ms,
-                begin: 1,
-                end: 0,
-                curve: curve,
-              ),
-            ],
-          ),
+  State<BreathingWidget> createState() => _BreathingWidgetState();
+}
 
-          /// Child
-          FittedBox(
-            child: animateChild
-                ? child.animate(
-                    onPlay: (controller) => controller.repeat(reverse: true),
-                    effects: [
-                      ScaleEffect(
-                        duration: duration,
-                        begin: const Offset(0.8, 0.8),
-                        end: const Offset(1, 1),
-                        curve: curve,
-                      ),
-                      ShakeEffect(
-                        duration: duration,
-                        curve: curve,
-                        hz: 0.5,
-                      ),
-                    ],
-                  )
-                : child,
-          ),
-        ],
+class _BreathingWidgetState extends State<BreathingWidget>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse =
+      AnimationController(vsync: this, duration: widget.duration);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _pulse.stop();
+    } else if (!_pulse.isAnimating) {
+      _pulse.repeat();
+    }
+  }
+
+  @override
+  void didUpdateWidget(BreathingWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.duration != oldWidget.duration) {
+      _pulse.duration = widget.duration;
+      if (_pulse.isAnimating) _pulse.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final still = MediaQuery.disableAnimationsOf(context);
+    final color = Theme.of(context).colorScheme.primary;
+    return Center(
+        child: SizedBox.square(
+      dimension: widget.dimension,
+      child: RepaintBoundary(
+          child: AnimatedBuilder(
+        animation: _pulse,
+        child: FittedBox(child: widget.child),
+        builder: (context, child) {
+          final value = _pulse.value;
+          return Stack(alignment: Alignment.center, children: [
+            for (int i = 0; i < (still ? 1 : widget.layers); i++)
+              _wave(still ? .52 : (value + i / widget.layers) % 1, color),
+            Transform.scale(
+                scale: still || !widget.animateChild
+                    ? 1
+                    : .94 + .06 * (1 - (2 * value - 1).abs()),
+                child: child),
+          ]);
+        },
+      )),
+    ));
+  }
+
+  Widget _wave(double phase, Color color) {
+    return Transform.scale(
+      scale: widget.curve.transform(phase),
+      child: SizedBox.square(
+        dimension: widget.dimension,
+        child: DecoratedBox(
+            decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(widget.circularRadius),
+          color: color.withValues(alpha: .15 * (1 - phase)),
+        )),
       ),
     );
   }

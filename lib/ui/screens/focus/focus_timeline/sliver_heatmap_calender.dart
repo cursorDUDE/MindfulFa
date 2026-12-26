@@ -52,11 +52,7 @@ class SliverHeatMapCalendarState extends State<SliverHeatMapCalendar> {
           children: [
             /// Previous
             IconButton(
-              icon: Icon(
-                Directionality.of(context) == TextDirection.rtl
-                    ? FluentIcons.chevron_right_20_filled
-                    : FluentIcons.chevron_left_20_filled,
-              ),
+              icon: const Icon(FluentIcons.chevron_left_20_filled),
               onPressed: () => _changeMonth(-1),
             ),
             const Spacer(),
@@ -84,11 +80,7 @@ class SliverHeatMapCalendarState extends State<SliverHeatMapCalendar> {
 
             /// Next
             IconButton(
-              icon: Icon(
-                Directionality.of(context) == TextDirection.rtl
-                    ? FluentIcons.chevron_left_20_filled
-                    : FluentIcons.chevron_right_20_filled,
-              ),
+              icon: const Icon(FluentIcons.chevron_right_20_filled),
               onPressed: () => _changeMonth(1),
             ),
           ],

@@ -49,7 +49,8 @@ class _ChangeLogsScreenState extends ConsumerState<ChangeLogsScreen> {
   @override
   Widget build(BuildContext context) {
     /// Includes version strings and changelogs
-    final logs = ChangeLogsData().getFormattedChangeLogs();
+    final logs = ChangeLogsData().getFormattedChangeLogs(
+        persian: Localizations.localeOf(context).languageCode == 'fa');
 
     return ScaffoldShell(
       items: [
@@ -87,7 +88,7 @@ class _ChangeLogsScreenState extends ConsumerState<ChangeLogsScreen> {
                         ref: ref,
                         uniqueKey: "changeLog.versions.$index",
                         effects: DefaultEffects.transitionIn,
-                        delay: (100 * index).ms,
+                        delay: (45 * index.clamp(0, 5)).ms,
                       )
                     : 0.vBox,
                 itemBuilder: (context, index) {
@@ -106,7 +107,7 @@ class _ChangeLogsScreenState extends ConsumerState<ChangeLogsScreen> {
                           ref: ref,
                           uniqueKey: "changeLog.logs.$index",
                           effects: DefaultEffects.transitionIn,
-                          delay: (100 * index).ms,
+                          delay: (45 * index.clamp(0, 5)).ms,
                         )
                       : 0.vBox;
                 },

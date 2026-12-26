@@ -9,6 +9,30 @@ class AppLocalizationsFa extends AppLocalizations {
   AppLocalizationsFa([String locale = 'fa']) : super(locale);
 
   @override
+  String get app_display_name => 'مایندفول';
+
+  @override
+  String get app_contributors => 'سازندگان';
+
+  @override
+  String get original_developer => 'سازندهٔ اصلی';
+
+  @override
+  String get persian_contributor => 'فارسی‌سازی و بهبود برنامه';
+
+  @override
+  String get copy_handle => 'کپی شناسه';
+
+  @override
+  String get handle_copied => 'شناسه کپی شد';
+
+  @override
+  String get startup_failed => 'مایندفول راه‌اندازی نشد. دوباره تلاش کنید.';
+
+  @override
+  String get retry_startup => 'تلاش دوباره';
+
+  @override
   String get mindful_tagline => 'تمرکز بر آنچه واقعاً اهمیت دارد';
 
   @override
@@ -452,38 +476,38 @@ class AppLocalizationsFa extends AppLocalizations {
       'کار ضروری پیش آمده؟ روزانه ۳ سهمیه «توقف اضطراری» ۵ دقیقه‌ای برای رفع موقت محدودیت دارید.';
 
   @override
-  String get onboarding_skip_btn_label => 'رد شدن';
+  String get onboarding_skip_btn_label => 'رد کردن';
 
   @override
   String get onboarding_finish_setup_btn_label => 'پایان راه‌اندازی';
 
   @override
-  String get onboarding_page_one_title => 'استاد تمرکز شوید.';
+  String get onboarding_page_one_title => 'وقتِ تمرکز';
 
   @override
   String get onboarding_page_one_info =>
-      'برنامه‌های حواس‌پرت‌کن را متوقف کنید، ویدیوهای کوتاه را محدود نمایید و با جلسات تمرکز سفارشی در مسیر اهدافتان بمانید. چه در حال کار باشید، چه مطالعه یا استراحت، مایندفول کنترل زمان را به دست شما برمی‌گرداند.';
+      'برنامه‌های حواس‌پرت‌کن را موقتاً ببندید و پخش ویدیوهای کوتاه را محدود کنید. برای کار یا مطالعه، یک بازهٔ تمرکز بسازید.';
 
   @override
-  String get onboarding_page_two_title => 'حواس‌پرتی را کنار بزنید.';
+  String get onboarding_page_two_title => 'برای روزتان حد بگذارید';
 
   @override
   String get onboarding_page_two_info =>
-      'محدودیت زمان استفاده بگذارید، برنامه‌ها را به‌طور خودکار متوقف کنید و عادت‌های دیجیتال سالم‌تری بسازید. با «حالت خواب»، شب‌ها با آرامش و بدون مزاحمت گوشی استراحت کنید.';
+      'برای هر برنامه سقف استفادهٔ روزانه تعیین کنید. شب‌ها هم با فعال کردن حالت خواب، اعلان‌ها را کنار بگذارید.';
 
   @override
-  String get onboarding_page_three_title => 'حریم خصوصی در اولویت.';
+  String get onboarding_page_three_title => 'داده‌هایتان پیش خودتان می‌ماند';
 
   @override
   String get onboarding_page_three_info =>
-      'مایندفول ۱۰۰٪ متن‌باز است و کاملاً آفلاین کار می‌کند. ما هیچ‌گونه داده شخصی جمع‌آوری یا به اشتراک نمی‌گذاریم — حریم خصوصی شما به شکل کامل تضمین شده است.';
+      'مایندفول متن‌باز است و آفلاین کار می‌کند. برای دیدن آمار استفاده از گوشی، نیازی به حساب کاربری یا ارسال داده‌ها به سرور ندارید.';
 
   @override
-  String get onboarding_page_permissions_title => 'مجوزهای ضروری.';
+  String get onboarding_page_permissions_title => 'دسترسی‌های برنامه';
 
   @override
   String get onboarding_page_permissions_info =>
-      'مایندفول برای پایش زمان استفاده از صفحه و مدیریت محدودیت‌ها به مجوزهای زیر نیاز دارد تا به کاهش حواس‌پرتی و افزایش تمرکز شما کمک کند.';
+      'برای نمایش آمار استفاده و اجرای محدودیت‌ها، دسترسی‌های لازم را فعال کنید. روی هر مورد بزنید تا دلیل و روش فعال‌سازی را ببینید.';
 
   @override
   String get dashboard_tab_title => 'داشبورد';

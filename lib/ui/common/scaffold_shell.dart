@@ -92,7 +92,7 @@ class _ScaffoldShellState extends State<ScaffoldShell>
     );
 
     _tabController.addListener(() {
-      if (mounted) {
+      if (mounted && _selectedTabIndex != _tabController.index) {
         setState(() {
           _selectedTabIndex = _tabController.index;
           _isBottomNavVisible.value = true;
@@ -104,6 +104,8 @@ class _ScaffoldShellState extends State<ScaffoldShell>
   @override
   void dispose() {
     _tabController.dispose();
+    _appBarScrollOffSet.dispose();
+    _isBottomNavVisible.dispose();
     super.dispose();
   }
 
@@ -123,7 +125,9 @@ class _ScaffoldShellState extends State<ScaffoldShell>
           widget.items.length,
           (i) => NotificationListener<ScrollNotification>(
             onNotification: (notification) {
-              if (notification is ScrollUpdateNotification) {
+              if (i == _selectedTabIndex &&
+                  notification.metrics.axis == Axis.vertical &&
+                  notification is ScrollUpdateNotification) {
                 /// Add app bar offset if current scroll offset is from body
                 final currentOffset = notification.metrics.pixels +
                     (notification.depth == 1 ? _appBarScrollOffSet.value : 0);
@@ -137,15 +141,11 @@ class _ScaffoldShellState extends State<ScaffoldShell>
                 }
 
                 /// Cache offset for whole screen
-                _wholeScreenScrollOffSet = currentOffset == 0
-                    ? _wholeScreenScrollOffSet
-                    : currentOffset;
+                _wholeScreenScrollOffSet = currentOffset;
 
                 /// Cache offset for just the app bar only
                 if (notification.depth == 0) {
-                  _appBarScrollOffSet.value = currentOffset == 0
-                      ? _appBarScrollOffSet.value
-                      : currentOffset;
+                  _appBarScrollOffSet.value = currentOffset;
                 }
               }
               return false;
@@ -223,11 +223,7 @@ class _ScaffoldShellState extends State<ScaffoldShell>
                       size: 40,
                       iconSize: 20,
                       iconColor: cs.onSurface,
-                      icon: Icon(
-                        isRtl
-                            ? FluentIcons.chevron_right_24_filled
-                            : FluentIcons.chevron_left_24_filled,
-                      ),
+                      icon: const Icon(FluentIcons.chevron_left_24_filled),
                       onPressed: () =>
                           context.popOrPushReplace(AppRoutes.homePath),
                     ),
@@ -236,9 +232,10 @@ class _ScaffoldShellState extends State<ScaffoldShell>
               : null,
           flexibleSpace: ClipRect(
             child: BackdropFilter(
+              enabled: !_haveMultiTabs && percentage > 0,
               filter: ImageFilter.blur(
-                sigmaX: _haveMultiTabs ? 0 : 18 * percentage,
-                sigmaY: _haveMultiTabs ? 0 : 18 * percentage,
+                sigmaX: _haveMultiTabs ? 0 : 12 * percentage,
+                sigmaY: _haveMultiTabs ? 0 : 12 * percentage,
               ),
               child: FlexibleSpaceBar(
                 expandedTitleScale: 1.7,
@@ -262,7 +259,6 @@ class _ScaffoldShellState extends State<ScaffoldShell>
   Widget _bottomNavBar() {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    final isDark = theme.brightness == Brightness.dark;
 
     return ValueListenableBuilder<bool>(
       valueListenable: _isBottomNavVisible,
@@ -284,23 +280,21 @@ class _ScaffoldShellState extends State<ScaffoldShell>
         barHeight: 64,
         horizontalPadding: 14,
         verticalPadding: 12,
-        labelFontSize: 10.5,
-        selectedIconColor: cs.primary,
+        labelFontSize: 11.5,
+        selectedIconColor: cs.onPrimaryContainer,
         unselectedIconColor: cs.onSurfaceVariant,
-        selectedLabelColor: cs.primary,
+        selectedLabelColor: cs.onPrimaryContainer,
         unselectedLabelColor: cs.onSurfaceVariant,
-        indicatorColor: isDark
-            ? cs.primaryContainer.withValues(alpha: 0.48)
-            : cs.primaryContainer.withValues(alpha: 0.72),
+        indicatorColor: cs.primaryContainer.withValues(alpha: 0.42),
         selectedLabelStyle: TextStyle(
           fontFamily: 'Vazirmatn',
-          fontSize: 10.5,
+          fontSize: 11.5,
           fontWeight: FontWeight.w700,
-          color: cs.primary,
+          color: cs.onPrimaryContainer,
         ),
         unselectedLabelStyle: TextStyle(
           fontFamily: 'Vazirmatn',
-          fontSize: 10.5,
+          fontSize: 11.5,
           fontWeight: FontWeight.w500,
           color: cs.onSurfaceVariant,
         ),
@@ -310,7 +304,7 @@ class _ScaffoldShellState extends State<ScaffoldShell>
           curve: AppConstants.defaultCurve,
         ),
         tabs: widget.items.map((e) {
-          final title = e.titleText!;
+          final title = e.titleText ?? '';
           final trimmedTitle =
               title.length >= 14 ? "${title.substring(0, 10)}…" : title;
 

@@ -26,7 +26,6 @@ class PermissionNotifier extends StateNotifier<PermissionsModel>
     with WidgetsBindingObserver {
   PermissionNotifier() : super(const PermissionsModel()) {
     WidgetsBinding.instance.addObserver(this);
-    fetchPermissionsStatus();
   }
 
   /// Tracks the last requested permission type for handling lifecycle changes.
@@ -57,7 +56,7 @@ class PermissionNotifier extends StateNotifier<PermissionsModel>
           .getAndAskNotificationAccessPermission(),
     );
 
-    state = cache;
+    if (mounted) state = cache;
     return cache;
   }
 

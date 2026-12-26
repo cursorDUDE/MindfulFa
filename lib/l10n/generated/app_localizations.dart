@@ -149,6 +149,54 @@ abstract class AppLocalizations {
     Locale('zh')
   ];
 
+  /// No description provided for @app_display_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Mindful'**
+  String get app_display_name;
+
+  /// No description provided for @app_contributors.
+  ///
+  /// In en, this message translates to:
+  /// **'Contributors'**
+  String get app_contributors;
+
+  /// No description provided for @original_developer.
+  ///
+  /// In en, this message translates to:
+  /// **'Original developer'**
+  String get original_developer;
+
+  /// No description provided for @persian_contributor.
+  ///
+  /// In en, this message translates to:
+  /// **'Persian localization & enhancements'**
+  String get persian_contributor;
+
+  /// No description provided for @copy_handle.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy username'**
+  String get copy_handle;
+
+  /// No description provided for @handle_copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Username copied'**
+  String get handle_copied;
+
+  /// No description provided for @startup_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start Mindful. Please try again.'**
+  String get startup_failed;
+
+  /// No description provided for @retry_startup.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry_startup;
+
   /// No description provided for @mindful_tagline.
   ///
   /// In en, this message translates to:

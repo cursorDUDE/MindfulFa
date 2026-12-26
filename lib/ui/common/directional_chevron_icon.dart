@@ -26,15 +26,10 @@ class DirectionalChevronIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isRtl = Directionality.of(context) == TextDirection.rtl;
-    final IconData iconData = filled
-        ? (isRtl
-            ? FluentIcons.chevron_left_20_filled
-            : FluentIcons.chevron_right_20_filled)
-        : (isRtl
-            ? FluentIcons.chevron_left_20_regular
-            : FluentIcons.chevron_right_20_regular);
-
+    // Fluent's chevrons already have matchTextDirection: true.
+    final iconData = filled
+        ? FluentIcons.chevron_right_20_filled
+        : FluentIcons.chevron_right_20_regular;
     return Icon(
       iconData,
       size: size,

@@ -34,7 +34,7 @@ class PermissionsPage extends StatelessWidget {
       child: Column(
         children: [
           OnboardingPage(
-            bottomPadding: 0,
+            compact: true,
             title: context.locale.onboarding_page_permissions_title,
             imgArtPath: "assets/illustrations/onboarding_4.png",
             description: context.locale.onboarding_page_permissions_info,
@@ -52,7 +52,7 @@ class PermissionsPage extends StatelessWidget {
           const UsageAccessPermissionTile(),
           const DisplayOverlayPermissionTile(),
 
-          108.vBox,
+          16.vBox,
         ],
       ),
     );

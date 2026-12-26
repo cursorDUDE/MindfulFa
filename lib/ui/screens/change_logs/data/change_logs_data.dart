@@ -21,9 +21,9 @@ class ChangeLog {
 
 class ChangeLogsData {
   /// Returns a formatted list with version headers and their respective logs
-  List<dynamic> getFormattedChangeLogs() {
+  List<dynamic> getFormattedChangeLogs({bool persian = false}) {
     List<dynamic> formattedList = [];
-    _allChangeLogs.forEach(
+    (persian ? _persianChangeLogs : _allChangeLogs).forEach(
       (version, logs) {
         formattedList.add(version);
         formattedList.addAll(logs);
@@ -31,6 +31,138 @@ class ChangeLogsData {
     );
     return formattedList;
   }
+
+  late final Map<String, List<ChangeLog>> _persianChangeLogs = {
+    MethodChannelService.instance.deviceInfo.mindfulVersion: [
+      const ChangeLog(
+          icon: FluentIcons.target_arrow_20_filled,
+          label: 'راه‌اندازی پایدارتر',
+          bulletPoints: [
+            'مشکل بسته شدن برنامه هنگام باز کردن برطرف شد.',
+            'اگر راه‌اندازی کامل نشد، می‌توانید دوباره تلاش کنید.',
+          ]),
+      ChangeLog(
+          icon: FluentIcons.app_title_20_filled,
+          label: 'نسخهٔ فارسی',
+          onTap: (context) => Navigator.of(context)
+              .pushNamed(AppRoutes.settingsPath, arguments: {'tab': 2}),
+          bulletPoints: const [
+            'فونت وزیرمتن و چیدمان راست‌به‌چپ',
+            'فارسی‌سازی و بهبود برنامه: Parsa'
+          ]),
+    ],
+    'امکانات مایندفول': [
+      ChangeLog(
+          icon: FluentIcons.target_arrow_20_filled,
+          label: 'میان‌بر تمرکز',
+          onTap: (ctx) async {
+            final added =
+                await MethodChannelService.instance.promptForQuickTile();
+            if (!ctx.mounted) return;
+            ctx.showSnackAlert(
+                added
+                    ? 'میان‌بر اضافه شد.'
+                    : 'میان‌بر اضافه نشد یا از قبل وجود دارد.',
+                icon: FluentIcons.target_arrow_20_filled);
+          },
+          bulletPoints: const [
+            'از تنظیمات سریع گوشی وارد حالت تمرکز شوید.',
+            'از پروفایل‌های قبلی استفاده کنید و جلسه‌های تمرکز را مرور کنید.'
+          ]),
+      ChangeLog(
+          icon: FluentIcons.data_pie_20_filled,
+          label: 'سابقهٔ استفاده',
+          onTap: (ctx) => Navigator.of(ctx).pushNamed(AppRoutes.settingsPath),
+          bulletPoints: const [
+            'روند استفاده را ببینید و مدت نگهداری آمار را تعیین کنید.'
+          ]),
+      const ChangeLog(
+          icon: FluentIcons.open_20_filled,
+          label: 'میان‌برهای برنامه',
+          bulletPoints: [
+            'برای دسترسی به کنترل والدین، اعلان‌های دسته‌بندی‌شده یا حالت تمرکز، انگشتتان را روی آیکون برنامه نگه دارید.',
+            'میان‌برها را می‌توانید از برنامه‌های خودکارسازی هم اجرا کنید.'
+          ]),
+      const ChangeLog(
+          icon: FluentIcons.app_title_20_filled,
+          label: 'صفحهٔ توقف برنامه',
+          bulletPoints: [
+            'دلیل مسدود شدن، زمان باقی‌مانده و گزینه‌های یادآوری را ببینید.',
+            'در صورت نیاز از دسترسی اضطراری استفاده کنید.'
+          ]),
+      ChangeLog(
+          icon: FluentIcons.shield_keyhole_20_filled,
+          label: 'کنترل والدین',
+          onTap: (ctx) =>
+              Navigator.of(ctx).pushNamed(AppRoutes.parentalControlsPath),
+          bulletPoints: const [
+            'تغییر محدودیت‌ها را به یک بازهٔ مشخص محدود کنید.',
+            'با قفل زیستی از تنظیمات محافظت کنید.'
+          ]),
+      ChangeLog(
+          icon: FluentIcons.earth_20_filled,
+          label: 'مسدود کردن وب‌سایت‌ها',
+          onTap: (ctx) =>
+              Navigator.of(ctx).pushNamed(AppRoutes.websitesBlockingPath),
+          bulletPoints: const [
+            'وب‌سایت‌هایی که به فهرست محتوای نامناسب اضافه می‌کنید قابل حذف نیستند.'
+          ]),
+    ],
+    'v1.2.8': const [
+      ChangeLog(
+          icon: FluentIcons.alert_snooze_20_filled,
+          label: 'زمان‌بندی اعلان‌ها',
+          bulletPoints: [
+            'اعلان‌ها را برای دریافت در زمانی دیگر دسته‌بندی کنید.'
+          ]),
+      ChangeLog(
+          icon: FluentIcons.box_multiple_20_filled,
+          label: 'گروه‌بندی اعلان‌ها',
+          bulletPoints: ['پیام‌ها را بر اساس برنامه و گفت‌وگو مرور کنید.']),
+    ],
+    'v1.2.4': [
+      const ChangeLog(
+          icon: FluentIcons.prohibited_20_filled,
+          label: 'محدودیت برنامه‌ها',
+          bulletPoints: [
+            'تعداد دفعات باز کردن و ساعات مجاز استفاده را تعیین کنید.'
+          ]),
+      ChangeLog(
+          icon: FluentIcons.prohibited_multiple_20_filled,
+          label: 'محدودیت گروهی',
+          onTap: (ctx) =>
+              Navigator.of(ctx).pushNamed(AppRoutes.restrictionGroupsPath),
+          bulletPoints: const [
+            'برای چند برنامه یک سقف زمانی و یک بازهٔ مجاز مشترک بگذارید.'
+          ]),
+      const ChangeLog(
+          icon: FluentIcons.data_pie_20_filled,
+          label: 'استثناهای آماری',
+          bulletPoints: [
+            'برنامه‌های دلخواه را از مجموع زمان استفاده کنار بگذارید.'
+          ]),
+    ],
+    'v1.2.0': const [
+      ChangeLog(
+          icon: FluentIcons.prohibited_20_filled,
+          label: 'محدودیت برنامه‌ها',
+          bulletPoints: [
+            'زمان‌سنج بگذارید یا دسترسی به اینترنت را محدود کنید.'
+          ]),
+      ChangeLog(
+          icon: FluentIcons.brain_20_filled,
+          label: 'سلامت دیجیتال',
+          bulletPoints: [
+            'ویدیوهای کوتاه، محتوای بزرگسالان و وب‌سایت‌های دلخواه را مسدود کنید.'
+          ]),
+      ChangeLog(
+          icon: FluentIcons.sleep_20_filled,
+          label: 'زمان خواب',
+          bulletPoints: [
+            'برای روزهای دلخواه برنامهٔ خواب تنظیم کنید و برنامه‌های مزاحم را ببندید.'
+          ]),
+    ],
+  };
 
   /// Map of all app versions and the list of[ChangeLog]
   late final Map<String, List<ChangeLog>> _allChangeLogs = {

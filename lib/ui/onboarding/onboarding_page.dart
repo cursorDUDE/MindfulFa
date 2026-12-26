@@ -9,8 +9,6 @@
  */
 
 import 'package:flutter/material.dart';
-import 'package:mindful/core/extensions/ext_num.dart';
-import 'package:mindful/ui/common/styled_text.dart';
 
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({
@@ -18,57 +16,50 @@ class OnboardingPage extends StatelessWidget {
     required this.imgArtPath,
     required this.title,
     required this.description,
-    this.bottomPadding = 148,
+    this.compact = false,
   });
 
   final String imgArtPath;
   final String title;
   final String description;
-  final double bottomPadding;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: bottomPadding),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.end,
+    final theme = Theme.of(context);
+    return LayoutBuilder(builder: (context, box) {
+      final artSize =
+          compact ? 138.0 : (box.maxHeight * .48).clamp(112.0, 312.0);
+      final content = Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          0.vBox,
-
-          /// Illustration
-          AspectRatio(
-            aspectRatio: 1,
-            child: Image.asset(
-              imgArtPath,
+          Image.asset(imgArtPath,
+              width: artSize,
+              height: artSize,
               fit: BoxFit.contain,
-            ),
-          ),
-
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              /// Title
-              StyledText(
-                title,
-                fontSize: 32,
-                fontWeight: FontWeight.w600,
-                textAlign: TextAlign.center,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-              4.vBox,
-
-              /// Description
-              StyledText(
-                description,
-                fontSize: 16,
-                color: Theme.of(context).hintColor,
-                textAlign: TextAlign.left,
-              ),
-            ],
-          ),
+              excludeFromSemantics: true),
+          SizedBox(height: compact ? 8 : 24),
+          Semantics(
+              header: true,
+              child: Text(title,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                      color: theme.colorScheme.primary,
+                      height: 1.5,
+                      fontWeight: FontWeight.bold))),
+          const SizedBox(height: 10),
+          Text(description,
+              textAlign: TextAlign.start,
+              style: theme.textTheme.bodyLarge?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant, height: 1.75)),
+          const SizedBox(height: 16),
         ],
-      ),
-    );
+      );
+      if (compact) return content;
+      return SingleChildScrollView(
+          child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: box.maxHeight),
+              child: content));
+    });
   }
 }

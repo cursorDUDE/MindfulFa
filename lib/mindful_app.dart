@@ -57,6 +57,11 @@ class MindfulApp extends ConsumerWidget {
 
         return LiquidGlassWidgets.wrap(
           adaptiveQuality: true,
+          adaptiveConfig: const GlassAdaptiveScopeConfig(
+            initialQuality: GlassQuality.standard,
+            maxQuality: GlassQuality.standard,
+            adaptToDisplayRefreshRate: true,
+          ),
           brightnessResolver: Theme.maybeBrightnessOf,
           child: MaterialApp(
             debugShowCheckedModeBanner: false,

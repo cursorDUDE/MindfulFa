@@ -31,8 +31,10 @@ class SliverTabsBottomPadding extends StatelessWidget {
         child: Column(
           children: [
             /// Made with
-            const StyledText(
-              "Made with ♥️ in 🇮🇳",
+            StyledText(
+              Localizations.localeOf(context).languageCode == "fa"
+                  ? "ساخته‌شده با عشق در هند"
+                  : "Made with ♥️ in 🇮🇳",
               fontSize: 16,
               fontWeight: FontWeight.bold,
             ),

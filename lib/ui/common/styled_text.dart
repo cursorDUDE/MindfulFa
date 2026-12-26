@@ -47,7 +47,10 @@ class StyledText extends StatelessWidget {
       textAlign: textAlign,
       // semanticsLabel: text,
       style: TextStyle(
-        color: color ?? (isSubtitle ? Theme.of(context).disabledColor : null),
+        color: color ??
+            (isSubtitle
+                ? Theme.of(context).colorScheme.onSurfaceVariant
+                : null),
         fontSize: fontSize,
         fontWeight: fontWeight,
         height: height,

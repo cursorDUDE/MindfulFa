@@ -8,7 +8,6 @@
  *
  */
 
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mindful/core/database/app_database.dart';
 import 'package:mindful/core/enums/app_theme_mode.dart';
@@ -27,29 +26,23 @@ final mindfulSettingsProvider =
 
 /// This class manages the state of mindful settings.
 class MindfulSettingsNotifier extends StateNotifier<MindfulSettings> {
-  MindfulSettingsNotifier() : super(defaultMindfulSettingsModel) {
-    init(addListenerToo: true);
-  }
+  MindfulSettingsNotifier() : super(defaultMindfulSettingsModel);
 
-  /// Initializes the settings state by loading from the database and setting up a listener for saving changes.
-  Future<MindfulSettings> init({bool addListenerToo = false}) async {
+  bool _initialized = false;
+
+  // Called by the splash gate once. A failed read is retryable and never
+  // writes a default record over the user's settings.
+  Future<MindfulSettings> init() async {
+    if (_initialized) return state;
     final dao = DriftDbService.instance.driftDb.uniqueRecordsDao;
-    state = await dao.loadMindfulSettings();
+    final settings = await dao.loadMindfulSettings();
     await MethodChannelService.instance
-        .updateLocale(languageCode: state.localeCode);
-
-    if (addListenerToo) {
-      /// Run after a delay to avoid database deadlock
-      /// Listen to provider and save changes to Isar database
-      Future.delayed(
-        1.seconds,
-        () => addListener(
-          fireImmediately: false,
-          (state) => dao.saveMindfulSettings(state),
-        ),
-      );
-    }
-
+        .updateLocale(languageCode: settings.localeCode);
+    if (!mounted || _initialized) return settings;
+    state = settings;
+    addListener((value) => dao.saveMindfulSettings(value),
+        fireImmediately: false);
+    _initialized = true;
     return state;
   }
 

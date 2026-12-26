@@ -16,7 +16,6 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mindful/core/services/bg_executor_service.dart';
 import 'package:mindful/core/services/crash_log_service.dart';
 import 'package:mindful/core/services/drift_db_service.dart';
-import 'package:mindful/core/services/method_channel_service.dart';
 import 'package:mindful/mindful_app.dart';
 
 /// Dart background
@@ -29,15 +28,6 @@ Future<void> initBgExecutorService() async {
 /// Flutter main app
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  /// Pre-warm Liquid Glass shaders gracefully
-  try {
-    await LiquidGlassWidgets.initialize(enablePerformanceMonitor: false);
-  } catch (_) {}
-
-  /// Initialize method channel and drift Database
-  await MethodChannelService.instance.init();
-  await DriftDbService.instance.init();
 
   FlutterError.onError = (errorDetails) {
     CrashLogService.instance.recordCrashError(
@@ -57,6 +47,15 @@ Future<void> main() async {
     );
     return !kDebugMode;
   };
+
+  // Defer shader work until a glass component is actually on screen.
+  try {
+    await LiquidGlassWidgets.initialize(
+        enablePerformanceMonitor: false, warmUpMode: GlassWarmUpMode.never);
+  } catch (error) {
+    debugPrint('Glass initialization failed: $error');
+  }
+  await DriftDbService.instance.init();
 
   /// Scale app from edge-edge behind system ui
   SystemChrome.setEnabledSystemUIMode(

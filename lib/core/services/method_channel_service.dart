@@ -40,7 +40,7 @@ class MethodChannelService {
 
   /// [DeviceInfoModel] containing information about this device on which app is running
   DeviceInfoModel get deviceInfo => _deviceInfo;
-  late DeviceInfoModel _deviceInfo;
+  DeviceInfoModel _deviceInfo = DeviceInfoModel.fromMap(const {});
 
   /// Initializes the method channel by setting a handler for incoming method calls from the native side.
   Future<void> init() async {

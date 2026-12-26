@@ -61,7 +61,7 @@ class PermissionGrantingSteps extends StatelessWidget {
                 size: 32,
               ),
             ),
-            titleText: "Mindful",
+            titleText: context.locale.app_display_name,
             subtitleText: isAccessibilityPerm
                 ? context.locale.permission_status_off
                 : context.locale.permission_status_not_allowed,

@@ -9,6 +9,30 @@ class AppLocalizationsUk extends AppLocalizations {
   AppLocalizationsUk([String locale = 'uk']) : super(locale);
 
   @override
+  String get app_display_name => 'Mindful';
+
+  @override
+  String get app_contributors => 'Contributors';
+
+  @override
+  String get original_developer => 'Original developer';
+
+  @override
+  String get persian_contributor => 'Persian localization & enhancements';
+
+  @override
+  String get copy_handle => 'Copy username';
+
+  @override
+  String get handle_copied => 'Username copied';
+
+  @override
+  String get startup_failed => 'Could not start Mindful. Please try again.';
+
+  @override
+  String get retry_startup => 'Try again';
+
+  @override
   String get mindful_tagline => 'Сфокусуйтесь на тому, що дійсно має значення';
 
   @override

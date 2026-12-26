@@ -1,5 +1,3 @@
-// ignore_for_file: empty_catches
-
 /*
  *
  *  * Copyright (c) 2024 Mindful (https://github.com/akaMrNagar/Mindful)
@@ -11,13 +9,14 @@
  */
 
 import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:mindful/core/database/app_database.dart';
 import 'package:mindful/core/services/drift_db_service.dart';
 import 'package:mindful/core/services/method_channel_service.dart';
 import 'package:mindful/core/utils/date_time_utils.dart';
 
-/// A service class responsible for logging Crashes in the Isar database.
+/// A service class responsible for logging Crashes in the Drift database.
 class CrashLogService {
   /// Private constructor to enforce singleton pattern.
   CrashLogService._();
@@ -45,22 +44,32 @@ class CrashLogService {
       /// Remove logs older than 1 month from db
       await DriftDbService.instance.driftDb.dynamicRecordsDao
           .removeCrashLogOlderThanDate(dateToday.subtract(30.days));
-    } catch (e) {}
+    } catch (e) {
+      debugPrint('Unable to import native crash logs: $e');
+    }
   }
 
   /// Create a [CrashLog] object from the provided information and stores it in the database
-  void recordCrashError(String error, String stackTrace) async {
-    /// Create log
-    final crashLog = CrashLogsTableCompanion.insert(
-      appVersion:
-          Value(MethodChannelService.instance.deviceInfo.mindfulVersion),
-      error: Value(error),
-      stackTrace: Value(stackTrace),
-      timeStamp: Value(DateTime.now()),
-    );
+  bool _writing = false;
 
-    /// Insert log to database
-    await DriftDbService.instance.driftDb.dynamicRecordsDao
-        .insertCrashLog(crashLog);
+  Future<void> recordCrashError(String error, String stackTrace) async {
+    // Database errors must never re-enter the global exception handler.
+    if (_writing) return;
+    _writing = true;
+    try {
+      final crashLog = CrashLogsTableCompanion.insert(
+        appVersion:
+            Value(MethodChannelService.instance.deviceInfo.mindfulVersion),
+        error: Value(error),
+        stackTrace: Value(stackTrace),
+        timeStamp: Value(DateTime.now()),
+      );
+      await DriftDbService.instance.driftDb.dynamicRecordsDao
+          .insertCrashLog(crashLog);
+    } catch (e) {
+      debugPrint('Unable to persist a crash log: $e');
+    } finally {
+      _writing = false;
+    }
   }
 }

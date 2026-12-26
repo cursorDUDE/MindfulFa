@@ -34,16 +34,20 @@ class ParentalControlsNotifier extends StateNotifier<ParentalControls> {
         TimeOfDayAdapter.fromMinutes(state.invincibleWindowTime.toMinutes + 10),
       );
 
-  ParentalControlsNotifier() : super(defaultParentalControlsModel) {
-    init();
-  }
+  ParentalControlsNotifier() : super(defaultParentalControlsModel);
+
+  bool _initialized = false;
 
   /// Initializes the settings state by loading from the database and setting up a listener for saving changes.
   Future<ParentalControls> init() async {
+    if (_initialized) return state;
     final dao = DriftDbService.instance.driftDb.uniqueRecordsDao;
-    state = await dao.loadParentalControls();
+    final controls = await dao.loadParentalControls();
+    if (!mounted || _initialized) return controls;
+    state = controls;
+    _initialized = true;
 
-    /// Listen to provider and save changes to Isar database
+    /// Listen to provider and save changes to Drift
     addListener(
       fireImmediately: false,
       (state) => dao.saveParentalControls(state),

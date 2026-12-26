@@ -36,7 +36,9 @@ class AppConstants {
   static const faqsUrl = "https://bemindful.vercel.app/#faqs";
 
   static String githubChangeLogUrl(String appVersion) =>
-      "https://github.com/akaMrNagar/Mindful/releases/tag/$appVersion";
+      appVersion.contains('1.2.1')
+          ? 'https://github.com/akaMrNagar/Mindful/releases'
+          : "https://github.com/akaMrNagar/Mindful/releases/tag/$appVersion";
 
   static const githubIssueDirectUrl =
       "https://github.com/akaMrNagar/Mindful/issues/new?template=bug_report.md";

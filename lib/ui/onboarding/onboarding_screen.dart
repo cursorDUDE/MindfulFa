@@ -8,14 +8,12 @@
  *
  */
 
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mindful/config/navigation/navigation_service.dart';
 import 'package:mindful/core/extensions/ext_build_context.dart';
-import 'package:mindful/core/extensions/ext_num.dart';
 import 'package:mindful/config/app_constants.dart';
 import 'package:mindful/models/permissions_model.dart';
 import 'package:mindful/providers/system/mindful_settings_provider.dart';
@@ -37,29 +35,30 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 }
 
 class _OnboardingState extends ConsumerState<OnboardingScreen> {
-  int _currentPage = 0;
+  late int _currentPage = widget.isOnboardingDone ? 3 : 0;
+  bool _finishing = false;
   ProviderSubscription? _subscription;
-  final PageController _controller = PageController();
-  final _animCurve = Curves.easeInOut;
-  final _animDuration = AppConstants.defaultAnimDuration;
-  late final List<Widget> _pages = [
-    OnboardingPage(
-      title: context.locale.onboarding_page_one_title,
-      imgArtPath: "assets/illustrations/onboarding_1.png",
-      description: context.locale.onboarding_page_one_info,
-    ),
-    OnboardingPage(
-      title: context.locale.onboarding_page_two_title,
-      imgArtPath: "assets/illustrations/onboarding_2.png",
-      description: context.locale.onboarding_page_two_info,
-    ),
-    OnboardingPage(
-      title: context.locale.onboarding_page_three_title,
-      imgArtPath: "assets/illustrations/onboarding_3.png",
-      description: context.locale.onboarding_page_three_info,
-    ),
-    const PermissionsPage(),
-  ];
+  late final PageController _controller =
+      PageController(initialPage: _currentPage);
+
+  List<Widget> get _pages => [
+        OnboardingPage(
+          title: context.locale.onboarding_page_one_title,
+          imgArtPath: "assets/illustrations/onboarding_1.png",
+          description: context.locale.onboarding_page_one_info,
+        ),
+        OnboardingPage(
+          title: context.locale.onboarding_page_two_title,
+          imgArtPath: "assets/illustrations/onboarding_2.png",
+          description: context.locale.onboarding_page_two_info,
+        ),
+        OnboardingPage(
+          title: context.locale.onboarding_page_three_title,
+          imgArtPath: "assets/illustrations/onboarding_3.png",
+          description: context.locale.onboarding_page_three_info,
+        ),
+        const PermissionsPage(),
+      ];
 
   @override
   void initState() {
@@ -70,34 +69,23 @@ class _OnboardingState extends ConsumerState<OnboardingScreen> {
     _subscription = ref.listenManual<PermissionsModel>(
       permissionProvider,
       (_, perms) {
-        final haveAllEssentialPermissions = perms.haveUsageAccessPermission &&
-            perms.haveDisplayOverlayPermission &&
-            perms.haveAlarmsPermission &&
-            perms.haveNotificationPermission;
-
-        if (!haveAllEssentialPermissions) return;
+        if (!perms.hasEssentialPermissions) return;
         _finishOnboarding();
         _subscription?.close();
       },
     );
-
-    /// Go to permissions page if already done onboarding
-    /// but user removed some essential permissions
-    if (widget.isOnboardingDone) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _skipToLastPage();
-      });
-    }
   }
 
   @override
   void dispose() {
-    super.dispose();
     _subscription?.close();
+    _controller.dispose();
+    super.dispose();
   }
 
-  void _finishOnboarding() async {
-    if (mounted) {
+  void _finishOnboarding() {
+    if (mounted && !_finishing) {
+      _finishing = true;
       ref.read(mindfulSettingsProvider.notifier).markOnboardingDone();
 
       Future.delayed(
@@ -111,144 +99,109 @@ class _OnboardingState extends ConsumerState<OnboardingScreen> {
     }
   }
 
-  void _skipToLastPage() {
-    if (mounted) {
-      _controller.animateToPage(
-        _pages.length - 1,
-        duration: _animDuration,
-        curve: _animCurve,
-      );
+  void _goTo(int page) {
+    if (!_controller.hasClients) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.jumpToPage(page);
+    } else {
+      _controller.animateToPage(page,
+          duration: AppConstants.defaultAnimDuration,
+          curve: Curves.easeOutCubic);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final isLastPage = _currentPage == _pages.length - 1;
-    final perms = ref.watch(permissionProvider);
-    final haveAllEssentialPermissions = perms.haveUsageAccessPermission &&
-        perms.haveDisplayOverlayPermission &&
-        perms.haveAlarmsPermission &&
-        perms.haveNotificationPermission;
-
+    final pages = _pages;
+    final last = _currentPage == pages.length - 1;
+    final ready =
+        ref.watch(permissionProvider.select((p) => p.hasEssentialPermissions));
+    final cs = Theme.of(context).colorScheme;
+    final labels = MaterialLocalizations.of(context);
     return PopScope(
       onPopInvokedWithResult: (didPop, _) => SystemNavigator.pop(),
       child: Scaffold(
-        body: Stack(
-          children: [
-            /// Onboarding Page
-            PageView.builder(
-              controller: _controller,
-              physics: const BouncingScrollPhysics(),
-              itemCount: _pages.length,
-              onPageChanged: (i) => setState(() => _currentPage = i),
-              itemBuilder: (context, index) => Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: _pages[index],
-              ),
-            ),
-
-            /// Overlay controls
-            SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    /// Skip button
-                    TextButton(
-                      onPressed: _skipToLastPage,
-                      child: Text(context.locale.onboarding_skip_btn_label),
-                    )
-                        .animate(target: isLastPage ? 0 : 1)
-                        .scale(duration: 100.ms),
-
-                    /// Bottom controls
-                    Container(
-                      color: Theme.of(context).colorScheme.surface,
-                      padding: const EdgeInsets.only(bottom: 32, top: 4),
-                      child: Row(
-                        children: [
-                          /// Page Dots
-                          SmoothPageIndicator(
-                            controller: _controller,
-                            count: _pages.length,
-                            effect: ExpandingDotsEffect(
-                              dotWidth: 10,
-                              dotHeight: 10,
-                              spacing: 6,
-                              expansionFactor: 2.5,
-                              dotColor: Theme.of(context)
-                                  .colorScheme
-                                  .secondaryContainer,
-                              activeDotColor:
-                                  Theme.of(context).colorScheme.primary,
-                            ),
-                          ),
-                          const Spacer(),
-
-                          /// Go to previous page
-                          IconButton.filledTonal(
-                            onPressed: () => _controller.previousPage(
-                              curve: _animCurve,
-                              duration: _animDuration,
-                            ),
-                            padding: const EdgeInsets.all(10),
-                            icon: const Icon(FluentIcons.caret_left_20_filled),
-                          )
-                              .animate(
-                                target: _currentPage > 0 && !isLastPage ? 1 : 0,
-                              )
-                              .scale(duration: 150.ms),
-                          4.hBox,
-
-                          isLastPage
-
-                              /// Finish setup
-                              ? FilledButton(
-                                  onPressed: haveAllEssentialPermissions
-                                      ? () => _finishOnboarding()
-                                      : null,
-                                  child: Text(
-                                    context.locale
-                                        .onboarding_finish_setup_btn_label,
-                                  ),
-                                ).animate(target: isLastPage ? 1 : 0).scale(
-                                    duration: 250.ms,
-                                    alignment: Directionality.of(context) ==
-                                            TextDirection.rtl
-                                        ? Alignment.centerLeft
-                                        : Alignment.centerRight,
-                                  )
-
-                              /// Go to next page
-                              : IconButton.filled(
-                                  padding: const EdgeInsets.all(10),
-                                  onPressed: () => _controller.nextPage(
-                                    curve: _animCurve,
-                                    duration: _animDuration,
-                                  ),
-                                  icon: Icon(
-                                    Directionality.of(context) ==
-                                            TextDirection.rtl
-                                        ? FluentIcons.caret_left_20_filled
-                                        : FluentIcons.caret_right_20_filled,
-                                  ),
-                                )
-                                  .animate(target: isLastPage ? 0 : 1)
-                                  .scale(duration: 150.ms),
-
-                          /// Finish setup
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            )
-          ],
-        ),
-      ),
+          body: SafeArea(
+              child: Center(
+                  child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 540),
+        child: Column(children: [
+          SizedBox(
+              height: 52,
+              child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: last
+                        ? IconButton(
+                            tooltip: labels.previousPageTooltip,
+                            onPressed: () => _goTo(_currentPage - 1),
+                            icon: const Icon(Icons.arrow_back_rounded))
+                        : TextButton(
+                            onPressed: () => _goTo(pages.length - 1),
+                            child:
+                                Text(context.locale.onboarding_skip_btn_label)),
+                  ))),
+          Expanded(
+              child: PageView.builder(
+            controller: _controller,
+            itemCount: pages.length,
+            onPageChanged: (i) => setState(() => _currentPage = i),
+            itemBuilder: (context, index) => Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 22),
+                child: pages[index]),
+          )),
+          Container(
+            margin: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+            padding: const EdgeInsetsDirectional.fromSTEB(18, 8, 8, 8),
+            decoration: BoxDecoration(
+                color: cs.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(34),
+                border:
+                    Border.all(color: cs.outlineVariant.withValues(alpha: .5))),
+            child: Row(children: [
+              SmoothPageIndicator(
+                  controller: _controller,
+                  count: pages.length,
+                  effect: ExpandingDotsEffect(
+                      dotWidth: 8,
+                      dotHeight: 8,
+                      spacing: 6,
+                      expansionFactor: 2.75,
+                      dotColor: cs.outline,
+                      activeDotColor: cs.primary)),
+              const SizedBox(width: 12),
+              Expanded(
+                  child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: last
+                    ? FilledButton(
+                        style: FilledButton.styleFrom(
+                            minimumSize: const Size(48, 48),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 8)),
+                        onPressed: ready ? _finishOnboarding : null,
+                        child: Text(
+                            context.locale.onboarding_finish_setup_btn_label,
+                            textAlign: TextAlign.center))
+                    : Row(mainAxisSize: MainAxisSize.min, children: [
+                        if (_currentPage > 0)
+                          IconButton(
+                              tooltip: labels.previousPageTooltip,
+                              onPressed: () => _goTo(_currentPage - 1),
+                              icon: const Icon(Icons.arrow_back_rounded)),
+                        IconButton.filled(
+                            tooltip: labels.nextPageTooltip,
+                            style: IconButton.styleFrom(
+                                minimumSize: const Size.square(48)),
+                            onPressed: () => _goTo(_currentPage + 1),
+                            icon: const Icon(Icons.arrow_forward_rounded)),
+                      ]),
+              )),
+            ]),
+          ),
+        ]),
+      )))),
     );
   }
 }

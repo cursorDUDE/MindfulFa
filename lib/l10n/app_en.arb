@@ -1,5 +1,13 @@
 {
     "@----------------------------- SPLASH SCREEN -----------------------------": {},
+    "app_display_name": "Mindful",
+    "app_contributors": "Contributors",
+    "original_developer": "Original developer",
+    "persian_contributor": "Persian localization & enhancements",
+    "copy_handle": "Copy username",
+    "handle_copied": "Username copied",
+    "startup_failed": "Could not start Mindful. Please try again.",
+    "retry_startup": "Try again",
     "mindful_tagline": "Focus on what truly Matters",
     "unlock_button_label": "Unlock",
     "@----------------------------- APP PERMISSIONS -----------------------------": {},

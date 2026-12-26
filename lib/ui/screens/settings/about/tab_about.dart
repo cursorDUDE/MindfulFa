@@ -31,6 +31,8 @@ import 'package:mindful/ui/common/styled_text.dart';
 import 'package:mindful/ui/common/sliver_tabs_bottom_padding.dart';
 import 'package:mindful/ui/common/directional_chevron_icon.dart';
 
+import 'contributors_card.dart';
+
 class TabAbout extends ConsumerWidget {
   const TabAbout({super.key});
 
@@ -43,7 +45,7 @@ class TabAbout extends ConsumerWidget {
 
         /// Breathing logo
         BreathingWidget(
-          dimension: min(360, MediaQuery.of(context).size.width * 0.7),
+          dimension: min(184, MediaQuery.sizeOf(context).width * 0.42),
           child: RoundedContainer(
             circularRadius: 120,
             color: Theme.of(context).colorScheme.secondaryContainer,
@@ -52,9 +54,11 @@ class TabAbout extends ConsumerWidget {
           ),
         ).sliver,
 
+        12.vSliverBox,
+
         /// Title
-        const StyledText(
-          "Mindful",
+        StyledText(
+          context.locale.app_display_name,
           fontSize: 32,
           fontWeight: FontWeight.bold,
         ).centered.sliver,
@@ -66,7 +70,9 @@ class TabAbout extends ConsumerWidget {
           isSubtitle: true,
         ).centered.sliver,
 
-        24.vSliverBox,
+        ContentSectionHeader(title: context.locale.app_contributors).sliver,
+        const ContributorsCard().sliver,
+        20.vSliverBox,
 
         /// Donation box
         SliverPrimaryActionContainer(
@@ -79,7 +85,7 @@ class TabAbout extends ConsumerWidget {
             icon: const Icon(FluentIcons.heart_20_filled),
             label: Text(context.locale.donation_card_button_donate),
             onPressed: () => MethodChannelService.instance
-                .launchUrl(AppConstants.githubFeedbackSectionUrl),
+                .launchUrl(AppConstants.gitHubDonationSectionUrl),
           ),
         ),
 
