@@ -40,7 +40,7 @@ android {
     defaultConfig {
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
-        applicationId "com.mindful.android"
+        applicationId "com.mindfulfa.android"
         minSdkVersion defaultMinSdkVersion
         targetSdkVersion flutter.targetSdkVersion
         versionCode flutterVersionCode.toInteger()
@@ -64,7 +64,7 @@ android {
             ndk {
                 debugSymbolLevel 'full'
             }
-            resValue "string", "app_name", "Mindful"
+            resValue "string", "app_name", "MindfulFa"
             signingConfig signingConfigs.release
 
             // If you see "SigningConfig 'release' is missing required property 'storeFile'",  
@@ -96,6 +96,11 @@ android {
         viewBinding true
         resValues true
     }
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
 }
 
 flutter {
@@ -105,5 +110,8 @@ flutter {
 dependencies {
     implementation 'androidx.work:work-runtime:2.10.1'
     implementation 'androidx.appcompat:appcompat:1.7.1'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
 }
 

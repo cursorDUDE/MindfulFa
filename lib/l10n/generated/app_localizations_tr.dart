@@ -353,18 +353,8 @@ class AppLocalizationsTr extends AppLocalizations {
       'En az bir dikkat dağıtıcı uygulama seçin.';
 
   @override
-  String get donation_card_title => 'Bizi destekleyin';
-
-  @override
-  String get donation_card_info =>
-      'Mindful ücretsiz ve açık kaynak kodludur, aylar süren özverili çalışmalarla geliştirilmiştir. Eğer size yardımcı olduysa, bağışınız bizim için dünyalara bedeldir. Her katkı, onu herkes için geliştirmeye ve sürdürmeye devam etmemize yardımcı olur.';
-
-  @override
   String get operation_failed_snack_alert =>
       'Operasyon başarısız oldu, bir şeyler ters gitti!';
-
-  @override
-  String get donation_card_button_donate => 'Bağış';
 
   @override
   String get app_restart_dialog_title => 'Yeniden Başlatma Gerekli';
@@ -1560,4 +1550,411 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get more_details_button => 'Daha fazla bilgi';
+
+  @override
+  String get dashboard_productivity => 'Productivity';
+
+  @override
+  String get dashboard_habits => 'Habits';
+
+  @override
+  String get dashboard_habits_info => 'Build better habits and track them.';
+
+  @override
+  String get dashboard_tasks => 'Tasks and todos';
+
+  @override
+  String get dashboard_tasks_info => 'Plan your future with tasks and todos.';
+
+  @override
+  String get dashboard_notes => 'Notes and lists';
+
+  @override
+  String get dashboard_notes_info => 'Capture thoughts, checklists, or ideas.';
+
+  @override
+  String get feature_soon => 'Coming soon...';
+
+  @override
+  String get feature_pending => 'Work in progress';
+
+  @override
+  String get group_social => 'Social media';
+
+  @override
+  String get group_entertainment => 'Entertainment';
+
+  @override
+  String get reminder_none => 'None';
+
+  @override
+  String get reminder_toast => 'Toast';
+
+  @override
+  String get reminder_notification => 'Notification';
+
+  @override
+  String get reminder_overlay => 'Overlay';
+
+  @override
+  String get persian_feedback => 'Message Parsa on Telegram';
+
+  @override
+  String get edition_footer => 'Made with ❤️';
+
+  @override
+  String get pomodoro_title => 'Pomodoro';
+
+  @override
+  String get pomodoro_subtitle => 'Strict focus with forced returns';
+
+  @override
+  String get pomodoro_tile_subtitle => 'Focus, short breaks and an app lock';
+
+  @override
+  String get pomodoro_off_title => 'Pomodoro is off';
+
+  @override
+  String get pomodoro_off_info =>
+      'Turn it on whenever you like. Your settings are kept.';
+
+  @override
+  String get pomodoro_turn_on => 'Turn on';
+
+  @override
+  String get pomodoro_cannot_disable =>
+      'It cannot be turned off during a strict session';
+
+  @override
+  String get pomodoro_preset_classic => 'Classic';
+
+  @override
+  String get pomodoro_preset_deep => 'Deep work';
+
+  @override
+  String get pomodoro_preset_light => 'Light';
+
+  @override
+  String get pomodoro_preset_custom => 'Custom';
+
+  @override
+  String get pomodoro_plan => 'Time plan';
+
+  @override
+  String get pomodoro_focus => 'Focus';
+
+  @override
+  String get pomodoro_short_break => 'Short break';
+
+  @override
+  String get pomodoro_long_break => 'Long break';
+
+  @override
+  String get pomodoro_rounds => 'Pomodoros per block';
+
+  @override
+  String get pomodoro_sets => 'Blocks';
+
+  @override
+  String pomodoro_minutes(String value) {
+    return '$value min';
+  }
+
+  @override
+  String pomodoro_hours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String pomodoro_hours_minutes(String hours, String minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String pomodoro_block_summary(String rounds, String duration, String rest) {
+    return '$rounds pomodoros = $duration, then $rest rest';
+  }
+
+  @override
+  String pomodoro_single_block_summary(String rounds, String duration) {
+    return '$rounds pomodoros = $duration';
+  }
+
+  @override
+  String pomodoro_total(String duration, String time) {
+    return 'Total $duration · ends around $time';
+  }
+
+  @override
+  String get pomodoro_app_lock => 'App lock';
+
+  @override
+  String get pomodoro_locked_apps => 'Locked during focus';
+
+  @override
+  String get pomodoro_locked_apps_empty => 'Choose the apps that distract you';
+
+  @override
+  String pomodoro_apps_count(String count) {
+    return '$count apps';
+  }
+
+  @override
+  String get pomodoro_break_apps => 'Open during breaks';
+
+  @override
+  String get pomodoro_break_apps_info =>
+      'Only for the break, then locked again automatically';
+
+  @override
+  String get pomodoro_break_apps_empty => 'None: fully locked in breaks too';
+
+  @override
+  String get pomodoro_pick_locked_first => 'Choose the locked apps first';
+
+  @override
+  String get pomodoro_import_focus => 'Add the Focus mode list';
+
+  @override
+  String get pomodoro_import_none => 'The Focus mode list is empty';
+
+  @override
+  String get pomodoro_shorts_note =>
+      'Reels, Shorts, Spotlight and TikTok stay blocked for the whole session, breaks included.';
+
+  @override
+  String get pomodoro_strictness => 'Strictness';
+
+  @override
+  String get pomodoro_flexible => 'Normal';
+
+  @override
+  String get pomodoro_flexible_info =>
+      'You can end the session after a confirmation';
+
+  @override
+  String get pomodoro_strict => 'Strict';
+
+  @override
+  String get pomodoro_strict_info =>
+      'Ending the session needs a 60 second wait and typing a sentence';
+
+  @override
+  String get pomodoro_iron => 'Iron';
+
+  @override
+  String get pomodoro_iron_info =>
+      'The session cannot be stopped; only emergency exits and calls';
+
+  @override
+  String get pomodoro_lock_settings => 'Lock phone settings';
+
+  @override
+  String get pomodoro_lock_settings_info =>
+      'Stops uninstalling the app or turning the lock off';
+
+  @override
+  String get pomodoro_dnd => 'Do not disturb while focusing';
+
+  @override
+  String get pomodoro_dnd_info => 'Notifications come back during breaks';
+
+  @override
+  String get pomodoro_start => 'Start focusing';
+
+  @override
+  String get pomodoro_confirm_title => 'Ready?';
+
+  @override
+  String pomodoro_confirm_flexible(String duration) {
+    return '$duration of focus and breaks starts now.';
+  }
+
+  @override
+  String pomodoro_confirm_strict(String duration) {
+    return '$duration starts now. Ending the session early needs a 60 second wait and a typed sentence.';
+  }
+
+  @override
+  String pomodoro_confirm_iron(String duration) {
+    return '$duration starts now and cannot be stopped until it ends.';
+  }
+
+  @override
+  String get pomodoro_confirm_button => 'Start';
+
+  @override
+  String get pomodoro_error_no_apps => 'Choose at least one app to lock';
+
+  @override
+  String get pomodoro_error_too_long => 'A session can be at most 12 hours';
+
+  @override
+  String get pomodoro_error_permissions =>
+      'Grant the required permissions first';
+
+  @override
+  String get pomodoro_error_generic => 'Could not start the session';
+
+  @override
+  String get pomodoro_permissions_title => 'One-time setup';
+
+  @override
+  String get pomodoro_permissions_info =>
+      'Needed for a lock that cannot be walked around';
+
+  @override
+  String get pomodoro_perm_accessibility =>
+      'Accessibility (lock and short videos)';
+
+  @override
+  String get pomodoro_perm_overlay => 'Display over other apps';
+
+  @override
+  String get pomodoro_perm_usage => 'Usage access';
+
+  @override
+  String get pomodoro_perm_notifications => 'Notifications';
+
+  @override
+  String get pomodoro_perm_alarms => 'Exact alarms (break ends on time)';
+
+  @override
+  String get pomodoro_perm_battery => 'Unrestricted battery use';
+
+  @override
+  String get pomodoro_perm_dnd => 'Do not disturb access';
+
+  @override
+  String get pomodoro_required => 'Required';
+
+  @override
+  String get pomodoro_recommended => 'Recommended';
+
+  @override
+  String get pomodoro_grant => 'Allow';
+
+  @override
+  String pomodoro_round_of(String current, String total) {
+    return 'Pomodoro $current of $total';
+  }
+
+  @override
+  String pomodoro_next(String phase, String duration) {
+    return 'Next: $phase · $duration';
+  }
+
+  @override
+  String get pomodoro_next_finish => 'Final focus round of the session';
+
+  @override
+  String get pomodoro_locked_now => 'Locked right now';
+
+  @override
+  String get pomodoro_open_now => 'Open during this break';
+
+  @override
+  String get pomodoro_skip_break => 'Back to focus now';
+
+  @override
+  String get pomodoro_filter_off =>
+      'Accessibility is off, so short videos cannot be filtered. Instagram, YouTube and similar apps stay closed until you turn it on.';
+
+  @override
+  String get pomodoro_turn_on_accessibility => 'Turn on accessibility';
+
+  @override
+  String get pomodoro_end => 'End session';
+
+  @override
+  String get pomodoro_end_confirm => 'The remaining rounds will be dropped.';
+
+  @override
+  String get pomodoro_emergency_exit => 'Give up session';
+
+  @override
+  String pomodoro_pass_button(String left) {
+    return '5 minute emergency exit ($left of 3)';
+  }
+
+  @override
+  String pomodoro_pass_info(String left) {
+    return 'Your locked apps open for 5 minutes. Reels and Shorts stay blocked and the session keeps running. $left left today.';
+  }
+
+  @override
+  String get pomodoro_pass_use => 'Use a pass';
+
+  @override
+  String get pomodoro_pass_none =>
+      'No emergency exits left today. You get 3 again tomorrow.';
+
+  @override
+  String get pomodoro_pass_title => 'Emergency exit';
+
+  @override
+  String get pomodoro_pass_active => 'Your apps are open for now';
+
+  @override
+  String get pomodoro_pass_end => 'Lock again and focus';
+
+  @override
+  String get pomodoro_pass_note =>
+      'Every level gives you 3 emergency exits of 5 minutes a day.';
+
+  @override
+  String pomodoro_exit_wait(String seconds) {
+    return 'Wait $seconds seconds. Do you really want to give up?';
+  }
+
+  @override
+  String get pomodoro_exit_type => 'To end the session, type this sentence:';
+
+  @override
+  String get pomodoro_exit_phrase => 'I am giving up my focus';
+
+  @override
+  String get pomodoro_exit_wrong => 'The sentence does not match';
+
+  @override
+  String get pomodoro_exit_keep => 'Keep focusing';
+
+  @override
+  String get pomodoro_iron_locked =>
+      'Iron mode: the session cannot be stopped until the last focus ends.';
+
+  @override
+  String get pomodoro_done_title => 'Session complete!';
+
+  @override
+  String pomodoro_done_info(String count) {
+    return 'You finished $count pomodoros';
+  }
+
+  @override
+  String get pomodoro_stopped_title => 'Session ended early';
+
+  @override
+  String pomodoro_stopped_info(String done, String total) {
+    return '$done of $total pomodoros finished';
+  }
+
+  @override
+  String get pomodoro_today => 'Today';
+
+  @override
+  String pomodoro_today_stats(String rounds, String duration) {
+    return '$rounds pomodoros · $duration of focus';
+  }
+
+  @override
+  String get pomodoro_dashboard_idle => 'Start a strict focus block';
+
+  @override
+  String pomodoro_live(String phase, String time) {
+    return '$phase · $time left';
+  }
+
+  @override
+  String get pomodoro_exit_confirm => 'End session';
 }

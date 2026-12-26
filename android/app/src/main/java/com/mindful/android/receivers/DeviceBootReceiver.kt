@@ -23,6 +23,7 @@ import androidx.work.WorkManager
 import com.mindful.android.helpers.AlarmTasksSchedulingHelper
 import com.mindful.android.helpers.device.NotificationHelper
 import com.mindful.android.helpers.storage.SharedPrefsHelper
+import com.mindful.android.pomodoro.PomodoroService
 import com.mindful.android.workers.FlutterBgExecutionWorker
 import com.mindful.android.workers.FlutterBgExecutionWorker.Companion.FLUTTER_TASK_ID
 
@@ -48,6 +49,9 @@ class DeviceBootReceiver : BroadcastReceiver() {
                 try {
                     // Register channels before starting foreground services
                     NotificationHelper.registerNotificationChannels(context.applicationContext)
+
+                    // A running Pomodoro session continues after a reboot or update
+                    PomodoroService.ensureRunning(context)
 
                     // Reschedule midnight reset task
                     AlarmTasksSchedulingHelper.scheduleMidnightResetTask(context, false)

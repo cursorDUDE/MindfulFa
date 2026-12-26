@@ -31,6 +31,28 @@ class AppTheme {
     },
   );
 
+  static const persianColorNames = {
+    'Amber': 'کهربایی',
+    'Blue': 'آبی',
+    'Blue Grey': 'آبی خاکستری',
+    'Brown': 'قهوه\u200cای',
+    'Cyan': 'فیروزه\u200cای',
+    'Deep Orange': 'نارنجی تیره',
+    'Deep Purple': 'بنفش تیره',
+    'Green': 'سبز',
+    'Grey': 'خاکستری',
+    'Indigo': 'نیلی',
+    'Light Blue': 'آبی روشن',
+    'Light Green': 'سبز روشن',
+    'Lime': 'لیمویی',
+    'Orange': 'نارنجی',
+    'Pink': 'صورتی',
+    'Purple': 'بنفش',
+    'Red': 'قرمز',
+    'Teal': 'سبزآبی',
+    'Yellow': 'زرد',
+  };
+
   static final materialColors = <String, MaterialColor>{
     'Amber': Colors.amber,
     'Blue': Colors.blue,
@@ -146,14 +168,16 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: cs.surfaceContainerHighest.withValues(alpha: isDark ? 0.45 : 0.6),
+        fillColor:
+            cs.surfaceContainerHighest.withValues(alpha: isDark ? 0.45 : 0.6),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
           borderSide: BorderSide(color: glassBorderColor),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide: BorderSide(color: cs.outlineVariant.withValues(alpha: 0.45)),
+          borderSide:
+              BorderSide(color: cs.outlineVariant.withValues(alpha: 0.45)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),

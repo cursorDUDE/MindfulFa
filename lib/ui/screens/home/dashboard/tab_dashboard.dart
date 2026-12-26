@@ -10,6 +10,8 @@
 
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:mindful/providers/focus/focus_mode_provider.dart';
+import 'package:mindful/ui/screens/home/dashboard/channel_invite.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mindful/config/navigation/app_routes.dart';
@@ -29,6 +31,7 @@ import 'package:mindful/ui/controllers/tab_controller_provider.dart';
 import 'package:mindful/ui/screens/home/dashboard/glance_cards/focus_daily_glance.dart';
 import 'package:mindful/ui/screens/home/dashboard/glance_cards/screen_time_glance.dart';
 import 'package:mindful/ui/screens/home/dashboard/glance_cards_grid.dart';
+import 'package:mindful/ui/screens/pomodoro/pomodoro_entry_card.dart';
 import 'package:mindful/ui/screens/home/dashboard/sliver_tips_and_tricks.dart';
 import 'package:mindful/ui/transitions/default_effects.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -43,6 +46,12 @@ class TabDashboard extends ConsumerWidget {
     final isUsageLoading =
         ref.watch(todaysAppsUsageProvider.select((v) => v.isLoading));
 
+    final session = ref.watch(focusModeProvider.select((v) => v.activeSession));
+    final mayInvite = Localizations.localeOf(context).languageCode == 'fa' &&
+        !isUsageLoading &&
+        session.hasValue &&
+        session.value == null &&
+        !session.isLoading;
     return DefaultRefreshIndicator(
       onRefresh: () async => ref
           .read(todaysAppsUsageProvider.notifier)
@@ -56,6 +65,9 @@ class TabDashboard extends ConsumerWidget {
           MultiSliver(
             children: [
               8.vBox,
+
+              /// Strict Pomodoro
+              const PomodoroEntryCard(),
               Skeletonizer.zone(
                 enabled: isUsageLoading,
                 enableSwitchAnimation: true,
@@ -110,6 +122,8 @@ class TabDashboard extends ConsumerWidget {
               interval: 100.ms,
             ),
           ),
+
+          if (mayInvite) const SliverToBoxAdapter(child: ChannelInvite()),
 
           /// Tips and tricks
           const SliverTipsAndTricks(),
@@ -173,17 +187,28 @@ class TabDashboard extends ConsumerWidget {
 
   static List<Widget> _productivity(BuildContext context) => [
         /// Productivity
-        const ContentSectionHeader(title: "Productivity"),
+        ContentSectionHeader(title: context.locale.dashboard_productivity),
+
+        /// Pomodoro, listed even while switched off so it can be turned on
+        DefaultListTile(
+          position: ItemPosition.top,
+          leadingIcon: FluentIcons.timer_20_regular,
+          titleText: context.locale.pomodoro_title,
+          subtitleText: context.locale.pomodoro_tile_subtitle,
+          trailing: const DirectionalChevronIcon(),
+          onPressed: () =>
+              Navigator.of(context).pushNamed(AppRoutes.pomodoroPath),
+        ),
 
         /// Habits
         DefaultListTile(
-          position: ItemPosition.top,
+          position: ItemPosition.mid,
           leadingIcon: FluentIcons.drink_coffee_20_regular,
-          titleText: "Habits",
-          subtitleText: "Build better habits and track them.",
+          titleText: context.locale.dashboard_habits,
+          subtitleText: context.locale.dashboard_habits_info,
           trailing: const DirectionalChevronIcon(),
           onPressed: () => context.showSnackAlert(
-            "Coming soon...",
+            context.locale.feature_soon,
             icon: FluentIcons.info_20_filled,
           ),
         ),
@@ -192,11 +217,11 @@ class TabDashboard extends ConsumerWidget {
         DefaultListTile(
           position: ItemPosition.mid,
           leadingIcon: FluentIcons.reading_list_20_regular,
-          titleText: "Tasks and todos",
-          subtitleText: "Plan your future with tasks and todos.",
+          titleText: context.locale.dashboard_tasks,
+          subtitleText: context.locale.dashboard_tasks_info,
           trailing: const DirectionalChevronIcon(),
           onPressed: () => context.showSnackAlert(
-            "Coming soon...",
+            context.locale.feature_soon,
             icon: FluentIcons.info_20_filled,
           ),
         ),
@@ -205,11 +230,11 @@ class TabDashboard extends ConsumerWidget {
         DefaultListTile(
           position: ItemPosition.bottom,
           leadingIcon: FluentIcons.note_20_regular,
-          titleText: "Notes and lists",
-          subtitleText: "Capture thoughts, checklists, or ideas.",
+          titleText: context.locale.dashboard_notes,
+          subtitleText: context.locale.dashboard_notes_info,
           trailing: const DirectionalChevronIcon(),
           onPressed: () => context.showSnackAlert(
-            "Coming soon...",
+            context.locale.feature_soon,
             icon: FluentIcons.info_20_filled,
           ),
         ),

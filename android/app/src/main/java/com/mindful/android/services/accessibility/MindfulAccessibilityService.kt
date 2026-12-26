@@ -11,18 +11,21 @@
  */
 package com.mindful.android.services.accessibility
 
+import com.mindful.android.utils.appString
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityEvent.TYPE_VIEW_SCROLLED
 import android.view.accessibility.AccessibilityEvent.TYPE_WINDOWS_CHANGED
 import android.view.accessibility.AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
 import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityWindowInfo
 import android.widget.Toast
 import com.mindful.android.AppConstants.FACEBOOK_PACKAGE
 import com.mindful.android.AppConstants.INSTAGRAM_PACKAGE
@@ -35,6 +38,9 @@ import com.mindful.android.enums.PlatformFeatures
 import com.mindful.android.helpers.device.PermissionsHelper
 import com.mindful.android.helpers.storage.SharedPrefsHelper
 import com.mindful.android.models.Wellbeing
+import com.mindful.android.pomodoro.PomodoroService
+import com.mindful.android.pomodoro.PomodoroStore
+import com.mindful.android.pomodoro.ScreenApps
 import com.mindful.android.receivers.DeviceAppsChangedReceiver
 import com.mindful.android.utils.ThreadUtils
 import com.mindful.android.utils.executors.Throttler
@@ -48,11 +54,11 @@ class MindfulAccessibilityService : AccessibilityService(), OnSharedPreferenceCh
     companion object {
         private const val TAG = "Mindful.MindfulAccessibilityService"
 
-        const val ACTION_PERFORM_HOME_PRESS = "com.mindful.android.action.performHomePress"
+        const val ACTION_PERFORM_HOME_PRESS = "com.mindfulfa.android.action.performHomePress"
         const val ACTION_MIDNIGHT_ACCESSIBILITY_RESET =
-            "com.mindful.android.action.midnightAccessibilityReset"
+            "com.mindfulfa.android.action.midnightAccessibilityReset"
         const val ACTION_TAMPER_PROTECTION_CHANGED =
-            "com.mindful.android.action.tamperProtectionChanged"
+            "com.mindfulfa.android.action.tamperProtectionChanged"
 
         // Set of desired events which will be processed
         private val desiredEvents = setOf(
@@ -64,6 +70,20 @@ class MindfulAccessibilityService : AccessibilityService(), OnSharedPreferenceCh
         private val browserPackages = mutableSetOf<String>()
         private val shortsPlatformPackages = mutableSetOf<String>()
         private val devicePlatformPackages = mutableSetOf<String>()
+
+        /** Short-video feeds that are always blocked during a Pomodoro session. */
+        private val POMODORO_BLOCKED_FEATURES = setOf(
+            PlatformFeatures.INSTAGRAM_REELS,
+            PlatformFeatures.SNAPCHAT_SPOTLIGHT,
+            PlatformFeatures.FACEBOOK_REELS,
+            PlatformFeatures.REDDIT_SHORTS,
+            PlatformFeatures.YOUTUBE_SHORTS,
+        )
+
+        /** The connected service, used by the Pomodoro lock. */
+        @Volatile
+        var instance: MindfulAccessibilityService? = null
+            private set
     }
 
 
@@ -79,7 +99,54 @@ class MindfulAccessibilityService : AccessibilityService(), OnSharedPreferenceCh
     private lateinit var deviceFeaturesManager: DeviceFeaturesManager
     private lateinit var trackingManager: TrackingManager
 
+    /** The user's own settings. */
+    private var userWellbeing = Wellbeing()
+
+    /** What is enforced right now: the user's settings plus the Pomodoro shield. */
     private var wellbeing = Wellbeing()
+
+    @Volatile
+    private var pomodoroShield = false
+
+    private fun effective(user: Wellbeing): Wellbeing =
+        if (!pomodoroShield) user
+        else user.copy(
+            blockedFeatures = user.blockedFeatures + POMODORO_BLOCKED_FEATURES,
+            allowedShortsTimeMs = -1L,
+        )
+
+    /** Turns the short-video shield on or off with the Pomodoro session. */
+    @Synchronized
+    fun refreshPomodoro() {
+        val active = PomodoroStore.session(this) != null
+        if (active == pomodoroShield) return
+        pomodoroShield = active
+        wellbeing = effective(userWellbeing)
+        refreshServiceConfig()
+    }
+
+    /** App windows on screen. Null when window information is unavailable. */
+    fun screenApps(): ScreenApps? = runCatching {
+        var primary: String? = null
+        val others = LinkedHashSet<String>()
+        val pip = LinkedHashSet<String>()
+        for (window in windows) {
+            if (window.type != AccessibilityWindowInfo.TYPE_APPLICATION) continue
+            val app = window.root?.packageName?.toString() ?: continue
+            when {
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+                        window.isInPictureInPictureMode -> pip.add(app)
+
+                primary == null && (window.isFocused || window.isActive) -> primary = app
+                else -> others.add(app)
+            }
+        }
+        if (primary == null) {
+            primary = others.firstOrNull() ?: rootInActiveWindow?.packageName?.toString()
+        }
+        primary?.let(others::remove)
+        ScreenApps(primary, others.toList(), pip.toList())
+    }.getOrNull()
 
     override fun onCreate() {
         super.onCreate()
@@ -100,7 +167,9 @@ class MindfulAccessibilityService : AccessibilityService(), OnSharedPreferenceCh
 
         // Register shared prefs listener and load data
         SharedPrefsHelper.registerUnregisterListenerToListenablePrefs(this, true, this)
-        wellbeing = SharedPrefsHelper.getSetWellBeingSettings(this, null)
+        userWellbeing = SharedPrefsHelper.getSetWellBeingSettings(this, null)
+        pomodoroShield = PomodoroStore.session(this) != null
+        wellbeing = effective(userWellbeing)
 
         // Register listener for install and uninstall events
         deviceAppsChangedReceiver.register(this)
@@ -128,8 +197,10 @@ class MindfulAccessibilityService : AccessibilityService(), OnSharedPreferenceCh
     }
 
     override fun onServiceConnected() {
+        instance = this
         refreshServiceConfig()
         trackingManager.stopManualTracking()
+        PomodoroService.ensureRunning(this)
         Log.d(TAG, "onCreate: Accessibility service started successfully")
         super.onServiceConnected()
     }
@@ -138,6 +209,9 @@ class MindfulAccessibilityService : AccessibilityService(), OnSharedPreferenceCh
         try {
             // If not desired event or executor is shutdown, then just return
             if (!desiredEvents.contains(event.eventType) || executorService.isShutdown) return
+
+            // Let the Pomodoro lock react to app switches immediately
+            if (event.eventType != TYPE_VIEW_SCROLLED) PomodoroService.onWindowsChanged()
 
             executorService.submit {
                 // Determine package and event source node
@@ -224,7 +298,7 @@ class MindfulAccessibilityService : AccessibilityService(), OnSharedPreferenceCh
                 // Post Toast to main thread
                 Toast.makeText(
                     this@MindfulAccessibilityService,
-                    getString(R.string.toast_blocked_content),
+                    appString(R.string.toast_blocked_content),
                     Toast.LENGTH_LONG
                 ).show()
             }
@@ -312,7 +386,8 @@ class MindfulAccessibilityService : AccessibilityService(), OnSharedPreferenceCh
         changedKey?.let { key ->
             if (key == SharedPrefsHelper.PREF_KEY_WELLBEING_SETTINGS) {
                 Log.d(TAG, "OnSharedPrefsChanged: Key changed = $changedKey")
-                wellbeing = SharedPrefsHelper.getSetWellBeingSettings(this, null)
+                userWellbeing = SharedPrefsHelper.getSetWellBeingSettings(this, null)
+                wellbeing = effective(userWellbeing)
                 refreshServiceConfig()
             }
         }
@@ -321,7 +396,15 @@ class MindfulAccessibilityService : AccessibilityService(), OnSharedPreferenceCh
     override fun onInterrupt() {
     }
 
+    override fun onUnbind(intent: Intent?): Boolean {
+        instance = null
+        // The lock keeps working from usage events while accessibility is off
+        PomodoroService.ensureRunning(this)
+        return super.onUnbind(intent)
+    }
+
     override fun onDestroy() {
+        instance = null
         try {
             executorService.shutdownNow()
             trackingManager.startManualTracking()

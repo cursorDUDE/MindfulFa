@@ -1,5 +1,7 @@
 package com.mindful.android.services.tracking
 
+import com.mindful.android.utils.AppLanguage
+import com.mindful.android.utils.appString
 import android.app.NotificationManager
 import android.app.Service.NOTIFICATION_SERVICE
 import android.content.Context
@@ -22,6 +24,7 @@ import com.mindful.android.helpers.device.NotificationHelper
 import com.mindful.android.helpers.device.NotificationHelper.USAGE_REMINDERS_CHANNEL_ID
 import com.mindful.android.helpers.storage.SharedPrefsHelper
 import com.mindful.android.models.RestrictionState
+import com.mindful.android.pomodoro.PomodoroService
 import com.mindful.android.services.accessibility.MindfulAccessibilityService
 import com.mindful.android.services.accessibility.MindfulAccessibilityService.Companion.ACTION_PERFORM_HOME_PRESS
 import com.mindful.android.services.tracking.OverlayBuilder.getAppLabelAndIcon
@@ -71,9 +74,12 @@ class OverlayManager(
     ) {
         // Return if overlay is not null
         if (overlays.isNotEmpty()) return
+        // The Pomodoro lock already covers this app
+        if (PomodoroService.isLocking(packageName)) return
 
         ThreadUtils.runOnMainThread {
             runCatching {
+                if (overlays.isNotEmpty()) return@runOnMainThread
 
                 // Notify, stop and return if don't have overlay permission
                 if (!haveOverlayPermission(context)) {
@@ -82,7 +88,7 @@ class OverlayManager(
 
                 // Build overlay
                 val sheetOverlay = OverlayBuilder.buildFullScreenOverlay(
-                    context = context,
+                    baseContext = context,
                     packageName = packageName,
                     state = restrictionState,
                     dismissOverlay = ::dismissSheetOverlay,
@@ -182,9 +188,9 @@ class OverlayManager(
         // Resolve app icon and label
         val (appName, appIcon) = getAppLabelAndIcon(context, packageName)
 
-        val msg = context.getString(
+        val msg = context.appString(
             R.string.app_screen_time_usage_info,
-            DateTimeUtils.minutesToTimeStr(screenTimeUsedInMins)
+            DateTimeUtils.minutesToTimeStr(screenTimeUsedInMins, AppLanguage.isPersian(context))
         )
         notificationManager.notify(
             302,
@@ -202,7 +208,7 @@ class OverlayManager(
                 .setContentIntent(
                     AppUtils.getPendingIntentForMindfulUri(
                         context,
-                        "com.mindful.android://open/appDashboard?package=$packageName"
+                        "com.mindfulfa.android://open/appDashboard?package=$packageName"
                     )
                 )
                 .build()

@@ -121,7 +121,7 @@ class _LaunchLimitDialogState extends State<_LaunchLimitDialog> {
                         FlipCountdownText(
                           duration: _timeLeft,
                           alwaysShowMinutes:
-                              widget.timerDuration.inSeconds > 60,
+                              widget.timerDuration.inSeconds >= 60,
                         ),
                       ],
                     ),

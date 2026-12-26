@@ -1,5 +1,6 @@
 package com.mindful.android.widgets
 
+import com.mindful.android.utils.AppLanguage
 import android.app.PendingIntent
 import android.app.usage.UsageStatsManager
 import android.appwidget.AppWidgetManager
@@ -22,7 +23,7 @@ import com.mindful.android.utils.ThreadUtils
 class ScreenUsageWidgetProvider : AppWidgetProvider() {
     companion object {
         private const val TAG = "Mindful.ScreenUsageWidgetProvider"
-        private const val ACTION_REFRESH_WIDGET = "com.mindful.android.action.refreshScreenUsageWidgetProvider"
+        private const val ACTION_REFRESH_WIDGET = "com.mindfulfa.android.action.refreshScreenUsageWidgetProvider"
     }
 
 
@@ -148,7 +149,7 @@ class ScreenUsageWidgetProvider : AppWidgetProvider() {
                 // Total usage
                 it.setTextViewText(
                     R.id.total_screen_time,
-                    DateTimeUtils.minutesToTimeStr(totalUsageMinutes)
+                    DateTimeUtils.minutesToTimeStr(totalUsageMinutes, AppLanguage.isPersian(context))
                 )
 
                 // List of mapped (rowId, timeViewId, nameViewId)
@@ -175,7 +176,7 @@ class ScreenUsageWidgetProvider : AppWidgetProvider() {
                     rows.forEachIndexed { index, (rowId, timeId, nameId) ->
                         if (index < topAppsUsage.size) {
                             val (appName, minutes) = topAppsUsage[index]
-                            val time = DateTimeUtils.minutesToTimeStr(minutes).let { s ->
+                            val time = DateTimeUtils.minutesToTimeStr(minutes, AppLanguage.isPersian(context)).let { s ->
                                 s.split(" ").firstOrNull() ?: s
                             }
 
@@ -208,7 +209,7 @@ class ScreenUsageWidgetProvider : AppWidgetProvider() {
     private fun setUpClickListener(context: Context, views: RemoteViews) {
         val launchPendingIntent = AppUtils.getPendingIntentForMindfulUri(
             context,
-            "com.mindful.android://open/home?tab=1"
+            "com.mindfulfa.android://open/home?tab=1"
         )
         val refreshPendingIntent = PendingIntent.getBroadcast(
             context,

@@ -1,4 +1,9 @@
 import 'dart:io';
+import 'package:mindful/ui/common/flip_countdown_text.dart';
+import 'package:mindful/ui/common/sliver_tabs_bottom_padding.dart';
+import 'package:mindful/ui/screens/home/dashboard/channel_invite.dart';
+import 'package:mindful/ui/screens/active_session/timer_progress_clock.dart';
+
 import 'dart:ffi' show DynamicLibrary;
 import 'package:sqlite3/open.dart';
 import 'dart:ui' as ui;
@@ -36,7 +41,7 @@ Future<Object?> android(MethodCall c) async {
   calls.add(c.method);
   if (c.method == 'getDeviceInfo') {
     if (fail) throw PlatformException(code: 'unavailable');
-    return {'sdkVersion': 34, 'mindfulVersion': 'v1.2.1'};
+    return {'sdkVersion': 34, 'mindfulVersion': 'v1.3.0'};
   }
   if (c.method.startsWith('getAndAsk')) return false;
   if (c.method == 'updateLocale') return true;
@@ -163,12 +168,128 @@ void main() {
     final data = ChangeLogsData();
     final notes =
         data.getFormattedChangeLogs(persian: true).whereType<ChangeLog>();
-    expect(notes.first.label, 'راه‌اندازی پایدارتر');
+    expect(notes.first.label, 'پومودوروی سخت‌گیرانه');
     expect(
         notes.every((item) => RegExp(r'[آ-ی]').hasMatch(item.label)), isTrue);
     expect(data.getFormattedChangeLogs().whereType<ChangeLog>().first.label,
-        'Quick Focus Tile');
+        'Strict Pomodoro');
   });
+  test('countdown boundaries and localization', () {
+    for (final entry in {
+      -1: '۰۰:۰۰',
+      0: '۰۰:۰۰',
+      59: '۰۰:۵۹',
+      60: '۰۱:۰۰',
+      3599: '۵۹:۵۹',
+      3600: '۰۱:۰۰:۰۰',
+      5276: '۰۱:۲۷:۵۶',
+      360001: '۱۰۰:۰۰:۰۱'
+    }.entries) {
+      expect(
+          FlipCountdownText.format(Duration(seconds: entry.key), persian: true),
+          entry.value);
+    }
+    expect(
+        FlipCountdownText.format(const Duration(seconds: 60),
+            persian: false, alwaysShowMinutes: false),
+        '01:00');
+    expect(
+        FlipCountdownText.format(const Duration(seconds: 9),
+            persian: false, alwaysShowMinutes: false),
+        '09');
+    expect(AppTheme.persianColorNames.keys.toSet(),
+        AppTheme.materialColors.keys.toSet());
+  });
+  for (final scale in [1.0, 2.0]) {
+    testWidgets('Persian countdown updates atomically at scale $scale',
+        (t) async {
+      screenSize(t, const Size(320, 440));
+      for (final entry in {
+        5276: '۰۱:۲۷:۵۶',
+        5275: '۰۱:۲۷:۵۵',
+        3600: '۰۱:۰۰:۰۰',
+        3599: '۵۹:۵۹'
+      }.entries) {
+        await t.pumpWidget(shell(
+            Scaffold(
+                body: Center(
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+              const TimerProgressClock(progress: 97.7),
+              const SizedBox(height: 16),
+              FlipCountdownText(duration: Duration(seconds: entry.key)),
+              const SizedBox(height: 28),
+              const PersianEditionFooter(),
+            ]))),
+            scale: scale));
+        await t.pump(const Duration(milliseconds: 80));
+        final text = find.text(entry.value);
+        expect(t.widget<Text>(text).textDirection, TextDirection.ltr);
+        expect(
+            find.descendant(
+                of: find.byType(FlipCountdownText),
+                matching: find.byType(Text)),
+            findsOneWidget);
+        expect(t.getTopLeft(text).dx, greaterThanOrEqualTo(-0.01));
+        expect(t.getTopRight(text).dx, lessThanOrEqualTo(320.01));
+        expect(find.text('ساخته‌شده با ❤️'), findsOneWidget);
+        expect(t.takeException(), isNull);
+        if (entry.key == 5276) {
+          await t.pumpAndSettle();
+          await shot(t, 'timer-$scale');
+        }
+      }
+    });
+  }
+  for (final action in [
+    'فعلاً نه',
+    'دیگر نشان نده',
+    'دیدن کانال تلگرام',
+    'not due',
+    'offline'
+  ]) {
+    testWidgets('channel invite respects $action', (t) async {
+      screenSize(t, const Size(320, 600));
+      final events = <MethodCall>[];
+      messenger.setMockMethodCallHandler(channel, (c) async {
+        events.add(c);
+        if (c.method == 'claimChannelInvite') return action != 'not due';
+        if (c.method == 'launchUrl') return action != 'offline';
+        return true;
+      });
+      await t.pumpWidget(shell(
+          const Scaffold(
+              body: Center(
+                  child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 12),
+                      child: ChannelInvite()))),
+          scale: action == 'دیگر نشان نده' ? 1.5 : 1.0));
+      await t.pumpAndSettle();
+      expect(events.where((c) => c.method == 'launchUrl'), isEmpty);
+      if (action == 'not due') {
+        expect(find.text('خبرهای مایندفول فارسی'), findsNothing);
+        return;
+      }
+      if (action == 'فعلاً نه') {
+        await shot(t, 'invite');
+        await t.tap(find.byTooltip(action));
+      } else {
+        await t
+            .tap(find.text(action == 'offline' ? 'دیدن کانال تلگرام' : action));
+      }
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull);
+      final links = events.where((c) => c.method == 'launchUrl');
+      if (action == 'دیدن کانال تلگرام' || action == 'offline') {
+        expect(links.single.arguments, 'https://t.me/ParsaExeChannel');
+      } else {
+        expect(links, isEmpty);
+      }
+      expect(events.any((c) => c.method == 'hideChannelInvite'),
+          action != 'فعلاً نه' && action != 'offline');
+      expect(find.text('خبرهای مایندفول فارسی'),
+          action == 'offline' ? findsOneWidget : findsNothing);
+    });
+  }
   for (final retry in [false, true]) {
     testWidgets(
         'app cold start: ${retry ? "native failure and retry" : "new install"}',

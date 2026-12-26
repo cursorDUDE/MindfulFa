@@ -106,7 +106,9 @@ class _ActiveSessionScreenState extends ConsumerState<ActiveSessionScreen> {
     if (isFinite) {
       return _isCompleted
           ? 100
-          : 100 - ((elapsedSec / (activeSession.durationSecs)) * 100);
+          : (100 - ((elapsedSec / activeSession.durationSecs) * 100))
+              .clamp(0.0, 100.0)
+              .toDouble();
     } else {
       return ((elapsedSec % _secondsInHour) / _secondsInHour) * 100;
     }
@@ -131,7 +133,9 @@ class _ActiveSessionScreenState extends ConsumerState<ActiveSessionScreen> {
     final totalDuration = (isFinite
             ? _isCompleted
                 ? sessionDurationSec
-                : sessionDurationSec - elapsedSeconds
+                : (sessionDurationSec - elapsedSeconds)
+                    .clamp(0, sessionDurationSec)
+                    .toInt()
             : elapsedSeconds)
         .seconds;
 

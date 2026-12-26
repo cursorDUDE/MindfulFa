@@ -1,5 +1,6 @@
 package com.mindful.android.services.quickTiles
 
+import com.mindful.android.utils.appString
 import android.annotation.SuppressLint
 import android.content.ComponentName
 import android.os.Build
@@ -38,15 +39,15 @@ class FocusQuickTileService : TileService() {
 
             // Set on click on android 14 and above
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                val uriString = if (isFocusActive) "com.mindful.android://open/activeSession"
-                else "com.mindful.android://open/focus"
+                val uriString = if (isFocusActive) "com.mindfulfa.android://open/activeSession"
+                else "com.mindfulfa.android://open/focus"
                 tile?.activityLaunchForClick = AppUtils.getPendingIntentForMindfulUri(this, uriString)
             }
 
             // Set subtitle on android 10 and above
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 tile?.subtitle =
-                    getString(
+                    appString(
                         if (isFocusActive) R.string.focus_quick_tile_status_active
                         else R.string.app_name
                     )
@@ -69,8 +70,8 @@ class FocusQuickTileService : TileService() {
         try {
             // Check focus session status
             val isFocusActive = Utils.isServiceRunning(this, FocusSessionService::class.java)
-            val uriString = if (isFocusActive) "com.mindful.android://open/activeSession"
-            else "com.mindful.android://open/focus"
+            val uriString = if (isFocusActive) "com.mindfulfa.android://open/activeSession"
+            else "com.mindfulfa.android://open/focus"
             
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 startActivityAndCollapse(

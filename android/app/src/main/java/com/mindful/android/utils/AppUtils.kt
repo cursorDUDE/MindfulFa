@@ -23,7 +23,7 @@ object AppUtils {
      */
     fun getIntentForMindfulUri(
         context: Context,
-        uriString: String = "com.mindful.android://open/home",
+        uriString: String = "com.mindfulfa.android://open/home",
     ): Intent {
         val appIntent = Intent(
             Intent.ACTION_VIEW,
@@ -45,7 +45,7 @@ object AppUtils {
      */
     fun getPendingIntentForMindfulUri(
         context: Context,
-        uriString: String = "com.mindful.android://open/home",
+        uriString: String = "com.mindfulfa.android://open/home",
     ): PendingIntent {
 
         return PendingIntent.getActivity(

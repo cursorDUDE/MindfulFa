@@ -11,6 +11,7 @@
  */
 package com.mindful.android.helpers.device
 
+import com.mindful.android.utils.appString
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -148,7 +149,7 @@ object PermissionsHelper {
                 context.startActivity(intent)
                 Toast.makeText(
                     context,
-                    "Please allow Mindful to display overlay",
+                    context.appString(R.string.allow_overlay),
                     Toast.LENGTH_LONG
                 ).show()
             } catch (e: Exception) {

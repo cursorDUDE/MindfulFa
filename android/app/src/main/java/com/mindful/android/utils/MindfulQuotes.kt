@@ -2,9 +2,23 @@ package com.mindful.android.utils
 
 object MindfulQuotes {
 
-    fun getRandomQuote(): Map.Entry<String, String> =
-        quotes.entries.shuffled().random()
+    fun getRandomQuote(persian: Boolean): Map.Entry<String, String> =
+        (if (persian) persianQuotes else quotes).entries.random()
 
+    private val persianQuotes = mapOf(
+        "چارلز دیکنز" to "خم شدم و شکستم، اما امیدوارم شکل بهتری به خود گرفته باشم.",
+        "سعدی" to "به راه بادیه رفتن به از نشستن باطل، که گر مراد نیابم به قدر وسع بکوشم.",
+        "حافظ" to "دست از طلب ندارم تا کام من برآید، یا تن رسد به جانان یا جان ز تن برآید.",
+        "مولانا" to "تو مگو همه به جنگند و ز صلح من چه آید، تو یکی نه‌ای هزاری، تو چراغ خود برافروز.",
+        "فردوسی" to "توانا بود هر که دانا بود، ز دانش دل پیر برنا بود.",
+        "نظامی" to "کم گوی و گزیده گوی چون دُر، تا ز اندک تو جهان شود پُر.",
+        "سهراب سپهری" to "چشم‌ها را باید شست، جور دیگر باید دید.",
+        "آلن واتس" to "برای زلال شدن آب گل‌آلود، بهتر است آن را به حال خود بگذاریم.",
+        "کارل یونگ" to "آن‌که به بیرون می‌نگرد، رؤیا می‌بیند و آن‌که به درون می‌نگرد، بیدار می‌شود.",
+        "دیوید آلن" to "ذهن جای پروراندن ایده‌هاست، نه انبار کردنشان.",
+        "تیک نات هان" to "لحظهٔ حال سرشار از شادی است. اگر دقت کنی، آن را می‌بینی.",
+        "دنیل کانمن" to "هیچ چیز در زندگی به اندازه‌ای که هنگام فکر کردن به آن تصور می‌کنید، مهم نیست."
+    )
 
     private val quotes: Map<String, String> = mapOf(
         "Thich Nhat Hanh" to "The present moment is filled with joy and happiness. If you are attentive, you will see it.",

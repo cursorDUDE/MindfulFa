@@ -9,12 +9,10 @@
  */
 
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -24,6 +22,7 @@ import 'package:mindful/core/extensions/ext_widget.dart';
 import 'package:mindful/core/services/drift_db_service.dart';
 import 'package:mindful/core/services/method_channel_service.dart';
 import 'package:mindful/config/hero_tags.dart';
+import 'package:mindful/core/utils/database_backup.dart';
 import 'package:mindful/core/utils/db_utils.dart';
 import 'package:mindful/ui/common/content_section_header.dart';
 import 'package:mindful/ui/common/default_list_tile.dart';
@@ -87,6 +86,7 @@ class _ImportExportDbState extends ConsumerState<ImportExportDb> {
   }
 
   void _importDatabase() async {
+    if (_isImporting || _isExporting) return;
     try {
       setState(() => _isImporting = true);
 
@@ -97,38 +97,30 @@ class _ImportExportDbState extends ConsumerState<ImportExportDb> {
         type: FileType.any,
       );
 
-      if (result == null ||
-          result.count < 1 ||
-          result.files.first.extension != 'sqlite') {
-        throw Exception(
-          'Either selected file is null or invalid extension',
-        );
+      if (result == null || result.files.isEmpty || !mounted) return;
+      if (result.files.first.extension?.toLowerCase() != 'sqlite') {
+        throw const FormatException('Select a Mindful SQLite backup');
       }
+      final db = DriftDbService.instance.driftDb;
+      await restoreDatabase(
+        source: File(result.files.first.xFile.path),
+        destination: originalDbFile,
+        maxVersion: db.schemaVersion,
+        closeDatabase: db.close,
+      );
 
-      /// Backup DB file
-      final backupFile = File(result.files.first.xFile.path);
-
-      if (await backupFile.exists()) {
-        /// dispose, clean, copy
-        await DriftDbService.instance.driftDb.close();
-        await originalDbFile.delete();
-        await backupFile.copy(originalDbFile.path);
-
-        /// let user know about the restart
-        mounted
-            ? await showCountDownDialog(
-                context: context,
-                heroTag: HeroTags.importDatabaseTileTag,
-                timerDuration: 5.seconds,
-                title: context.locale.app_restart_dialog_title,
-                info: context.locale.app_restart_dialog_info,
-                icon: FluentIcons.arrow_repeat_all_20_filled,
-                onCountDownFinish: MethodChannelService.instance.restartApp,
-              )
-            : await MethodChannelService.instance.restartApp();
-      } else {
-        throw Exception('Backup file does not exist');
-      }
+      /// let user know about the restart
+      mounted
+          ? await showCountDownDialog(
+              context: context,
+              heroTag: HeroTags.importDatabaseTileTag,
+              timerDuration: 5.seconds,
+              title: context.locale.app_restart_dialog_title,
+              info: context.locale.app_restart_dialog_info,
+              icon: FluentIcons.arrow_repeat_all_20_filled,
+              onCountDownFinish: MethodChannelService.instance.restartApp,
+            )
+          : await MethodChannelService.instance.restartApp();
     } catch (e) {
       debugPrint("Error occurred while importing database: $e");
       if (!mounted) return;
@@ -141,34 +133,32 @@ class _ImportExportDbState extends ConsumerState<ImportExportDb> {
   }
 
   void _exportDatabase() async {
+    if (_isImporting || _isExporting) return;
     try {
       setState(() => _isExporting = true);
 
-      /// Get the database path: /data/user/0/com.mindful.android/app_flutter/Mindful.sqlite
+      /// Get the database path: /data/user/0/com.mindfulfa.android/app_flutter/Mindful.sqlite
       final dbFile = File(await getSqliteDbPath());
       if (!await dbFile.exists()) {
         throw Exception('Database file not found at ${dbFile.path}');
       }
 
       /// export to file
-      final dbFileBytes = await dbFile.readAsBytes();
-      final timeStamp = DateFormat('yyyy-MM-dThh-mm-ss').format(DateTime.now());
+      final dbFileBytes = await snapshotDatabase(
+          DriftDbService.instance.driftDb, dbFile.parent);
+      final timeStamp =
+          DateFormat("yyyy-MM-dd'T'HH-mm-ss-SSS", 'en').format(DateTime.now());
       final dbVersionCode = DriftDbService.instance.driftDb.schemaVersion;
       final mindfulVersionCode = MethodChannelService
           .instance.deviceInfo.mindfulVersion
           .split("+")
           .lastOrNull;
 
-      final resultPath = await FilePicker.platform.saveFile(
+      await FilePicker.platform.saveFile(
         fileName:
             "Mindful_v${mindfulVersionCode}_dbv${dbVersionCode}_$timeStamp.sqlite",
-        bytes: Uint8List.fromList(dbFileBytes),
+        bytes: dbFileBytes,
       );
-
-      /// user aborted
-      if (resultPath == null) {
-        throw Exception('User aborted the exporting operation');
-      }
     } catch (e) {
       debugPrint("Error occurred while exporting database: $e");
       if (!mounted) return;

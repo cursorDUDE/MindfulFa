@@ -11,6 +11,7 @@
  */
 package com.mindful.android.receivers.alarm
 
+import com.mindful.android.utils.appString
 import android.app.NotificationManager
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -39,9 +40,9 @@ import com.mindful.android.utils.ThreadUtils
 class BedtimeRoutineReceiver : BroadcastReceiver() {
     companion object {
         private const val TAG = "Mindful.BedtimeRoutineReceiver"
-        const val ACTION_ALERT_BEDTIME: String = "com.mindful.android.action.alertBedtime"
-        const val ACTION_START_BEDTIME: String = "com.mindful.android.action.startBedtime"
-        const val ACTION_STOP_BEDTIME: String = "com.mindful.android.action.stopBedtime"
+        const val ACTION_ALERT_BEDTIME: String = "com.mindfulfa.android.action.alertBedtime"
+        const val ACTION_START_BEDTIME: String = "com.mindfulfa.android.action.startBedtime"
+        const val ACTION_STOP_BEDTIME: String = "com.mindfulfa.android.action.stopBedtime"
         const val EXTRA_BEDTIME_SETTINGS_JSON = "com.mindful.android.extra.bedtimeSettingsJson"
     }
 
@@ -89,7 +90,7 @@ class BedtimeRoutineReceiver : BroadcastReceiver() {
                 val action = inputData.getString("action")
 
                 when (action) {
-                    ACTION_ALERT_BEDTIME -> pushAlertNotification(context.getString(R.string.bedtime_upcoming_notification_info))
+                    ACTION_ALERT_BEDTIME -> pushAlertNotification(context.appString(R.string.bedtime_upcoming_notification_info))
                     ACTION_START_BEDTIME -> startBedtimeRoutine()
                     ACTION_STOP_BEDTIME -> {
                         stopBedtimeRoutine()
@@ -130,7 +131,7 @@ class BedtimeRoutineReceiver : BroadcastReceiver() {
                 DndWakeLock.BEDTIME_MODE,
                 true
             )
-            pushAlertNotification(context.getString(R.string.bedtime_started_notification_info))
+            pushAlertNotification(context.appString(R.string.bedtime_started_notification_info))
         }
 
         private fun stopBedtimeRoutine() {
@@ -147,7 +148,7 @@ class BedtimeRoutineReceiver : BroadcastReceiver() {
                 DndWakeLock.BEDTIME_MODE,
                 false
             )
-            pushAlertNotification(context.getString(R.string.bedtime_ended_notification_info))
+            pushAlertNotification(context.appString(R.string.bedtime_ended_notification_info))
         }
 
 
@@ -166,10 +167,10 @@ class BedtimeRoutineReceiver : BroadcastReceiver() {
                     .setContentIntent(
                         AppUtils.getPendingIntentForMindfulUri(
                             context,
-                            "com.mindful.android://open/home?tab=3",
+                            "com.mindfulfa.android://open/home?tab=3",
                         )
                     )
-                    .setContentTitle(context.getString(R.string.app_name))
+                    .setContentTitle(context.appString(R.string.app_name))
                     .setContentText(alert)
                     .setStyle(NotificationCompat.BigTextStyle().bigText(alert))
                     .build()

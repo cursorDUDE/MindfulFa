@@ -11,6 +11,7 @@
  */
 package com.mindful.android.helpers.device
 
+import com.mindful.android.utils.appString
 import android.app.Activity
 import android.app.ActivityOptions
 import android.app.AlarmManager
@@ -52,13 +53,15 @@ object NewActivitiesLaunchHelper {
      * @param context The context to use for launching the activity.
      * @param url     The URL to be opened.
      */
-    fun launchUrl(context: Context, url: String) {
-        try {
+    fun launchUrl(context: Context, url: String): Boolean {
+        return try {
             val urlIntent = Intent(Intent.ACTION_VIEW)
                 .setData(Uri.parse(url))
             context.startActivity(urlIntent)
+            true
         } catch (e: Exception) {
             Log.e(TAG, "launchUrl: Unable to launch url: $url", e)
+            false
         }
     }
 
@@ -80,7 +83,7 @@ object NewActivitiesLaunchHelper {
         )
         val alarmManager = activity.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         alarmManager.set(AlarmManager.RTC, System.currentTimeMillis(), appPendingIntent)
-        Toast.makeText(activity, "Mindful is restarting", Toast.LENGTH_LONG).show()
+        Toast.makeText(activity, activity.appString(R.string.restarting), Toast.LENGTH_LONG).show()
         activity.finishAfterTransition()
     }
 
@@ -136,7 +139,7 @@ object NewActivitiesLaunchHelper {
                 val statusBarManager = context.getSystemService(StatusBarManager::class.java)
                 statusBarManager?.requestAddTileService(
                     ComponentName(context, FocusQuickTileService::class.java),
-                    context.getString(R.string.shortcut_focus_mode_label),
+                    context.appString(R.string.shortcut_focus_mode_label),
                     Icon.createWithResource(context, R.drawable.ic_focus_mode),
                     context.mainExecutor
                 ) {

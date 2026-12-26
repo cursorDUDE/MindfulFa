@@ -1,0 +1,101 @@
+{
+  "enabled": true,
+  "config": {
+    "focusMinutes": 25,
+    "shortBreakMinutes": 5,
+    "longBreakMinutes": 15,
+    "roundsPerSet": 3,
+    "sets": 2,
+    "lockedApps": [
+      "com.instagram.android",
+      "org.telegram.messenger"
+    ],
+    "breakAllowedApps": [
+      "org.telegram.messenger"
+    ],
+    "strictness": "STRICT",
+    "lockSettings": true,
+    "dnd": false
+  },
+  "filterActive": false,
+  "emergencyPasses": 2,
+  "stats": {
+    "rounds": 1,
+    "minutes": 25
+  },
+  "session": {
+    "config": {
+      "focusMinutes": 25,
+      "shortBreakMinutes": 5,
+      "longBreakMinutes": 15,
+      "roundsPerSet": 3,
+      "sets": 2,
+      "lockedApps": [
+        "com.instagram.android",
+        "org.telegram.messenger"
+      ],
+      "breakAllowedApps": [
+        "org.telegram.messenger"
+      ],
+      "strictness": "STRICT",
+      "lockSettings": true,
+      "dnd": false
+    },
+    "phase": "SHORT_BREAK",
+    "index": 1,
+    "remainingMs": 180000,
+    "durationMs": 300000,
+    "segments": [
+      {
+        "type": "FOCUS",
+        "durationMs": 1500000
+      },
+      {
+        "type": "SHORT_BREAK",
+        "durationMs": 300000
+      },
+      {
+        "type": "FOCUS",
+        "durationMs": 1500000
+      },
+      {
+        "type": "SHORT_BREAK",
+        "durationMs": 300000
+      },
+      {
+        "type": "FOCUS",
+        "durationMs": 1500000
+      },
+      {
+        "type": "LONG_BREAK",
+        "durationMs": 900000
+      },
+      {
+        "type": "FOCUS",
+        "durationMs": 1500000
+      },
+      {
+        "type": "SHORT_BREAK",
+        "durationMs": 300000
+      },
+      {
+        "type": "FOCUS",
+        "durationMs": 1500000
+      },
+      {
+        "type": "SHORT_BREAK",
+        "durationMs": 300000
+      },
+      {
+        "type": "FOCUS",
+        "durationMs": 1500000
+      }
+    ],
+    "focusNumber": 1,
+    "focusTotal": 6,
+    "focusDone": 1,
+    "strictness": "STRICT",
+    "exitCoolDownMs": 60000,
+    "emergencyLeftMs": 300000
+  }
+}

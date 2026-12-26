@@ -7,7 +7,6 @@
  *  * LICENSE file in the root directory of this source tree.
  *
  */
-import 'package:animated_flip_counter/animated_flip_counter.dart';
 import 'package:flutter/material.dart';
 
 class FlipCountdownText extends StatelessWidget {
@@ -20,42 +19,39 @@ class FlipCountdownText extends StatelessWidget {
   final Duration duration;
   final bool alwaysShowMinutes;
 
+  /// One LTR run, so all digits change in the same frame even in an RTL page.
+  static String format(Duration duration,
+      {required bool persian, bool alwaysShowMinutes = true}) {
+    final seconds = duration.isNegative ? 0 : duration.inSeconds;
+    String two(int n) => n.toString().padLeft(2, '0');
+    final value = [
+      if (seconds >= 3600) two(seconds ~/ 3600),
+      if (alwaysShowMinutes || seconds >= 60) two(seconds ~/ 60 % 60),
+      two(seconds % 60),
+    ].join(':');
+    if (!persian) return value;
+    return String.fromCharCodes(
+        value.codeUnits.map((c) => c >= 48 && c <= 57 ? c + 0x06f0 - 48 : c));
+  }
+
   @override
   Widget build(BuildContext context) {
-    final hoursTick = duration.inHours;
-    final minutesTick = duration.inMinutes % 60;
-    final secondsTick = duration.inSeconds % 60;
-
-    const timeStyle = TextStyle(fontSize: 48, fontWeight: FontWeight.w600);
-
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        /// Hours
-        if (hoursTick > 0)
-          AnimatedFlipCounter(
-            prefix: hoursTick < 10 ? "0" : null,
-            value: hoursTick,
-            suffix: ":",
-            textStyle: timeStyle,
-          ),
-
-        /// Minutes
-        if (alwaysShowMinutes)
-          AnimatedFlipCounter(
-            prefix: minutesTick < 10 ? "0" : null,
-            value: minutesTick,
-            suffix: ":",
-            textStyle: timeStyle,
-          ),
-
-        /// Seconds
-        AnimatedFlipCounter(
-          prefix: secondsTick < 10 ? "0" : null,
-          value: secondsTick,
-          textStyle: timeStyle,
-        ),
-      ],
-    );
+    final value = format(duration,
+        persian: Localizations.localeOf(context).languageCode == 'fa',
+        alwaysShowMinutes: alwaysShowMinutes);
+    return Center(
+        child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              value,
+              maxLines: 1,
+              softWrap: false,
+              textDirection: TextDirection.ltr,
+              style: const TextStyle(
+                  fontFamily: 'Vazirmatn',
+                  fontSize: 48,
+                  fontWeight: FontWeight.w600,
+                  fontFeatures: [FontFeature.tabularFigures()]),
+            )));
   }
 }

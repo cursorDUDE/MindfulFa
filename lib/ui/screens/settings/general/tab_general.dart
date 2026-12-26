@@ -95,8 +95,10 @@ class TabGeneral extends ConsumerWidget {
           ),
           items: AppTheme.materialColors.entries
               .map((e) => DefaultDropdownItem(
-                    // using key for both label and value as we are storing color name in database
-                    label: e.key,
+                    // Localize the label but preserve the stored preference.
+                    label: Localizations.localeOf(context).languageCode == 'fa'
+                        ? AppTheme.persianColorNames[e.key] ?? e.key
+                        : e.key,
                     value: e.key,
                   ))
               .toList(),

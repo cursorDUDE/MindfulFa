@@ -11,6 +11,8 @@
  */
 package com.mindful.android.services.timer
 
+import com.mindful.android.utils.AppLanguage
+import com.mindful.android.utils.appString
 import android.app.Service
 import android.content.Intent
 import android.os.IBinder
@@ -37,17 +39,17 @@ class EmergencyPauseService : Service() {
         mNotificationTimer = NotificationTimer(
             context = this,
             ongoingPendingIntent = AppUtils.getPendingIntentForMindfulUri(this),
-            title = getString(R.string.emergency_pause_notification_title),
+            title = appString(R.string.emergency_pause_notification_title),
             timerDurationSeconds = DEFAULT_EMERGENCY_PASS_PERIOD_SECONDS,
             notificationId = EMERGENCY_PAUSE_SERVICE_NOTIFICATION_ID,
             notificationChannelId = CRITICAL_CHANNEL_ID,
             onTicked = { remainingTime ->
-                getString(
+                appString(
                     R.string.emergency_pause_notification_info,
-                    DateTimeUtils.secondsToTimeStr(remainingTime)
+                    DateTimeUtils.secondsToTimeStr(remainingTime, AppLanguage.isPersian(this))
                 )
             },
-            onFinished = { getString(R.string.emergency_pause_ended_notification_info) },
+            onFinished = { appString(R.string.emergency_pause_ended_notification_info) },
             onDispose = {
                 Log.d(
                     TAG,

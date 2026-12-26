@@ -15,7 +15,12 @@ object DateTimeUtils {
      * @return A string representing the formatted screen usage time.
      */
     @Contract(pure = true)
-    fun secondsToTimeStr(totalSeconds: Int): String {
+    fun secondsToTimeStr(totalSeconds: Int, persian: Boolean = false): String {
+        if (persian) {
+            val secs = totalSeconds.coerceAtLeast(0)
+            val parts = listOfNotNull(if (secs >= 3600) secs / 3600 else null, secs / 60 % 60, secs % 60)
+            return "\u2066" + digits(parts.joinToString(":") { it.toString().padStart(2, '0') }) + "\u2069"
+        }
         val leftHours = (totalSeconds / 3600)
         val leftMinutes = ((totalSeconds % 3600) / 60)
         val leftSeconds = (totalSeconds % 60)
@@ -132,13 +137,18 @@ object DateTimeUtils {
      * @return A string representing the formatted screen usage time.
      */
     @Contract(pure = true)
-    fun minutesToTimeStr(totalMinutes: Int): String {
-        val totalMinutesAbs = abs(totalMinutes)
+    fun minutesToTimeStr(totalMinutes: Int, persian: Boolean = false): String {
+        val minutes = abs(totalMinutes.toLong())
+        val h = minutes / 60
+        val m = minutes % 60
+        val result = listOfNotNull(
+            if (h > 0) h.toString() + (if (persian) "س" else "h") else null,
+            if (m > 0 || h == 0L) m.toString() + (if (persian) "د" else "m") else null
+        ).joinToString(" ")
+        return if (persian) digits(result) else result
+    }
 
-        return if (totalMinutesAbs > 60
-        ) if (totalMinutesAbs % 60 == 0
-        ) (totalMinutesAbs / 60).toString() + "h"
-        else (totalMinutesAbs / 60).toString() + "h " + totalMinutesAbs % 60 + "m"
-        else totalMinutesAbs.toString() + "m"
+    private fun digits(value: String) = buildString {
+        value.forEach { append(if (it in '0'..'9') '۰' + (it - '0') else it) }
     }
 }

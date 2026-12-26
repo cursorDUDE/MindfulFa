@@ -130,10 +130,7 @@
     "create_group_fab_button": "Create Group",
     "active_period_info": "Set a time period during which access will be allowed. Outside of this time frame, access will be restricted.",
     "minimum_distracting_apps_snack_alert": "Select at least one distracting app.",
-    "donation_card_title": "Support us",
-    "donation_card_info": "Mindful is free and open-source, developed with months of dedication. If it has helped you, your donation would mean the world to us. Every contribution helps us continue improving and maintaining it for everyone.",
     "operation_failed_snack_alert": "Operation failed, something went wrong!",
-    "donation_card_button_donate": "Donate",
     "app_restart_dialog_title": "Need restart",
     "app_restart_dialog_info": "Mindful will automatically restart once the countdown finishes. Please be patient as changes are applied.",
     "@----------------------------- TIPS -----------------------------": {},
@@ -620,5 +617,286 @@
     "write_email_tile_subtitle": "You will be redirected to Email app.",
     "privacy_policy_heading": "Privacy policy",
     "privacy_policy_info": "Mindful is committed to protecting your privacy. We do not collect, store, or transfer any type of user data. The app operates entirely offline and does not require an internet connection, ensuring that your personal information remains private and secure on your device. As a Free and Open Source Software (FOSS) application, Mindful guarantees complete transparency and user control over their data.",
-    "more_details_button": "More details"
+    "more_details_button": "More details",
+    "dashboard_productivity": "Productivity",
+    "dashboard_habits": "Habits",
+    "dashboard_habits_info": "Build better habits and track them.",
+    "dashboard_tasks": "Tasks and todos",
+    "dashboard_tasks_info": "Plan your future with tasks and todos.",
+    "dashboard_notes": "Notes and lists",
+    "dashboard_notes_info": "Capture thoughts, checklists, or ideas.",
+    "feature_soon": "Coming soon...",
+    "feature_pending": "Work in progress",
+    "group_social": "Social media",
+    "group_entertainment": "Entertainment",
+    "reminder_none": "None",
+    "reminder_toast": "Toast",
+    "reminder_notification": "Notification",
+    "reminder_overlay": "Overlay",
+    "persian_feedback": "Message Parsa on Telegram",
+    "edition_footer": "Made with ❤️",
+    "pomodoro_title": "Pomodoro",
+    "pomodoro_subtitle": "Strict focus with forced returns",
+    "pomodoro_tile_subtitle": "Focus, short breaks and an app lock",
+    "pomodoro_off_title": "Pomodoro is off",
+    "pomodoro_off_info": "Turn it on whenever you like. Your settings are kept.",
+    "pomodoro_turn_on": "Turn on",
+    "pomodoro_cannot_disable": "It cannot be turned off during a strict session",
+    "pomodoro_preset_classic": "Classic",
+    "pomodoro_preset_deep": "Deep work",
+    "pomodoro_preset_light": "Light",
+    "pomodoro_preset_custom": "Custom",
+    "pomodoro_plan": "Time plan",
+    "pomodoro_focus": "Focus",
+    "pomodoro_short_break": "Short break",
+    "pomodoro_long_break": "Long break",
+    "pomodoro_rounds": "Pomodoros per block",
+    "pomodoro_sets": "Blocks",
+    "pomodoro_minutes": "{value} min",
+    "@pomodoro_minutes": {
+        "placeholders": {
+            "value": {
+                "type": "String"
+            }
+        }
+    },
+    "pomodoro_hours": "{hours} h",
+    "@pomodoro_hours": {
+        "placeholders": {
+            "hours": {
+                "type": "String"
+            }
+        }
+    },
+    "pomodoro_hours_minutes": "{hours} h {minutes} min",
+    "@pomodoro_hours_minutes": {
+        "placeholders": {
+            "hours": {
+                "type": "String"
+            },
+            "minutes": {
+                "type": "String"
+            }
+        }
+    },
+    "pomodoro_block_summary": "{rounds} pomodoros = {duration}, then {rest} rest",
+    "@pomodoro_block_summary": {
+        "placeholders": {
+            "rounds": {
+                "type": "String"
+            },
+            "duration": {
+                "type": "String"
+            },
+            "rest": {
+                "type": "String"
+            }
+        }
+    },
+    "pomodoro_single_block_summary": "{rounds} pomodoros = {duration}",
+    "@pomodoro_single_block_summary": {
+        "placeholders": {
+            "rounds": {
+                "type": "String"
+            },
+            "duration": {
+                "type": "String"
+            }
+        }
+    },
+    "pomodoro_total": "Total {duration} · ends around {time}",
+    "@pomodoro_total": {
+        "placeholders": {
+            "duration": {
+                "type": "String"
+            },
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "pomodoro_app_lock": "App lock",
+    "pomodoro_locked_apps": "Locked during focus",
+    "pomodoro_locked_apps_empty": "Choose the apps that distract you",
+    "pomodoro_apps_count": "{count} apps",
+    "@pomodoro_apps_count": {
+        "placeholders": {
+            "count": {
+                "type": "String"
+            }
+        }
+    },
+    "pomodoro_break_apps": "Open during breaks",
+    "pomodoro_break_apps_info": "Only for the break, then locked again automatically",
+    "pomodoro_break_apps_empty": "None: fully locked in breaks too",
+    "pomodoro_pick_locked_first": "Choose the locked apps first",
+    "pomodoro_import_focus": "Add the Focus mode list",
+    "pomodoro_import_none": "The Focus mode list is empty",
+    "pomodoro_shorts_note": "Reels, Shorts, Spotlight and TikTok stay blocked for the whole session, breaks included.",
+    "pomodoro_strictness": "Strictness",
+    "pomodoro_flexible": "Normal",
+    "pomodoro_flexible_info": "You can end the session after a confirmation",
+    "pomodoro_strict": "Strict",
+    "pomodoro_strict_info": "Ending the session needs a 60 second wait and typing a sentence",
+    "pomodoro_iron": "Iron",
+    "pomodoro_iron_info": "The session cannot be stopped; only emergency exits and calls",
+    "pomodoro_lock_settings": "Lock phone settings",
+    "pomodoro_lock_settings_info": "Stops uninstalling the app or turning the lock off",
+    "pomodoro_dnd": "Do not disturb while focusing",
+    "pomodoro_dnd_info": "Notifications come back during breaks",
+    "pomodoro_start": "Start focusing",
+    "pomodoro_confirm_title": "Ready?",
+    "pomodoro_confirm_flexible": "{duration} of focus and breaks starts now.",
+    "@pomodoro_confirm_flexible": {
+        "placeholders": {
+            "duration": {
+                "type": "String"
+            }
+        }
+    },
+    "pomodoro_confirm_strict": "{duration} starts now. Ending the session early needs a 60 second wait and a typed sentence.",
+    "@pomodoro_confirm_strict": {
+        "placeholders": {
+            "duration": {
+                "type": "String"
+            }
+        }
+    },
+    "pomodoro_confirm_iron": "{duration} starts now and cannot be stopped until it ends.",
+    "@pomodoro_confirm_iron": {
+        "placeholders": {
+            "duration": {
+                "type": "String"
+            }
+        }
+    },
+    "pomodoro_confirm_button": "Start",
+    "pomodoro_error_no_apps": "Choose at least one app to lock",
+    "pomodoro_error_too_long": "A session can be at most 12 hours",
+    "pomodoro_error_permissions": "Grant the required permissions first",
+    "pomodoro_error_generic": "Could not start the session",
+    "pomodoro_permissions_title": "One-time setup",
+    "pomodoro_permissions_info": "Needed for a lock that cannot be walked around",
+    "pomodoro_perm_accessibility": "Accessibility (lock and short videos)",
+    "pomodoro_perm_overlay": "Display over other apps",
+    "pomodoro_perm_usage": "Usage access",
+    "pomodoro_perm_notifications": "Notifications",
+    "pomodoro_perm_alarms": "Exact alarms (break ends on time)",
+    "pomodoro_perm_battery": "Unrestricted battery use",
+    "pomodoro_perm_dnd": "Do not disturb access",
+    "pomodoro_required": "Required",
+    "pomodoro_recommended": "Recommended",
+    "pomodoro_grant": "Allow",
+    "pomodoro_round_of": "Pomodoro {current} of {total}",
+    "@pomodoro_round_of": {
+        "placeholders": {
+            "current": {
+                "type": "String"
+            },
+            "total": {
+                "type": "String"
+            }
+        }
+    },
+    "pomodoro_next": "Next: {phase} · {duration}",
+    "@pomodoro_next": {
+        "placeholders": {
+            "phase": {
+                "type": "String"
+            },
+            "duration": {
+                "type": "String"
+            }
+        }
+    },
+    "pomodoro_next_finish": "Final focus round of the session",
+    "pomodoro_locked_now": "Locked right now",
+    "pomodoro_open_now": "Open during this break",
+    "pomodoro_skip_break": "Back to focus now",
+    "pomodoro_filter_off": "Accessibility is off, so short videos cannot be filtered. Instagram, YouTube and similar apps stay closed until you turn it on.",
+    "pomodoro_turn_on_accessibility": "Turn on accessibility",
+    "pomodoro_end": "End session",
+    "pomodoro_end_confirm": "The remaining rounds will be dropped.",
+    "pomodoro_emergency_exit": "Give up session",
+    "pomodoro_pass_button": "5 minute emergency exit ({left} of 3)",
+    "pomodoro_pass_info": "Your locked apps open for 5 minutes. Reels and Shorts stay blocked and the session keeps running. {left} left today.",
+    "pomodoro_pass_use": "Use a pass",
+    "pomodoro_pass_none": "No emergency exits left today. You get 3 again tomorrow.",
+    "pomodoro_pass_title": "Emergency exit",
+    "pomodoro_pass_active": "Your apps are open for now",
+    "pomodoro_pass_end": "Lock again and focus",
+    "pomodoro_pass_note": "Every level gives you 3 emergency exits of 5 minutes a day.",
+    "@pomodoro_pass_button": {
+        "placeholders": {
+            "left": {
+                "type": "String"
+            }
+        }
+    },
+    "@pomodoro_pass_info": {
+        "placeholders": {
+            "left": {
+                "type": "String"
+            }
+        }
+    },
+    "pomodoro_exit_wait": "Wait {seconds} seconds. Do you really want to give up?",
+    "@pomodoro_exit_wait": {
+        "placeholders": {
+            "seconds": {
+                "type": "String"
+            }
+        }
+    },
+    "pomodoro_exit_type": "To end the session, type this sentence:",
+    "pomodoro_exit_phrase": "I am giving up my focus",
+    "pomodoro_exit_wrong": "The sentence does not match",
+    "pomodoro_exit_keep": "Keep focusing",
+    "pomodoro_iron_locked": "Iron mode: the session cannot be stopped until the last focus ends.",
+    "pomodoro_done_title": "Session complete!",
+    "pomodoro_done_info": "You finished {count} pomodoros",
+    "@pomodoro_done_info": {
+        "placeholders": {
+            "count": {
+                "type": "String"
+            }
+        }
+    },
+    "pomodoro_stopped_title": "Session ended early",
+    "pomodoro_stopped_info": "{done} of {total} pomodoros finished",
+    "@pomodoro_stopped_info": {
+        "placeholders": {
+            "done": {
+                "type": "String"
+            },
+            "total": {
+                "type": "String"
+            }
+        }
+    },
+    "pomodoro_today": "Today",
+    "pomodoro_today_stats": "{rounds} pomodoros · {duration} of focus",
+    "@pomodoro_today_stats": {
+        "placeholders": {
+            "rounds": {
+                "type": "String"
+            },
+            "duration": {
+                "type": "String"
+            }
+        }
+    },
+    "pomodoro_dashboard_idle": "Start a strict focus block",
+    "pomodoro_live": "{phase} · {time} left",
+    "@pomodoro_live": {
+        "placeholders": {
+            "phase": {
+                "type": "String"
+            },
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "pomodoro_exit_confirm": "End session"
 }

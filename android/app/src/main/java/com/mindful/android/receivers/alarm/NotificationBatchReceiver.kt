@@ -1,5 +1,6 @@
 package com.mindful.android.receivers.alarm
 
+import com.mindful.android.utils.appString
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -30,7 +31,7 @@ import com.mindful.android.utils.AppUtils
 class NotificationBatchReceiver : BroadcastReceiver() {
     companion object {
         private const val TAG = "Mindful.NotificationBatchReceiver"
-        const val ACTION_PUSH_BATCH: String = "com.mindful.android.action.PushBatch"
+        const val ACTION_PUSH_BATCH: String = "com.mindfulfa.android.action.PushBatch"
         const val EXTRA_NOTIFICATION_SETTINGS_JSON =
             "com.mindful.android.extra.notificationSettingsJson"
     }
@@ -93,11 +94,11 @@ class NotificationBatchReceiver : BroadcastReceiver() {
             // Create pending intent
             val mindfulPendingIntent = AppUtils.getPendingIntentForMindfulUri(
                 context,
-                "com.mindful.android://open/notifications"
+                "com.mindfulfa.android://open/notifications"
             )
 
             // Build notification
-            val msg = context.getString(
+            val msg = context.appString(
                 R.string.notification_schedule_batch_summery,
                 unreadNotificationsCount
             )
@@ -107,7 +108,7 @@ class NotificationBatchReceiver : BroadcastReceiver() {
             )
                 .setSmallIcon(R.drawable.ic_mindful_notification)
                 .setAutoCancel(true)
-                .setContentTitle(context.getString(R.string.notification_schedule_batch_title))
+                .setContentTitle(context.appString(R.string.notification_schedule_batch_title))
                 .setContentIntent(mindfulPendingIntent)
                 .setContentText(msg)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(msg))
@@ -128,7 +129,7 @@ class NotificationBatchReceiver : BroadcastReceiver() {
                 notificationServiceConn.bindService()
                 val mindfulIntent = AppUtils.getPendingIntentForMindfulUri(
                     context,
-                    "com.mindful.android://open/notifications"
+                    "com.mindfulfa.android://open/notifications"
                 )
                 val packageManager = context.packageManager
                 val notificationManager =

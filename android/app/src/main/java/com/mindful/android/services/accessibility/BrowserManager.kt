@@ -1,5 +1,6 @@
 package com.mindful.android.services.accessibility
 
+import com.mindful.android.utils.appString
 import android.content.Context
 import android.content.Intent
 import android.os.Handler
@@ -129,7 +130,7 @@ class BrowserManager(
                 /// Toast
                 Toast.makeText(
                     context,
-                    context.getString(R.string.toast_redirecting),
+                    context.appString(R.string.toast_redirecting),
                     Toast.LENGTH_SHORT
                 ).show()
 

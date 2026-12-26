@@ -3,7 +3,8 @@ package com.mindful.android
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.content.res.Configuration
+import com.mindful.android.utils.AppLanguage
+import com.mindful.android.utils.ChannelInvite
 import android.net.VpnService
 import androidx.activity.result.ActivityResultLauncher
 import com.mindful.android.enums.DndWakeLock
@@ -25,6 +26,7 @@ import com.mindful.android.models.FocusSession
 import com.mindful.android.models.Notification
 import com.mindful.android.models.NotificationSettings
 import com.mindful.android.models.RestrictionGroup
+import com.mindful.android.pomodoro.PomodoroBridge
 import com.mindful.android.services.notification.MindfulNotificationListenerService
 import com.mindful.android.services.timer.EmergencyPauseService
 import com.mindful.android.services.timer.FocusSessionService
@@ -36,7 +38,6 @@ import com.mindful.android.utils.Utils
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler
-import java.util.Locale
 
 class FgMethodCallHandler(
     private val context: Context,
@@ -87,13 +88,8 @@ class FgMethodCallHandler(
     }
 
     private fun updateLocale(languageCode: String) {
-        if (languageCode.isNotEmpty()) {
-            val newLocale = Locale(languageCode)
-            Locale.setDefault(newLocale)
-            val config = Configuration()
-            config.setLocale(newLocale)
-            context.resources.updateConfiguration(config, context.resources.displayMetrics)
-        }
+        AppLanguage.set(context, languageCode)
+        NotificationHelper.registerNotificationChannels(context)
     }
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
@@ -101,6 +97,12 @@ class FgMethodCallHandler(
             // ==============================================================================================================
             // ====================================== SYSTEM =================================================================
             // ==============================================================================================================
+
+            "claimChannelInvite" -> result.success(ChannelInvite.claim(context))
+            "hideChannelInvite" -> {
+                ChannelInvite.hide(context)
+                result.success(true)
+            }
 
             "updateLocale" -> {
                 updateLocale(call.arguments() ?: "fa")
@@ -422,13 +424,18 @@ class FgMethodCallHandler(
             }
 
             "launchUrl" -> {
-                NewActivitiesLaunchHelper.launchUrl(context, call.arguments() ?: "")
-                result.success(true)
+                result.success(NewActivitiesLaunchHelper.launchUrl(context, call.arguments() ?: ""))
             }
 
             "parseHostFromUrl" -> {
                 result.success(Utils.parseHostNameFromUrl(call.arguments() ?: "") ?: "")
             }
+
+            // ==============================================================================================================
+            // ===================================== POMODORO ===============================================================
+            // ==============================================================================================================
+
+            in PomodoroBridge.METHODS -> PomodoroBridge.handle(context, call, result)
 
             else -> result.notImplemented()
         }

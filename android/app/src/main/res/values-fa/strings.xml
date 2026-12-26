@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" tools:ignore="ExtraTranslation">مایندفول</string>
+    <string name="app_name" tools:ignore="ExtraTranslation">MindfulFa</string>
     <string name="accessibility_description" formatted="false">برنامه مایندفول از سرویس دسترسی‌پذیری برای مسدودسازی وب‌سایت‌ها و ویدیوهای کوتاه در برنامه‌ها استفاده می‌کند. این سرویس نشانی‌ها و محتوا را با فهرست مسدودی‌های شما تطبیق می‌دهد تا به حفظ تمرکزتان کمک کند.\n\n⚠️ توجه: حریم خصوصی شما اولویت ماست. مایندفول ۱۰۰٪ امن است و کاملاً آفلاین کار می‌کند. هیچ داده شخصی جمع‌آوری یا ذخیره نمی‌شود.</string>
     <string name="admin_description">مایندفول هیچ داده کاربری جمع‌آوری، ذخیره یا ارسال نمی‌کند. به عنوان یک نرم‌افزار آزاد و متن‌باز (FOSS)، می‌توانید کد منبع آن را بررسی و ویرایش کنید. دسترسی مدیر دستگاه صرفاً برای عملکردهای ضروری سیستم و محافظت از محدودیت‌ها بدون به خطر انداختن حریم خصوصی شما مورد نیاز است.</string>
     <string name="toast_enable_notification">لطفاً اعلان‌ها را فعال کنید</string>
@@ -24,7 +24,7 @@
     <string name="app_blocker_running_notification_info">مایندفول در حال پایش استفاده از برنامه‌ها برای کمک به تمرکز و مدیریت عادت‌های دیجیتال شماست.</string>
     <string name="overlay_permission_denied_notification_title">مجوز رد شد</string>
     <string name="overlay_permission_denied_notification_info">لطفاً با لمس این اعلان، مجوز نمایش روی سایر برنامه‌ها را به مایندفول بدهید. در صفحه بعدی، مایندفول را پیدا کرده و گزینه مجاز را فعال کنید.</string>
-    <string name="app_paused_reason_focus_session">وقت تمرکز است! این برنامه متوقف شده تا در مسیر هدفتان بمانید و بیشترین بهره را از جلسه ببرید.</string>
+    <string name="app_paused_reason_focus_session">وقت تمرکز است. این برنامه تا پایان جلسهٔ تمرکز شما متوقف می‌ماند.</string>
     <string name="app_paused_reason_bedtime">وقت خواب است! این برنامه برای امشب متوقف شده تا با آرامش بیشتری به خواب بروید.</string>
     <string name="app_paused_reason_launch_count_out">به حداکثر تعداد دفعات مجاز باز کردن این برنامه در امروز رسیده‌اید. وقت آن است کمی فاصله بگیرید و روی اولویت‌هایتان تمرکز کنید.</string>
     <string name="app_paused_reason_app_timer_left">مدتی است از این برنامه استفاده می‌کنید. بیایید کمی از صفحه فاصله بگیریم و به کاری پربازده بپردازیم.</string>
@@ -68,4 +68,62 @@
 
     <string name="notification_schedule_batch_title">اعلان‌های خوانده‌نشده</string>
     <string name="notification_schedule_batch_summery" formatted="true">در نبود شما %d اعلان خوانده‌نشده دریافت شده است. این اعلان‌ها پس از ۲۴ ساعت خوانده‌شده علامت‌گذاری می‌شوند.</string>
+    <string name="edition_footer">ساخته‌شده با ❤️</string>
+    <string name="restarting">مایندفول در حال راه‌اندازی دوباره است.</string>
+    <string name="allow_overlay">اجازه دهید مایندفول روی برنامه‌های دیگر نمایش داده شود.</string>
+    <string name="tamper_on">محافظت در برابر دست‌کاری فعال شد.</string>
+    <string name="tamper_off">محافظت در برابر دست‌کاری غیرفعال شد.</string>
+    <string name="channel_critical">هشدارهای ضروری</string>
+    <string name="channel_critical_info">پیام‌های مهم دربارهٔ عملکرد مایندفول</string>
+    <string name="channel_focus">جلسه‌های تمرکز</string>
+    <string name="channel_focus_info">زمان باقی‌مانده و پایان جلسهٔ تمرکز</string>
+    <string name="channel_bedtime">برنامهٔ خواب</string>
+    <string name="channel_bedtime_info">یادآوری شروع و پایان زمان خواب</string>
+    <string name="channel_batch">خلاصهٔ اعلان‌ها</string>
+    <string name="channel_batch_info">اعلان‌های جمع‌آوری‌شده در ساعت‌های انتخابی شما</string>
+    <string name="channel_running">سرویس‌های فعال</string>
+    <string name="channel_running_info">اطلاع از فعالیت سرویس‌های پس‌زمینهٔ مایندفول</string>
+    <string name="channel_usage">یادآوری زمان استفاده</string>
+    <string name="channel_usage_info">یادآوری برای برنامه‌هایی که محدودیت زمانی دارند</string>
+
+    <!-- Strict Pomodoro (added by Parsa) -->
+    <string name="pomodoro_badge">🍅 پومودورو</string>
+    <string name="pomodoro_channel_timer">زمان‌سنج پومودورو</string>
+    <string name="pomodoro_channel_timer_info">مرحلهٔ در حال اجرای پومودورو را نشان می‌دهد</string>
+    <string name="pomodoro_channel_alerts">هشدارهای پومودورو</string>
+    <string name="pomodoro_channel_alerts_info">شروع تمرکز و استراحت را خبر می‌دهد</string>
+    <string name="pomodoro_phase_focus">تمرکز</string>
+    <string name="pomodoro_phase_short_break">استراحت کوتاه</string>
+    <string name="pomodoro_phase_long_break">استراحت بلند</string>
+    <string name="pomodoro_notification_title">پومودورو · %1$s</string>
+    <string name="pomodoro_notification_text">%1$s باقی‌مانده · دور تمرکز %2$s از %3$s</string>
+    <string name="pomodoro_alert_focus_title">استراحت تمام شد؛ برگرد سر کارت</string>
+    <string name="pomodoro_alert_focus_info">برنامه‌ها دوباره قفل شدند. تو می‌توانی!</string>
+    <string name="pomodoro_alert_break_title">وقت استراحت!</string>
+    <string name="pomodoro_alert_break_info">%1$s دقیقه: آب بخور، کمی راه برو یا پیام‌ها را ببین. ویدیوی کوتاه بسته می‌ماند.</string>
+    <string name="pomodoro_alert_long_break_title">آفرین! یک دور تمام شد</string>
+    <string name="pomodoro_alert_long_break_info">%1$s دقیقه استراحت بلند؛ نفس تازه کن.</string>
+    <string name="pomodoro_alert_warning_title">۱ دقیقه تا پایان استراحت</string>
+    <string name="pomodoro_alert_warning_info">کارت را جمع کن؛ دور بعدی تمرکز نزدیک است.</string>
+    <string name="pomodoro_complete_title">جلسهٔ پومودورو کامل شد 🎉</string>
+    <string name="pomodoro_complete_info">%1$s دور تمرکز را تمام کردی.</string>
+    <string name="pomodoro_lock_focus_title">الان وقت تمرکز است</string>
+    <string name="pomodoro_lock_focus_info">%1$s تا پایان این دور قفل است.</string>
+    <string name="pomodoro_lock_break_title">در استراحت هم قفل است</string>
+    <string name="pomodoro_lock_break_info">%1$s را برای استراحت آزاد نکرده‌ای.</string>
+    <string name="pomodoro_lock_short_title">ویدیوی کوتاه ممنوع</string>
+    <string name="pomodoro_lock_short_info">%1$s در تمام جلسه بسته است.</string>
+    <string name="pomodoro_lock_unfiltered_title">فیلتر ویدیوی کوتاه خاموش است</string>
+    <string name="pomodoro_lock_unfiltered_info">برای استفاده از %1$s در طول جلسه، دسترسی‌پذیری MindfulFa را روشن کن.</string>
+    <string name="pomodoro_lock_settings_title">تنظیمات گوشی قفل است</string>
+    <string name="pomodoro_lock_settings_info">برای اینکه قفل دور زده نشود، %1$s بعد از پایان جلسه باز می‌شود.</string>
+    <string name="pomodoro_until_break">تا استراحت</string>
+    <string name="pomodoro_until_focus">تا تمرکز</string>
+    <string name="pomodoro_filter_off">فیلتر ویدیوی کوتاه خاموش است؛ دسترسی‌پذیری را روشن کن</string>
+    <string name="pomodoro_round_of">دور تمرکز %1$s از %2$s</string>
+    <string name="pomodoro_back_home">باشه، برمی‌گردم سر کارم</string>
+    <string name="pomodoro_pass_over_title">خروج اضطراری تمام شد</string>
+    <string name="pomodoro_pass_over_info">برنامه‌ها دوباره قفل شدند.</string>
+    <string name="pomodoro_notification_pass">خروج اضطراری · %1$s مانده</string>
+    <string name="pomodoro_lock_emergency">خروج اضطراری (%1$s سهمیه باقی‌مانده)</string>
 </resources>

@@ -34,6 +34,36 @@ class ChangeLogsData {
 
   late final Map<String, List<ChangeLog>> _persianChangeLogs = {
     MethodChannelService.instance.deviceInfo.mindfulVersion: [
+      ChangeLog(
+          icon: FluentIcons.timer_20_filled,
+          label: 'پومودوروی سخت‌گیرانه',
+          onTap: (context) =>
+              Navigator.of(context).pushNamed(AppRoutes.pomodoroPath),
+          bulletPoints: const [
+            'تمرکز ۲۵ دقیقه‌ای با قفل برنامه‌ها و استراحت ۵ دقیقه‌ای که سر وقت دوباره قفل می‌شود.',
+            'ریلز، شورتس و تیک‌تاک حتی در استراحت هم بسته‌اند.',
+          ]),
+    ],
+    '۱.۲.۳': [
+      const ChangeLog(
+          icon: FluentIcons.app_title_20_filled,
+          label: 'نام و آیکون تازه',
+          bulletPoints: [
+            'نام برنامه در فهرست برنامه‌ها به MindfulFa تغییر کرد.',
+            'آیکون هدف با همان نشان سفید و طیف رنگ آبی نمایش داده می‌شود.',
+          ]),
+    ],
+    '۱.۲.۲': [
+      const ChangeLog(
+          icon: FluentIcons.target_arrow_20_filled,
+          label: 'تایمر و حالت تمرکز',
+          bulletPoints: [
+            'ترتیب ساعت، دقیقه و ثانیه درست شد و رقم‌ها دیگر روی هم نمی‌افتند.',
+            'پیام‌ها، نقل‌قول‌ها و دکمه‌های پنجرهٔ محدودیت با زبان برنامه نمایش داده می‌شوند.',
+            'برای باخبر شدن از نسخه‌های تازه می‌توانید از پیشخوان به کانال تلگرام بروید.',
+          ]),
+    ],
+    '۱.۲.۱': [
       const ChangeLog(
           icon: FluentIcons.target_arrow_20_filled,
           label: 'راه‌اندازی پایدارتر',
@@ -166,7 +196,18 @@ class ChangeLogsData {
 
   /// Map of all app versions and the list of[ChangeLog]
   late final Map<String, List<ChangeLog>> _allChangeLogs = {
-    MethodChannelService.instance.deviceInfo.mindfulVersion: _latest,
+    MethodChannelService.instance.deviceInfo.mindfulVersion: [
+      ChangeLog(
+          icon: FluentIcons.timer_20_filled,
+          label: 'Strict Pomodoro',
+          onTap: (context) =>
+              Navigator.of(context).pushNamed(AppRoutes.pomodoroPath),
+          bulletPoints: const [
+            'Locked apps during 25 minute focus rounds, strict 5 minute breaks.',
+            'Reels, Shorts and TikTok stay blocked even during breaks.',
+          ]),
+      ..._latest,
+    ],
     "v1.2.8": _v1_2_8,
     "v1.2.4": _v1_2_4,
     "v1.2.0": _v1_2_0,

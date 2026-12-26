@@ -26,6 +26,13 @@ def check(source, translation, pattern):
 check(arb('en'),arb('fa'),r'\{(\w+)\s*[,}]')
 for lang in ('-fa','-fa-rIR'):
     check(resources(''),resources(lang),r'%(?:\d+\$)?[sdf]')
-    assert resources(lang)['app_name']=='مایندفول'
+    assert resources(lang)['app_name']=='MindfulFa'
 assert resources('-fa') == resources('-fa-rIR')
 print('OK: fa and fa-IR match')
+
+# Both front ends show the same edition footer.
+assert arb('fa')['edition_footer'] == resources('-fa')['edition_footer'] == 'ساخته‌شده با ❤️'
+assert arb('en')['edition_footer'] == resources('')['edition_footer'] == 'Made with ❤️'
+assert all(re.search('[آ-ی]', v) for k, v in resources('-fa').items() if k not in ('app_name', 'edition_footer')) \
+    and re.search('[آ-ی]', resources('-fa')['edition_footer'])
+print('OK: footer and Persian Android messages')

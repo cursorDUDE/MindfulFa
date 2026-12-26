@@ -11,6 +11,8 @@
  */
 package com.mindful.android.services.timer
 
+import com.mindful.android.utils.AppLanguage
+import com.mindful.android.utils.appString
 import android.app.Service
 import android.content.ComponentName
 import android.content.Intent
@@ -125,26 +127,26 @@ class FocusSessionService : Service() {
             context = this,
             ongoingPendingIntent = AppUtils.getPendingIntentForMindfulUri(
                 this,
-                "com.mindful.android://open/activeSession"
+                "com.mindfulfa.android://open/activeSession"
             ),
             finishedPendingIntent = AppUtils.getPendingIntentForMindfulUri(
                 this,
-                "com.mindful.android://open/focus?tab=1"
+                "com.mindfulfa.android://open/focus?tab=1"
             ),
             isFinite = isFiniteSession,
-            title = getString(R.string.focus_session_notification_title),
+            title = appString(R.string.focus_session_notification_title),
             timerDurationSeconds = timerDuration,
             alreadyElapsedTimeSecond = max(0, elapsedTimeMs / 1000L),
             notificationId = FOCUS_SESSION_SERVICE_NOTIFICATION_ID,
             notificationChannelId = FOCUS_CHANNEL_ID,
             onTicked = { remainingTime ->
-                getString(
+                appString(
                     if (isFiniteSession) R.string.focus_session_notification_info
                     else R.string.focus_session_infinite_notification_info,
-                    DateTimeUtils.secondsToTimeStr(remainingTime)
+                    DateTimeUtils.secondsToTimeStr(remainingTime, AppLanguage.isPersian(this))
                 )
             },
-            onFinished = { getString(R.string.focus_session_success_notification_info) },
+            onFinished = { appString(R.string.focus_session_success_notification_info) },
             onDispose = { stopSelf() },
         )
     }
@@ -165,7 +167,7 @@ class FocusSessionService : Service() {
         }
 
         mNotificationTimer.forceDisposeTimer(
-            getString(
+            appString(
                 if (isTheSessionSuccessful) R.string.focus_session_success_notification_info
                 else R.string.focus_session_giveup_notification_info
             )

@@ -131,7 +131,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get permission_dnd_info =>
-      'لطفاً دسترسی حالت مزاحم نشوید (Do Not Disturb) را فعال کنید تا مایندفول بتواند هنگام زمان خواب یا جلسات تمرکز، این حالت را به‌طور خودکار مدیریت کند.';
+      'لطفاً دسترسی حالت مزاحم نشوید را فعال کنید تا مایندفول بتواند هنگام زمان خواب یا جلسات تمرکز، این حالت را به‌طور خودکار مدیریت کند.';
 
   @override
   String get permission_dnd_tile_title => 'فعال‌سازی مزاحم نشوید';
@@ -168,7 +168,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get permission_admin_info =>
-      'دسترسی مدیر دستگاه (Device Admin) تنها برای عملکردهای ضروری و جلوگیری از حذف یا دست‌کاری ناخواسته محدودیت‌ها مورد نیاز است.';
+      'دسترسی مدیر دستگاه تنها برای عملکردهای ضروری و جلوگیری از حذف یا دست‌کاری ناخواسته محدودیت‌ها مورد نیاز است.';
 
   @override
   String get permission_admin_snack_alert =>
@@ -352,17 +352,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'حداقل یک برنامه حواس‌پرت‌کن انتخاب کنید.';
 
   @override
-  String get donation_card_title => 'حمایت از مایندفول';
-
-  @override
-  String get donation_card_info =>
-      'مایندفول کاملاً رایگان و متن‌باز است و با ماه‌ها تلاش توسعه یافته است. اگر این برنامه برایتان مفید بوده، حمایت شما به ما انگیزه می‌دهد تا توسعه و نگهداری آن را برای همه ادامه دهیم.';
-
-  @override
   String get operation_failed_snack_alert => 'عملیات ناموفق بود، خطایی رخ داد!';
-
-  @override
-  String get donation_card_button_donate => 'حمایت مالی';
 
   @override
   String get app_restart_dialog_title => 'نیاز به راه‌اندازی مجدد';
@@ -1557,4 +1547,411 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get more_details_button => 'جزئیات بیشتر';
+
+  @override
+  String get dashboard_productivity => 'بهره‌وری';
+
+  @override
+  String get dashboard_habits => 'عادت‌ها';
+
+  @override
+  String get dashboard_habits_info =>
+      'عادت‌های تازه بسازید و پیشرفتتان را دنبال کنید.';
+
+  @override
+  String get dashboard_tasks => 'کارها';
+
+  @override
+  String get dashboard_tasks_info => 'کارهای پیش رو را برنامه‌ریزی کنید.';
+
+  @override
+  String get dashboard_notes => 'یادداشت‌ها و فهرست‌ها';
+
+  @override
+  String get dashboard_notes_info => 'ایده‌ها و فهرست کارهایتان را ثبت کنید.';
+
+  @override
+  String get feature_soon => 'به‌زودی در دسترس خواهد بود.';
+
+  @override
+  String get feature_pending => 'در حال توسعه';
+
+  @override
+  String get group_social => 'شبکه‌های اجتماعی';
+
+  @override
+  String get group_entertainment => 'سرگرمی';
+
+  @override
+  String get reminder_none => 'خاموش';
+
+  @override
+  String get reminder_toast => 'پیام کوتاه روی صفحه';
+
+  @override
+  String get reminder_notification => 'اعلان';
+
+  @override
+  String get reminder_overlay => 'پنجرهٔ روی برنامه';
+
+  @override
+  String get persian_feedback => 'ارسال پیام به پارسا در تلگرام';
+
+  @override
+  String get edition_footer => 'ساخته‌شده با ❤️';
+
+  @override
+  String get pomodoro_title => 'پومودورو';
+
+  @override
+  String get pomodoro_subtitle => 'تمرکز سفت‌وسخت با استراحت‌های حساب‌شده';
+
+  @override
+  String get pomodoro_tile_subtitle =>
+      '۲۵ دقیقه تمرکز، ۵ دقیقه استراحت، با قفل برنامه‌ها';
+
+  @override
+  String get pomodoro_off_title => 'پومودورو خاموش است';
+
+  @override
+  String get pomodoro_off_info =>
+      'هر وقت خواستی روشنش کن؛ تنظیماتت محفوظ می‌ماند.';
+
+  @override
+  String get pomodoro_turn_on => 'روشن کردن';
+
+  @override
+  String get pomodoro_cannot_disable =>
+      'وسط جلسهٔ سخت‌گیرانه نمی‌شود خاموشش کرد';
+
+  @override
+  String get pomodoro_preset_classic => 'کلاسیک';
+
+  @override
+  String get pomodoro_preset_deep => 'کار عمیق';
+
+  @override
+  String get pomodoro_preset_light => 'سبک';
+
+  @override
+  String get pomodoro_preset_custom => 'دلخواه';
+
+  @override
+  String get pomodoro_plan => 'برنامهٔ زمانی';
+
+  @override
+  String get pomodoro_focus => 'تمرکز';
+
+  @override
+  String get pomodoro_short_break => 'استراحت کوتاه';
+
+  @override
+  String get pomodoro_long_break => 'استراحت بلند';
+
+  @override
+  String get pomodoro_rounds => 'پومودورو در هر بلوک';
+
+  @override
+  String get pomodoro_sets => 'تعداد بلوک‌ها';
+
+  @override
+  String pomodoro_minutes(String value) {
+    return '$value دقیقه';
+  }
+
+  @override
+  String pomodoro_hours(String hours) {
+    return '$hours ساعت';
+  }
+
+  @override
+  String pomodoro_hours_minutes(String hours, String minutes) {
+    return '$hours ساعت و $minutes دقیقه';
+  }
+
+  @override
+  String pomodoro_block_summary(String rounds, String duration, String rest) {
+    return '$rounds پومودورو = $duration، بعد $rest استراحت';
+  }
+
+  @override
+  String pomodoro_single_block_summary(String rounds, String duration) {
+    return '$rounds پومودورو = $duration';
+  }
+
+  @override
+  String pomodoro_total(String duration, String time) {
+    return 'کل جلسه $duration · پایان حدود ساعت $time';
+  }
+
+  @override
+  String get pomodoro_app_lock => 'قفل برنامه‌ها';
+
+  @override
+  String get pomodoro_locked_apps => 'قفل در زمان تمرکز';
+
+  @override
+  String get pomodoro_locked_apps_empty =>
+      'برنامه‌های حواس‌پرت‌کن را انتخاب کن';
+
+  @override
+  String pomodoro_apps_count(String count) {
+    return '$count برنامه';
+  }
+
+  @override
+  String get pomodoro_break_apps => 'آزاد در استراحت';
+
+  @override
+  String get pomodoro_break_apps_info =>
+      'فقط تا پایان استراحت؛ بعد خودکار قفل می‌شوند';
+
+  @override
+  String get pomodoro_break_apps_empty => 'هیچ‌کدام؛ در استراحت هم قفل‌اند';
+
+  @override
+  String get pomodoro_pick_locked_first =>
+      'اول برنامه‌های قفل‌شده را انتخاب کن';
+
+  @override
+  String get pomodoro_import_focus => 'افزودن برنامه‌های حالت تمرکز';
+
+  @override
+  String get pomodoro_import_none => 'فهرست حالت تمرکز خالی است';
+
+  @override
+  String get pomodoro_shorts_note =>
+      'ریلز، شورتس، اسپاتلایت و تیک‌تاک در کل جلسه بسته‌اند؛ حتی در استراحت.';
+
+  @override
+  String get pomodoro_strictness => 'میزان سخت‌گیری';
+
+  @override
+  String get pomodoro_flexible => 'معمولی';
+
+  @override
+  String get pomodoro_flexible_info => 'با یک تأیید می‌توانی جلسه را تمام کنی';
+
+  @override
+  String get pomodoro_strict => 'سخت‌گیرانه';
+
+  @override
+  String get pomodoro_strict_info =>
+      'پایان‌دادن جلسه فقط بعد از ۶۰ ثانیه صبر و نوشتن یک جمله';
+
+  @override
+  String get pomodoro_iron => 'آهنین';
+
+  @override
+  String get pomodoro_iron_info =>
+      'جلسه را نمی‌شود متوقف کرد؛ فقط خروج اضطراری و تماس‌ها';
+
+  @override
+  String get pomodoro_lock_settings => 'قفل تنظیمات گوشی';
+
+  @override
+  String get pomodoro_lock_settings_info =>
+      'جلوی حذف برنامه یا خاموش‌کردن قفل را می‌گیرد';
+
+  @override
+  String get pomodoro_dnd => '«مزاحم نشوید» در زمان تمرکز';
+
+  @override
+  String get pomodoro_dnd_info => 'در استراحت اعلان‌ها برمی‌گردند';
+
+  @override
+  String get pomodoro_start => 'شروع تمرکز';
+
+  @override
+  String get pomodoro_confirm_title => 'آماده‌ای؟';
+
+  @override
+  String pomodoro_confirm_flexible(String duration) {
+    return '$duration تمرکز و استراحت از همین الان شروع می‌شود.';
+  }
+
+  @override
+  String pomodoro_confirm_strict(String duration) {
+    return '$duration از همین الان شروع می‌شود. پایان زودتر جلسه فقط با ۶۰ ثانیه صبر و نوشتن یک جمله ممکن است.';
+  }
+
+  @override
+  String pomodoro_confirm_iron(String duration) {
+    return '$duration از همین الان شروع می‌شود و تا پایان نمی‌شود متوقفش کرد.';
+  }
+
+  @override
+  String get pomodoro_confirm_button => 'شروع کن';
+
+  @override
+  String get pomodoro_error_no_apps => 'حداقل یک برنامه برای قفل انتخاب کن';
+
+  @override
+  String get pomodoro_error_too_long => 'هر جلسه حداکثر ۱۲ ساعت است';
+
+  @override
+  String get pomodoro_error_permissions => 'اول دسترسی‌های لازم را فعال کن';
+
+  @override
+  String get pomodoro_error_generic => 'جلسه شروع نشد';
+
+  @override
+  String get pomodoro_permissions_title => 'راه‌اندازی یک‌باره';
+
+  @override
+  String get pomodoro_permissions_info => 'لازم برای قفلی که دور زده نشود';
+
+  @override
+  String get pomodoro_perm_accessibility => 'دسترسی‌پذیری (قفل و ویدیوی کوتاه)';
+
+  @override
+  String get pomodoro_perm_overlay => 'نمایش روی برنامه‌ها';
+
+  @override
+  String get pomodoro_perm_usage => 'دسترسی به آمار استفاده';
+
+  @override
+  String get pomodoro_perm_notifications => 'اعلان‌ها';
+
+  @override
+  String get pomodoro_perm_alarms => 'زنگ دقیق (پایان سر وقت استراحت)';
+
+  @override
+  String get pomodoro_perm_battery => 'استفادهٔ بدون محدودیت از باتری';
+
+  @override
+  String get pomodoro_perm_dnd => 'دسترسی «مزاحم نشوید»';
+
+  @override
+  String get pomodoro_required => 'ضروری';
+
+  @override
+  String get pomodoro_recommended => 'پیشنهادی';
+
+  @override
+  String get pomodoro_grant => 'فعال کن';
+
+  @override
+  String pomodoro_round_of(String current, String total) {
+    return 'پومودورو $current از $total';
+  }
+
+  @override
+  String pomodoro_next(String phase, String duration) {
+    return 'بعدی: $phase · $duration';
+  }
+
+  @override
+  String get pomodoro_next_finish => 'آخرین دور تمرکز این جلسه';
+
+  @override
+  String get pomodoro_locked_now => 'الان قفل است';
+
+  @override
+  String get pomodoro_open_now => 'در این استراحت باز است';
+
+  @override
+  String get pomodoro_skip_break => 'برگشتم سر کار';
+
+  @override
+  String get pomodoro_filter_off =>
+      'دسترسی‌پذیری خاموش است؛ تا روشن نشود اینستاگرام، یوتیوب و مانند آن‌ها بسته می‌مانند.';
+
+  @override
+  String get pomodoro_turn_on_accessibility => 'روشن کردن دسترسی‌پذیری';
+
+  @override
+  String get pomodoro_end => 'پایان جلسه';
+
+  @override
+  String get pomodoro_end_confirm => 'دورهای باقی‌مانده لغو می‌شوند.';
+
+  @override
+  String get pomodoro_emergency_exit => 'رها کردن جلسه';
+
+  @override
+  String pomodoro_pass_button(String left) {
+    return 'خروج اضطراری ۵ دقیقه‌ای ($left از ۳)';
+  }
+
+  @override
+  String pomodoro_pass_info(String left) {
+    return 'برنامه‌های قفل‌شده ۵ دقیقه باز می‌شوند؛ ریلز و شورتس بسته می‌مانند و زمان جلسه ادامه دارد. امروز $left سهمیه داری.';
+  }
+
+  @override
+  String get pomodoro_pass_use => 'استفاده از سهمیه';
+
+  @override
+  String get pomodoro_pass_none =>
+      'سهمیه‌های اضطراری امروز تمام شده؛ فردا دوباره ۳ تا داری.';
+
+  @override
+  String get pomodoro_pass_title => 'خروج اضطراری';
+
+  @override
+  String get pomodoro_pass_active => 'برنامه‌ها موقتاً باز هستند';
+
+  @override
+  String get pomodoro_pass_end => 'قفل دوباره و برگشت به تمرکز';
+
+  @override
+  String get pomodoro_pass_note =>
+      'در هر سه حالت، روزی ۳ خروج اضطراری ۵ دقیقه‌ای داری.';
+
+  @override
+  String pomodoro_exit_wait(String seconds) {
+    return '$seconds ثانیه صبر کن. واقعاً می‌خواهی کنار بکشی؟';
+  }
+
+  @override
+  String get pomodoro_exit_type => 'برای پایان جلسه این جمله را بنویس:';
+
+  @override
+  String get pomodoro_exit_phrase => 'می‌خواهم تمرکزم را رها کنم';
+
+  @override
+  String get pomodoro_exit_wrong => 'جمله درست نیست';
+
+  @override
+  String get pomodoro_exit_keep => 'ادامه می‌دهم';
+
+  @override
+  String get pomodoro_iron_locked =>
+      'حالت آهنین: جلسه تا پایان آخرین تمرکز متوقف نمی‌شود.';
+
+  @override
+  String get pomodoro_done_title => 'آفرین! جلسه کامل شد';
+
+  @override
+  String pomodoro_done_info(String count) {
+    return '$count پومودورو کامل کردی';
+  }
+
+  @override
+  String get pomodoro_stopped_title => 'جلسه زودتر تمام شد';
+
+  @override
+  String pomodoro_stopped_info(String done, String total) {
+    return '$done از $total پومودورو کامل شد';
+  }
+
+  @override
+  String get pomodoro_today => 'امروز';
+
+  @override
+  String pomodoro_today_stats(String rounds, String duration) {
+    return '$rounds پومودورو · $duration تمرکز';
+  }
+
+  @override
+  String get pomodoro_dashboard_idle => 'یک بلوک تمرکز سفت‌وسخت شروع کن';
+
+  @override
+  String pomodoro_live(String phase, String time) {
+    return '$phase · $time مانده';
+  }
+
+  @override
+  String get pomodoro_exit_confirm => 'پایان جلسه';
 }

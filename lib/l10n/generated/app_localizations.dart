@@ -659,29 +659,11 @@ abstract class AppLocalizations {
   /// **'Select at least one distracting app.'**
   String get minimum_distracting_apps_snack_alert;
 
-  /// No description provided for @donation_card_title.
-  ///
-  /// In en, this message translates to:
-  /// **'Support us'**
-  String get donation_card_title;
-
-  /// No description provided for @donation_card_info.
-  ///
-  /// In en, this message translates to:
-  /// **'Mindful is free and open-source, developed with months of dedication. If it has helped you, your donation would mean the world to us. Every contribution helps us continue improving and maintaining it for everyone.'**
-  String get donation_card_info;
-
   /// No description provided for @operation_failed_snack_alert.
   ///
   /// In en, this message translates to:
   /// **'Operation failed, something went wrong!'**
   String get operation_failed_snack_alert;
-
-  /// No description provided for @donation_card_button_donate.
-  ///
-  /// In en, this message translates to:
-  /// **'Donate'**
-  String get donation_card_button_donate;
 
   /// No description provided for @app_restart_dialog_title.
   ///
@@ -2740,6 +2722,714 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More details'**
   String get more_details_button;
+
+  /// No description provided for @dashboard_productivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Productivity'**
+  String get dashboard_productivity;
+
+  /// No description provided for @dashboard_habits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get dashboard_habits;
+
+  /// No description provided for @dashboard_habits_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Build better habits and track them.'**
+  String get dashboard_habits_info;
+
+  /// No description provided for @dashboard_tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks and todos'**
+  String get dashboard_tasks;
+
+  /// No description provided for @dashboard_tasks_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your future with tasks and todos.'**
+  String get dashboard_tasks_info;
+
+  /// No description provided for @dashboard_notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes and lists'**
+  String get dashboard_notes;
+
+  /// No description provided for @dashboard_notes_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture thoughts, checklists, or ideas.'**
+  String get dashboard_notes_info;
+
+  /// No description provided for @feature_soon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon...'**
+  String get feature_soon;
+
+  /// No description provided for @feature_pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Work in progress'**
+  String get feature_pending;
+
+  /// No description provided for @group_social.
+  ///
+  /// In en, this message translates to:
+  /// **'Social media'**
+  String get group_social;
+
+  /// No description provided for @group_entertainment.
+  ///
+  /// In en, this message translates to:
+  /// **'Entertainment'**
+  String get group_entertainment;
+
+  /// No description provided for @reminder_none.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get reminder_none;
+
+  /// No description provided for @reminder_toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Toast'**
+  String get reminder_toast;
+
+  /// No description provided for @reminder_notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification'**
+  String get reminder_notification;
+
+  /// No description provided for @reminder_overlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Overlay'**
+  String get reminder_overlay;
+
+  /// No description provided for @persian_feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Message Parsa on Telegram'**
+  String get persian_feedback;
+
+  /// No description provided for @edition_footer.
+  ///
+  /// In en, this message translates to:
+  /// **'Made with ❤️'**
+  String get edition_footer;
+
+  /// No description provided for @pomodoro_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pomodoro'**
+  String get pomodoro_title;
+
+  /// No description provided for @pomodoro_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Strict focus with forced returns'**
+  String get pomodoro_subtitle;
+
+  /// No description provided for @pomodoro_tile_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus, short breaks and an app lock'**
+  String get pomodoro_tile_subtitle;
+
+  /// No description provided for @pomodoro_off_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pomodoro is off'**
+  String get pomodoro_off_title;
+
+  /// No description provided for @pomodoro_off_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it on whenever you like. Your settings are kept.'**
+  String get pomodoro_off_info;
+
+  /// No description provided for @pomodoro_turn_on.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get pomodoro_turn_on;
+
+  /// No description provided for @pomodoro_cannot_disable.
+  ///
+  /// In en, this message translates to:
+  /// **'It cannot be turned off during a strict session'**
+  String get pomodoro_cannot_disable;
+
+  /// No description provided for @pomodoro_preset_classic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get pomodoro_preset_classic;
+
+  /// No description provided for @pomodoro_preset_deep.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep work'**
+  String get pomodoro_preset_deep;
+
+  /// No description provided for @pomodoro_preset_light.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get pomodoro_preset_light;
+
+  /// No description provided for @pomodoro_preset_custom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get pomodoro_preset_custom;
+
+  /// No description provided for @pomodoro_plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Time plan'**
+  String get pomodoro_plan;
+
+  /// No description provided for @pomodoro_focus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get pomodoro_focus;
+
+  /// No description provided for @pomodoro_short_break.
+  ///
+  /// In en, this message translates to:
+  /// **'Short break'**
+  String get pomodoro_short_break;
+
+  /// No description provided for @pomodoro_long_break.
+  ///
+  /// In en, this message translates to:
+  /// **'Long break'**
+  String get pomodoro_long_break;
+
+  /// No description provided for @pomodoro_rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Pomodoros per block'**
+  String get pomodoro_rounds;
+
+  /// No description provided for @pomodoro_sets.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocks'**
+  String get pomodoro_sets;
+
+  /// No description provided for @pomodoro_minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} min'**
+  String pomodoro_minutes(String value);
+
+  /// No description provided for @pomodoro_hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String pomodoro_hours(String hours);
+
+  /// No description provided for @pomodoro_hours_minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String pomodoro_hours_minutes(String hours, String minutes);
+
+  /// No description provided for @pomodoro_block_summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{rounds} pomodoros = {duration}, then {rest} rest'**
+  String pomodoro_block_summary(String rounds, String duration, String rest);
+
+  /// No description provided for @pomodoro_single_block_summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{rounds} pomodoros = {duration}'**
+  String pomodoro_single_block_summary(String rounds, String duration);
+
+  /// No description provided for @pomodoro_total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total {duration} · ends around {time}'**
+  String pomodoro_total(String duration, String time);
+
+  /// No description provided for @pomodoro_app_lock.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock'**
+  String get pomodoro_app_lock;
+
+  /// No description provided for @pomodoro_locked_apps.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked during focus'**
+  String get pomodoro_locked_apps;
+
+  /// No description provided for @pomodoro_locked_apps_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the apps that distract you'**
+  String get pomodoro_locked_apps_empty;
+
+  /// No description provided for @pomodoro_apps_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} apps'**
+  String pomodoro_apps_count(String count);
+
+  /// No description provided for @pomodoro_break_apps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open during breaks'**
+  String get pomodoro_break_apps;
+
+  /// No description provided for @pomodoro_break_apps_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for the break, then locked again automatically'**
+  String get pomodoro_break_apps_info;
+
+  /// No description provided for @pomodoro_break_apps_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'None: fully locked in breaks too'**
+  String get pomodoro_break_apps_empty;
+
+  /// No description provided for @pomodoro_pick_locked_first.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the locked apps first'**
+  String get pomodoro_pick_locked_first;
+
+  /// No description provided for @pomodoro_import_focus.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the Focus mode list'**
+  String get pomodoro_import_focus;
+
+  /// No description provided for @pomodoro_import_none.
+  ///
+  /// In en, this message translates to:
+  /// **'The Focus mode list is empty'**
+  String get pomodoro_import_none;
+
+  /// No description provided for @pomodoro_shorts_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Reels, Shorts, Spotlight and TikTok stay blocked for the whole session, breaks included.'**
+  String get pomodoro_shorts_note;
+
+  /// No description provided for @pomodoro_strictness.
+  ///
+  /// In en, this message translates to:
+  /// **'Strictness'**
+  String get pomodoro_strictness;
+
+  /// No description provided for @pomodoro_flexible.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get pomodoro_flexible;
+
+  /// No description provided for @pomodoro_flexible_info.
+  ///
+  /// In en, this message translates to:
+  /// **'You can end the session after a confirmation'**
+  String get pomodoro_flexible_info;
+
+  /// No description provided for @pomodoro_strict.
+  ///
+  /// In en, this message translates to:
+  /// **'Strict'**
+  String get pomodoro_strict;
+
+  /// No description provided for @pomodoro_strict_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending the session needs a 60 second wait and typing a sentence'**
+  String get pomodoro_strict_info;
+
+  /// No description provided for @pomodoro_iron.
+  ///
+  /// In en, this message translates to:
+  /// **'Iron'**
+  String get pomodoro_iron;
+
+  /// No description provided for @pomodoro_iron_info.
+  ///
+  /// In en, this message translates to:
+  /// **'The session cannot be stopped; only emergency exits and calls'**
+  String get pomodoro_iron_info;
+
+  /// No description provided for @pomodoro_lock_settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock phone settings'**
+  String get pomodoro_lock_settings;
+
+  /// No description provided for @pomodoro_lock_settings_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops uninstalling the app or turning the lock off'**
+  String get pomodoro_lock_settings_info;
+
+  /// No description provided for @pomodoro_dnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not disturb while focusing'**
+  String get pomodoro_dnd;
+
+  /// No description provided for @pomodoro_dnd_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications come back during breaks'**
+  String get pomodoro_dnd_info;
+
+  /// No description provided for @pomodoro_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start focusing'**
+  String get pomodoro_start;
+
+  /// No description provided for @pomodoro_confirm_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready?'**
+  String get pomodoro_confirm_title;
+
+  /// No description provided for @pomodoro_confirm_flexible.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} of focus and breaks starts now.'**
+  String pomodoro_confirm_flexible(String duration);
+
+  /// No description provided for @pomodoro_confirm_strict.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} starts now. Ending the session early needs a 60 second wait and a typed sentence.'**
+  String pomodoro_confirm_strict(String duration);
+
+  /// No description provided for @pomodoro_confirm_iron.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} starts now and cannot be stopped until it ends.'**
+  String pomodoro_confirm_iron(String duration);
+
+  /// No description provided for @pomodoro_confirm_button.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get pomodoro_confirm_button;
+
+  /// No description provided for @pomodoro_error_no_apps.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one app to lock'**
+  String get pomodoro_error_no_apps;
+
+  /// No description provided for @pomodoro_error_too_long.
+  ///
+  /// In en, this message translates to:
+  /// **'A session can be at most 12 hours'**
+  String get pomodoro_error_too_long;
+
+  /// No description provided for @pomodoro_error_permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant the required permissions first'**
+  String get pomodoro_error_permissions;
+
+  /// No description provided for @pomodoro_error_generic.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start the session'**
+  String get pomodoro_error_generic;
+
+  /// No description provided for @pomodoro_permissions_title.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time setup'**
+  String get pomodoro_permissions_title;
+
+  /// No description provided for @pomodoro_permissions_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed for a lock that cannot be walked around'**
+  String get pomodoro_permissions_info;
+
+  /// No description provided for @pomodoro_perm_accessibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessibility (lock and short videos)'**
+  String get pomodoro_perm_accessibility;
+
+  /// No description provided for @pomodoro_perm_overlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Display over other apps'**
+  String get pomodoro_perm_overlay;
+
+  /// No description provided for @pomodoro_perm_usage.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage access'**
+  String get pomodoro_perm_usage;
+
+  /// No description provided for @pomodoro_perm_notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get pomodoro_perm_notifications;
+
+  /// No description provided for @pomodoro_perm_alarms.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact alarms (break ends on time)'**
+  String get pomodoro_perm_alarms;
+
+  /// No description provided for @pomodoro_perm_battery.
+  ///
+  /// In en, this message translates to:
+  /// **'Unrestricted battery use'**
+  String get pomodoro_perm_battery;
+
+  /// No description provided for @pomodoro_perm_dnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not disturb access'**
+  String get pomodoro_perm_dnd;
+
+  /// No description provided for @pomodoro_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get pomodoro_required;
+
+  /// No description provided for @pomodoro_recommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get pomodoro_recommended;
+
+  /// No description provided for @pomodoro_grant.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get pomodoro_grant;
+
+  /// No description provided for @pomodoro_round_of.
+  ///
+  /// In en, this message translates to:
+  /// **'Pomodoro {current} of {total}'**
+  String pomodoro_round_of(String current, String total);
+
+  /// No description provided for @pomodoro_next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {phase} · {duration}'**
+  String pomodoro_next(String phase, String duration);
+
+  /// No description provided for @pomodoro_next_finish.
+  ///
+  /// In en, this message translates to:
+  /// **'Final focus round of the session'**
+  String get pomodoro_next_finish;
+
+  /// No description provided for @pomodoro_locked_now.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked right now'**
+  String get pomodoro_locked_now;
+
+  /// No description provided for @pomodoro_open_now.
+  ///
+  /// In en, this message translates to:
+  /// **'Open during this break'**
+  String get pomodoro_open_now;
+
+  /// No description provided for @pomodoro_skip_break.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to focus now'**
+  String get pomodoro_skip_break;
+
+  /// No description provided for @pomodoro_filter_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessibility is off, so short videos cannot be filtered. Instagram, YouTube and similar apps stay closed until you turn it on.'**
+  String get pomodoro_filter_off;
+
+  /// No description provided for @pomodoro_turn_on_accessibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on accessibility'**
+  String get pomodoro_turn_on_accessibility;
+
+  /// No description provided for @pomodoro_end.
+  ///
+  /// In en, this message translates to:
+  /// **'End session'**
+  String get pomodoro_end;
+
+  /// No description provided for @pomodoro_end_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'The remaining rounds will be dropped.'**
+  String get pomodoro_end_confirm;
+
+  /// No description provided for @pomodoro_emergency_exit.
+  ///
+  /// In en, this message translates to:
+  /// **'Give up session'**
+  String get pomodoro_emergency_exit;
+
+  /// No description provided for @pomodoro_pass_button.
+  ///
+  /// In en, this message translates to:
+  /// **'5 minute emergency exit ({left} of 3)'**
+  String pomodoro_pass_button(String left);
+
+  /// No description provided for @pomodoro_pass_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Your locked apps open for 5 minutes. Reels and Shorts stay blocked and the session keeps running. {left} left today.'**
+  String pomodoro_pass_info(String left);
+
+  /// No description provided for @pomodoro_pass_use.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a pass'**
+  String get pomodoro_pass_use;
+
+  /// No description provided for @pomodoro_pass_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No emergency exits left today. You get 3 again tomorrow.'**
+  String get pomodoro_pass_none;
+
+  /// No description provided for @pomodoro_pass_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency exit'**
+  String get pomodoro_pass_title;
+
+  /// No description provided for @pomodoro_pass_active.
+  ///
+  /// In en, this message translates to:
+  /// **'Your apps are open for now'**
+  String get pomodoro_pass_active;
+
+  /// No description provided for @pomodoro_pass_end.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock again and focus'**
+  String get pomodoro_pass_end;
+
+  /// No description provided for @pomodoro_pass_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Every level gives you 3 emergency exits of 5 minutes a day.'**
+  String get pomodoro_pass_note;
+
+  /// No description provided for @pomodoro_exit_wait.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait {seconds} seconds. Do you really want to give up?'**
+  String pomodoro_exit_wait(String seconds);
+
+  /// No description provided for @pomodoro_exit_type.
+  ///
+  /// In en, this message translates to:
+  /// **'To end the session, type this sentence:'**
+  String get pomodoro_exit_type;
+
+  /// No description provided for @pomodoro_exit_phrase.
+  ///
+  /// In en, this message translates to:
+  /// **'I am giving up my focus'**
+  String get pomodoro_exit_phrase;
+
+  /// No description provided for @pomodoro_exit_wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'The sentence does not match'**
+  String get pomodoro_exit_wrong;
+
+  /// No description provided for @pomodoro_exit_keep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep focusing'**
+  String get pomodoro_exit_keep;
+
+  /// No description provided for @pomodoro_iron_locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Iron mode: the session cannot be stopped until the last focus ends.'**
+  String get pomodoro_iron_locked;
+
+  /// No description provided for @pomodoro_done_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Session complete!'**
+  String get pomodoro_done_title;
+
+  /// No description provided for @pomodoro_done_info.
+  ///
+  /// In en, this message translates to:
+  /// **'You finished {count} pomodoros'**
+  String pomodoro_done_info(String count);
+
+  /// No description provided for @pomodoro_stopped_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Session ended early'**
+  String get pomodoro_stopped_title;
+
+  /// No description provided for @pomodoro_stopped_info.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} pomodoros finished'**
+  String pomodoro_stopped_info(String done, String total);
+
+  /// No description provided for @pomodoro_today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get pomodoro_today;
+
+  /// No description provided for @pomodoro_today_stats.
+  ///
+  /// In en, this message translates to:
+  /// **'{rounds} pomodoros · {duration} of focus'**
+  String pomodoro_today_stats(String rounds, String duration);
+
+  /// No description provided for @pomodoro_dashboard_idle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a strict focus block'**
+  String get pomodoro_dashboard_idle;
+
+  /// No description provided for @pomodoro_live.
+  ///
+  /// In en, this message translates to:
+  /// **'{phase} · {time} left'**
+  String pomodoro_live(String phase, String time);
+
+  /// No description provided for @pomodoro_exit_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'End session'**
+  String get pomodoro_exit_confirm;
 }
 
 class _AppLocalizationsDelegate

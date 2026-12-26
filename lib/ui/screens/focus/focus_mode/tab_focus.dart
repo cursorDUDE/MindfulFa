@@ -26,6 +26,7 @@ import 'package:mindful/ui/common/sliver_tabs_bottom_padding.dart';
 import 'package:mindful/ui/common/styled_text.dart';
 import 'package:mindful/ui/screens/focus/focus_mode/focus_distracting_apps_list.dart';
 import 'package:mindful/ui/screens/focus/focus_mode/focus_configurations.dart';
+import 'package:mindful/ui/screens/pomodoro/pomodoro_entry_card.dart';
 import 'package:slide_action/slide_action.dart';
 
 class TabFocus extends StatelessWidget {
@@ -42,6 +43,8 @@ class TabFocus extends StatelessWidget {
         8.vSliverBox,
 
         const SliverActiveSessionAlert(),
+
+        const PomodoroEntryCard().sliver,
 
         const FocusConfigurations(),
 

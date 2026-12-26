@@ -13,9 +13,9 @@ class TrackingManager(
 ) {
 
     companion object {
-        const val ACTION_ACCESSIBILITY_ACTIVE = "com.mindful.android.action.accessibilityActive"
-        const val ACTION_ACCESSIBILITY_INACTIVE = "com.mindful.android.action.accessibilityInactive"
-        const val ACTION_NEW_APP_LAUNCHED = "com.mindful.android.action.newAppLaunched"
+        const val ACTION_ACCESSIBILITY_ACTIVE = "com.mindfulfa.android.action.accessibilityActive"
+        const val ACTION_ACCESSIBILITY_INACTIVE = "com.mindfulfa.android.action.accessibilityInactive"
+        const val ACTION_NEW_APP_LAUNCHED = "com.mindfulfa.android.action.newAppLaunched"
         const val EXTRA_PACKAGE_NAME: String = "com.mindful.android.extra.packageName"
     }
 

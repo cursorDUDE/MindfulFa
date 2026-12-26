@@ -11,7 +11,8 @@
         tools:ignore="UnusedAttribute">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="com.mindful.android://open/focus"
+            android:data="com.mindfulfa.android://open/focus"
+            android:targetPackage="com.mindfulfa.android"
             android:targetClass="com.mindful.android.MainActivity" />
 
         <categories android:name="android.shortcut.static" />
@@ -28,7 +29,8 @@
         tools:ignore="UnusedAttribute">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="com.mindful.android://open/notifications"
+            android:data="com.mindfulfa.android://open/notifications"
+            android:targetPackage="com.mindfulfa.android"
             android:targetClass="com.mindful.android.MainActivity" />
 
         <categories android:name="android.shortcut.static" />
@@ -44,7 +46,8 @@
         tools:ignore="UnusedAttribute">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="com.mindful.android://open/parentalControls"
+            android:data="com.mindfulfa.android://open/parentalControls"
+            android:targetPackage="com.mindfulfa.android"
             android:targetClass="com.mindful.android.MainActivity" />
 
         <categories android:name="android.shortcut.static" />

@@ -18,6 +18,7 @@ import 'package:mindful/ui/screens/change_logs/change_logs_screen.dart';
 import 'package:mindful/ui/screens/focus/focus_screen.dart';
 import 'package:mindful/ui/screens/home/home_screen.dart';
 import 'package:mindful/ui/screens/parental_controls/parental_controls_screen.dart';
+import 'package:mindful/ui/screens/pomodoro/pomodoro_screen.dart';
 import 'package:mindful/ui/screens/restriction_groups/restriction_groups_screen.dart';
 import 'package:mindful/ui/screens/settings/settings_screen.dart';
 import 'package:mindful/ui/screens/shorts_blocking/shorts_blocking_screen.dart';
@@ -34,6 +35,7 @@ class AppRoutes {
   static const String homePath = '/home';
   static const String activeSessionPath = '/activeSession';
   static const String focusModePath = '/focus';
+  static const String pomodoroPath = '/pomodoro';
 
   static const String parentalControlsPath = '/parentalControls';
   static const String restrictionGroupsPath = '/restrictionGroups';
@@ -82,6 +84,9 @@ class AppRoutes {
     notificationsPath: (context) => NotificationsScreen(
           initialTabIndex: context.resolveParam<int>("tab"),
         ),
+
+    /// Strict Pomodoro screen
+    pomodoroPath: (context) => const PomodoroScreen(),
 
     /// Focus mode screen
     focusModePath: (context) => FocusScreen(

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MindfulFa strict Pomodoro lock. Added to the Persian edition by Parsa (@Im_troller). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pomodoro_lock_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clickable="true"
+    android:importantForAccessibility="yes">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="28dp"
+            android:paddingVertical="48dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/pomodoro_pill_glass"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="6dp"
+                android:text="@string/pomodoro_badge"
+                android:textColor="#FFFFFFFF"
+                android:textSize="13sp" />
+
+            <ImageView
+                android:id="@+id/pomodoro_lock_app_icon"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginTop="22dp"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/pomodoro_lock_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:textColor="#FFFFFFFF"
+                android:textSize="23sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/pomodoro_lock_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:lineSpacingMultiplier="1.25"
+                android:textColor="#D9FFFFFF"
+                android:textSize="15sp" />
+
+            <com.mindful.android.pomodoro.PomodoroRingView
+                android:id="@+id/pomodoro_lock_ring"
+                android:layout_width="232dp"
+                android:layout_height="232dp"
+                android:layout_marginTop="26dp" />
+
+            <TextView
+                android:id="@+id/pomodoro_lock_progress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:textColor="#CCFFFFFF"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/pomodoro_lock_home"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="28dp"
+                android:background="@drawable/pomodoro_pill_white"
+                android:stateListAnimator="@null"
+                android:text="@string/pomodoro_back_home"
+                android:textAllCaps="false"
+                android:textColor="#FF241A3A"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/pomodoro_lock_emergency"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/pomodoro_pill_glass"
+                android:stateListAnimator="@null"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFFFF"
+                android:textSize="14sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

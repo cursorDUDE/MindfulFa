@@ -88,7 +88,7 @@
 
                 <data
                     android:host="open"
-                    android:scheme="com.mindful.android" />
+                    android:scheme="com.mindfulfa.android" />
             </intent-filter>
 
             <!-- Default -->
@@ -244,6 +244,19 @@
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="specialUse" />
+        <service
+            android:name=".pomodoro.PomodoroService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="pomodoro_app_lock" />
+        </service>
+        <receiver
+            android:name=".pomodoro.PomodoroReceiver"
+            android:enabled="true"
+            android:exported="false" />
         <service
             android:name=".services.timer.EmergencyPauseService"
             android:enabled="true"

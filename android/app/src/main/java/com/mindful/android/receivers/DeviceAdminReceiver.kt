@@ -11,6 +11,8 @@
  */
 package com.mindful.android.receivers
 
+import com.mindful.android.R
+import com.mindful.android.utils.appString
 import android.app.admin.DeviceAdminReceiver
 import android.content.Context
 import android.content.Intent
@@ -24,13 +26,13 @@ import com.mindful.android.utils.Utils
  */
 class DeviceAdminReceiver : DeviceAdminReceiver() {
     override fun onEnabled(context: Context, intent: Intent) {
-        Toast.makeText(context, "Tamper protection enabled", Toast.LENGTH_LONG).show()
+        Toast.makeText(context, context.appString(R.string.tamper_on), Toast.LENGTH_LONG).show()
         refreshWellbeingSettings(context)
         super.onEnabled(context, intent)
     }
 
     override fun onDisabled(context: Context, intent: Intent) {
-        Toast.makeText(context, "Tamper protection disabled", Toast.LENGTH_LONG).show()
+        Toast.makeText(context, context.appString(R.string.tamper_off), Toast.LENGTH_LONG).show()
         refreshWellbeingSettings(context)
         super.onDisabled(context, intent)
     }

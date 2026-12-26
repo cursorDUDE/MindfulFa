@@ -1,5 +1,6 @@
 package com.mindful.android.widgets
 
+import com.mindful.android.utils.AppLanguage
 import android.app.PendingIntent
 import android.app.usage.NetworkStats
 import android.app.usage.NetworkStatsManager
@@ -26,7 +27,7 @@ class AggregatedUsageWidgetProvider : AppWidgetProvider() {
     companion object {
         private const val TAG = "Mindful.AggregatedUsageWidgetProvider"
         private const val ACTION_REFRESH_WIDGET =
-            "com.mindful.android.action.refreshAggregatedUsageWidgetProvider"
+            "com.mindfulfa.android.action.refreshAggregatedUsageWidgetProvider"
     }
 
 
@@ -181,7 +182,7 @@ class AggregatedUsageWidgetProvider : AppWidgetProvider() {
                 // Screen usage
                 it.setTextViewText(
                     R.id.total_screen_time,
-                    DateTimeUtils.minutesToTimeStr(totalScreenTimeMinute.toInt())
+                    DateTimeUtils.minutesToTimeStr(totalScreenTimeMinute.toInt(), AppLanguage.isPersian(context))
                 )
 
                 // Mobile data usage
@@ -214,7 +215,7 @@ class AggregatedUsageWidgetProvider : AppWidgetProvider() {
     private fun setUpClickListener(context: Context, views: RemoteViews) {
         val launchPendingIntent = AppUtils.getPendingIntentForMindfulUri(
             context,
-            "com.mindful.android://open/home?tab=1"
+            "com.mindfulfa.android://open/home?tab=1"
         )
         val refreshPendingIntent = PendingIntent.getBroadcast(
             context,

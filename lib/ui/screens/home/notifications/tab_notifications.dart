@@ -67,7 +67,7 @@ class _TabNotificationsState extends ConsumerState<TabNotifications> {
         physics: const BouncingScrollPhysics(),
         slivers: [
           StatusLabel(
-            label: "Work in progress",
+            label: context.locale.feature_pending,
             accent: Theme.of(context).colorScheme.error,
           ).sliver,
 

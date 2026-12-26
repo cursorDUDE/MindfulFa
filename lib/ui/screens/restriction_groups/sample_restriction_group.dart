@@ -9,6 +9,7 @@
  */
 
 import 'package:flutter/material.dart';
+import 'package:mindful/core/extensions/ext_build_context.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mindful/core/database/adapters/time_of_day_adapter.dart';
 import 'package:mindful/core/database/app_database.dart';
@@ -45,7 +46,7 @@ class SampleRestrictionGroup extends ConsumerWidget {
               position: ItemPosition.top,
               group: RestrictionGroup(
                 id: -1,
-                groupName: "Social media",
+                groupName: context.locale.group_social,
                 timerSec: 5400,
                 activePeriodStart: const TimeOfDayAdapter.fromMinutes(1200),
                 activePeriodEnd: const TimeOfDayAdapter.fromMinutes(1320),
@@ -58,7 +59,7 @@ class SampleRestrictionGroup extends ConsumerWidget {
               group: RestrictionGroup(
                 id: -2,
                 timerSec: 7200,
-                groupName: "Entertainment",
+                groupName: context.locale.group_entertainment,
                 activePeriodStart: const TimeOfDayAdapter.fromMinutes(540),
                 activePeriodEnd: const TimeOfDayAdapter.fromMinutes(720),
                 periodDurationInMins: 120,

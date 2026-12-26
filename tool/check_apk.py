@@ -15,7 +15,7 @@ run('zipalign','-c','-P','16','4',apk)
 print('zipalign: OK (16 KiB)')
 badging=run('aapt2','dump','badging',apk)
 print('\n'.join(x for x in badging.splitlines() if x.startswith(('package:', 'sdkVersion:', 'targetSdkVersion:', 'application-label-fa:', 'native-code:'))))
-assert "name='com.mindful.android'" in badging and "application-label-fa:'مایندفول'" in badging
+assert "name='com.mindfulfa.android'" in badging and "application-label:'MindfulFa'" in badging and "application-label-fa:'MindfulFa'" in badging
 with zipfile.ZipFile(apk) as z, tempfile.TemporaryDirectory() as tmp:
     assert z.testzip() is None
     names=z.namelist()

@@ -11,6 +11,7 @@
  */
 package com.mindful.android.helpers.device
 
+import com.mindful.android.utils.appString
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -59,58 +60,58 @@ object NotificationHelper {
             // Create channels
             val criticalChannel = NotificationChannel(
                 CRITICAL_CHANNEL_ID,
-                "Critical Alerts",
+                context.appString(R.string.channel_critical),
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
                 description =
-                    "These notifications include crucial updates regarding the essential system operations to ensure Mindful runs smoothly."
+                    context.appString(R.string.channel_critical_info)
             }
 
             val focusChannel = NotificationChannel(
                 FOCUS_CHANNEL_ID,
-                "Focus Sessions",
+                context.appString(R.string.channel_focus),
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
                 description =
-                    "These notifications include updates regarding focus sessions to help you stay on track."
+                    context.appString(R.string.channel_focus_info)
             }
 
             val bedtimeChannel = NotificationChannel(
                 BEDTIME_CHANNEL_ID,
-                "Bedtime Routine",
+                context.appString(R.string.channel_bedtime),
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
                 description =
-                    "These notifications include updates regarding bedtime routine to help you get a peaceful sleep."
+                    context.appString(R.string.channel_bedtime_info)
             }
 
             val notificationBatchingChannel = NotificationChannel(
                 NOTIFICATION_BATCHING_CHANNEL_ID,
-                "Notification Batch",
+                context.appString(R.string.channel_batch),
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
                 description =
-                    "These notifications include summaries or all batched notifications from your scheduled notification batches."
+                    context.appString(R.string.channel_batch_info)
             }
 
             val serviceChannel = NotificationChannel(
                 SERVICE_CHANNEL_ID,
-                "Running Services",
+                context.appString(R.string.channel_running),
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
                 description =
-                    "These are non-critical notifications. They can be disabled but are included to comply with Android requirements."
+                    context.appString(R.string.channel_running_info)
             }
 
             val usageRemindersChannel = NotificationChannel(
                 USAGE_REMINDERS_CHANNEL_ID,
-                "Usage Reminders",
+                context.appString(R.string.channel_usage),
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
                 setSound(null, null)
                 enableVibration(true)
                 description =
-                    "These notifications include usage reminders for timed apps."
+                    context.appString(R.string.channel_usage_info)
             }
 
             // Register channels
@@ -141,7 +142,7 @@ object NotificationHelper {
             .setSmallIcon(R.drawable.ic_mindful_notification)
             .setOngoing(true)
             .setAutoCancel(true)
-            .setContentTitle(context.getString(R.string.service_running_notification_title))
+            .setContentTitle(context.appString(R.string.service_running_notification_title))
             .setContentIntent(AppUtils.getPendingIntentForMindfulUri(context))
             .setContentText(content)
             .build()
@@ -165,7 +166,7 @@ object NotificationHelper {
             PendingIntent.FLAG_IMMUTABLE
         )
 
-        val msg = context.getString(R.string.overlay_permission_denied_notification_info)
+        val msg = context.appString(R.string.overlay_permission_denied_notification_info)
         notificationManager.notify(
             301,
             NotificationCompat.Builder(
@@ -174,7 +175,7 @@ object NotificationHelper {
             )
                 .setSmallIcon(R.drawable.ic_mindful_notification)
                 .setAutoCancel(true)
-                .setContentTitle(context.getString(R.string.overlay_permission_denied_notification_title))
+                .setContentTitle(context.appString(R.string.overlay_permission_denied_notification_title))
                 .setContentText(msg)
                 .setContentIntent(pendingIntent)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(msg))
@@ -240,8 +241,9 @@ object NotificationHelper {
         currentLock: DndWakeLock,
     ) {
         val feature = when (currentLock) {
-            DndWakeLock.FOCUS_MODE -> context.getString(R.string.app_paused_restriction_focus_mode)
-            DndWakeLock.BEDTIME_MODE -> context.getString(R.string.app_paused_restriction_bedtime_mode)
+            DndWakeLock.FOCUS_MODE -> context.appString(R.string.app_paused_restriction_focus_mode)
+            DndWakeLock.BEDTIME_MODE -> context.appString(R.string.app_paused_restriction_bedtime_mode)
+            DndWakeLock.POMODORO -> context.appString(R.string.pomodoro_badge)
             else -> ""
         }
 
@@ -249,7 +251,7 @@ object NotificationHelper {
             runOnMainThread {
                 Toast.makeText(
                     context,
-                    context.getString(R.string.toast_dnd_utilized_by_feature, feature),
+                    context.appString(R.string.toast_dnd_utilized_by_feature, feature),
                     Toast.LENGTH_LONG
                 ).show()
             }

@@ -5,6 +5,9 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import android.view.LayoutInflater
+import android.view.ViewGroup
+import android.graphics.Typeface
+import com.mindful.android.utils.AppLanguage
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
@@ -23,13 +26,17 @@ import com.mindful.android.utils.ThreadUtils
 object OverlayBuilder {
     @MainThread
     fun buildToastOverlay(
-        context: Context,
+        baseContext: Context,
         packageName: String,
         screenTimeUsedInMins: Int,
     ): View {
         // Inflate the custom layout for the dialog
-        val inflater = LayoutInflater.from(context)
+        val context = AppLanguage.localized(baseContext)
+        val persian = AppLanguage.isPersian(baseContext)
+        val inflater = LayoutInflater.from(baseContext).cloneInContext(context)
         val toastView = inflater.inflate(R.layout.overlay_toast_layout, null)
+        toastView.layoutDirection = context.resources.configuration.layoutDirection
+        if (persian) applyPersianFont(toastView)
 
         // Resolve app icon and label
         val (appName, appIcon) = getAppLabelAndIcon(context, packageName)
@@ -44,7 +51,7 @@ object OverlayBuilder {
         val limitSpentTxt = toastView.findViewById<TextView>(R.id.overlay_toast_screen_time)
         limitSpentTxt.text = context.getString(
             R.string.app_screen_time_usage_info,
-            DateTimeUtils.minutesToTimeStr(screenTimeUsedInMins)
+            DateTimeUtils.minutesToTimeStr(screenTimeUsedInMins, persian)
         )
 
         // Set initial state
@@ -56,7 +63,7 @@ object OverlayBuilder {
             context.applicationContext.startActivity(
                 AppUtils.getIntentForMindfulUri(
                     context,
-                    "com.mindful.android://open/appDashboard?package=$packageName"
+                    "com.mindfulfa.android://open/appDashboard?package=$packageName"
                 )
             )
         }
@@ -66,25 +73,26 @@ object OverlayBuilder {
 
     @MainThread
     fun buildFullScreenOverlay(
-        context: Context,
+        baseContext: Context,
         packageName: String,
         state: RestrictionState,
         dismissOverlay: () -> Unit,
         addReminderDelay: ((futureMinutes: Int) -> Unit)? = null,
     ): View {
         // Inflate the custom layout for the dialog
-        val inflater = LayoutInflater.from(context)
+        val context = AppLanguage.localized(baseContext)
+        val persian = AppLanguage.isPersian(baseContext)
+        val inflater = LayoutInflater.from(baseContext).cloneInContext(context)
         val sheetView = inflater.inflate(R.layout.overlay_full_screen_layout, null)
+        sheetView.layoutDirection = context.resources.configuration.layoutDirection
+        if (persian) applyPersianFont(sheetView)
 
         // Set quote and author
         val quoteTxt = sheetView.findViewById<TextView>(R.id.overlay_sheet_quote)
         val quoteAuthorTxt = sheetView.findViewById<TextView>(R.id.overlay_sheet_quote_author)
-        val randomQuote = MindfulQuotes.getRandomQuote()
-        quoteTxt.text = buildString {
-            append("\"")
-            append(randomQuote.value)
-            append("\"")
-        }
+        val randomQuote = MindfulQuotes.getRandomQuote(persian)
+        quoteTxt.text = if (persian) "«${randomQuote.value}»" else "“${randomQuote.value}”"
+        if (persian) quoteAuthorTxt.textSize = 17f
         quoteAuthorTxt.text = buildString {
             append("— ")
             append(randomQuote.key)
@@ -109,7 +117,7 @@ object OverlayBuilder {
                     context.applicationContext.startActivity(
                         AppUtils.getIntentForMindfulUri(
                             context,
-                            "com.mindful.android://open/appDashboard?package=$packageName"
+                            "com.mindfulfa.android://open/appDashboard?package=$packageName"
                         )
                     )
 
@@ -157,11 +165,11 @@ object OverlayBuilder {
 
             // limit spent text
             val limitSpentTxt = sheetView.findViewById<TextView>(R.id.overlay_sheet_limit_spent)
-            limitSpentTxt.text = DateTimeUtils.minutesToTimeStr(usedLimitMins)
+            limitSpentTxt.text = DateTimeUtils.minutesToTimeStr(usedLimitMins, persian)
 
             // limit left text
             val limitLeftTxt = sheetView.findViewById<TextView>(R.id.overlay_sheet_limit_left)
-            limitLeftTxt.text = DateTimeUtils.minutesToTimeStr(leftLimitMins)
+            limitLeftTxt.text = DateTimeUtils.minutesToTimeStr(leftLimitMins, persian)
 
             // Wish to use more? options layout
             if (leftLimitMins > 0) {
@@ -211,6 +219,22 @@ object OverlayBuilder {
         return sheetView
     }
 
+
+    private var regular: Typeface? = null
+    private var bold: Typeface? = null
+
+    private fun applyPersianFont(view: View) {
+        if (view is ViewGroup) {
+            for (i in 0 until view.childCount) applyPersianFont(view.getChildAt(i))
+        } else if (view is TextView) {
+            fun face(weight: String) = runCatching {
+                Typeface.createFromAsset(view.context.assets, "flutter_assets/assets/fonts/Vazirmatn-$weight.ttf")
+            }.getOrDefault(Typeface.DEFAULT)
+            view.typeface = if (view.typeface?.isBold == true || view is Button)
+                bold ?: face("SemiBold").also { bold = it }
+            else regular ?: face("Regular").also { regular = it }
+        }
+    }
 
     fun getAppLabelAndIcon(
         context: Context,

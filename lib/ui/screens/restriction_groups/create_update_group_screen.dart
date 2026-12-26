@@ -57,20 +57,24 @@ class CreateUpdateRestrictionGroupScreen extends ConsumerStatefulWidget {
 
 class _CreateUpdateRestrictionGroupState
     extends ConsumerState<CreateUpdateRestrictionGroupScreen> {
-  RestrictionGroup _group = const RestrictionGroup(
-    id: 0,
-    groupName: "Social Media",
-    timerSec: 0,
-    activePeriodStart: TimeOfDayAdapter.zero(),
-    activePeriodEnd: TimeOfDayAdapter.zero(),
-    periodDurationInMins: 0,
-    distractingApps: [],
-  );
+  late RestrictionGroup _group;
+  bool _initialized = false;
 
   @override
-  void initState() {
-    super.initState();
-    _group = widget.group ?? _group;
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) return;
+    _initialized = true;
+    _group = widget.group ??
+        RestrictionGroup(
+          id: 0,
+          groupName: context.locale.group_social,
+          timerSec: 0,
+          activePeriodStart: const TimeOfDayAdapter.zero(),
+          activePeriodEnd: const TimeOfDayAdapter.zero(),
+          periodDurationInMins: 0,
+          distractingApps: [],
+        );
   }
 
   @override

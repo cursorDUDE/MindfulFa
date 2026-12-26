@@ -18,6 +18,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import com.mindful.android.helpers.AlarmTasksSchedulingHelper.scheduleMidnightResetTask
 import com.mindful.android.helpers.device.NotificationHelper
 import com.mindful.android.helpers.storage.SharedPrefsHelper
+import com.mindful.android.pomodoro.PomodoroService
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -66,6 +67,14 @@ class MainActivity : FlutterFragmentActivity() {
         super.onResume()
         // Also runs on return from Android's exact alarm permission screen.
         scheduleMidnightResetTask(this, true)
+
+        PomodoroService.appInForeground = true
+        PomodoroService.ensureRunning(this)
+    }
+
+    override fun onPause() {
+        PomodoroService.appInForeground = false
+        super.onPause()
     }
 
 

@@ -11,6 +11,7 @@
  */
 package com.mindful.android.services.vpn
 
+import com.mindful.android.utils.appString
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.VpnService
@@ -63,7 +64,7 @@ class MindfulVpnService : VpnService() {
                 AppConstants.VPN_SERVICE_NOTIFICATION_ID,
                 NotificationHelper.buildFgServiceNotification(
                     this,
-                    getString(R.string.internet_blocker_running_notification_info)
+                    appString(R.string.internet_blocker_running_notification_info)
                 )
             )
             mIsServiceRunning = true

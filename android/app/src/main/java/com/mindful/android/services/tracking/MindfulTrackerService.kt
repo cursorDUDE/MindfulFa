@@ -1,5 +1,6 @@
 package com.mindful.android.services.tracking
 
+import com.mindful.android.utils.appString
 import android.app.Service
 import android.content.Intent
 import android.os.IBinder
@@ -55,7 +56,7 @@ class MindfulTrackerService : Service() {
         try {
             val notification = NotificationHelper.buildFgServiceNotification(
                 this,
-                getString(R.string.app_blocker_running_notification_info)
+                appString(R.string.app_blocker_running_notification_info)
             )
             startForeground(AppConstants.TRACKER_SERVICE_NOTIFICATION_ID, notification)
             Log.d(TAG, "startFgService: TRACKER service started successfully")

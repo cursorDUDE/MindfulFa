@@ -35,7 +35,7 @@ import com.mindful.android.workers.FlutterBgExecutionWorker.Companion.FLUTTER_TA
 class MidnightResetReceiver : BroadcastReceiver() {
     companion object {
         private const val TAG = "Mindful.MidnightResetReceiver"
-        const val ACTION_START_MIDNIGHT_RESET = "com.mindful.android.action.startMidnightReset"
+        const val ACTION_START_MIDNIGHT_RESET = "com.mindfulfa.android.action.startMidnightReset"
     }
 
     override fun onReceive(context: Context, intent: Intent) {

@@ -119,10 +119,10 @@ class AppDashboardRestrictions extends ConsumerWidget {
                         type,
                       ),
               items: {
-                "None": ReminderType.none,
-                "Toast": ReminderType.toast,
-                "Notification": ReminderType.notification,
-                "Overlay": ReminderType.modalSheet,
+                context.locale.reminder_none: ReminderType.none,
+                context.locale.reminder_toast: ReminderType.toast,
+                context.locale.reminder_notification: ReminderType.notification,
+                context.locale.reminder_overlay: ReminderType.modalSheet,
               }
                   .entries
                   .map((e) => DefaultDropdownItem(label: e.key, value: e.value))

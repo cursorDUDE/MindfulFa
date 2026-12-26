@@ -423,6 +423,13 @@ class MethodChannelService {
   Future<String> parseHostFromUrl(String url) async =>
       await _methodChannel.invokeMethod('parseHostFromUrl', url);
 
+  Future<bool> claimChannelInvite() async =>
+      await _methodChannel.invokeMethod<bool>('claimChannelInvite') ?? false;
+
+  Future<void> hideChannelInvite() async {
+    await _methodChannel.invokeMethod<bool>('hideChannelInvite');
+  }
+
   /// Launches a specified URL in the user's preferred web browser.
   ///
   /// This method takes the URL string and sends it to the native side for launching in the browser.
