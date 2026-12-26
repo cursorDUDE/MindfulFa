@@ -73,7 +73,7 @@ class NotificationTile extends StatelessWidget {
                     RoundedContainer(
                       height: 8,
                       width: 8,
-                      margin: const EdgeInsets.only(right: 6),
+                      margin: const EdgeInsetsDirectional.only(end: 6),
                       color: Theme.of(context).colorScheme.primary,
                     ),
 

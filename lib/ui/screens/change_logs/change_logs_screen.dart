@@ -27,6 +27,7 @@ import 'package:mindful/ui/common/sliver_tabs_bottom_padding.dart';
 import 'package:mindful/ui/screens/change_logs/data/change_logs_data.dart';
 import 'package:mindful/ui/screens/change_logs/widgets/change_log_card.dart';
 import 'package:mindful/ui/transitions/default_effects.dart';
+import 'package:mindful/ui/common/directional_chevron_icon.dart';
 
 class ChangeLogsScreen extends ConsumerStatefulWidget {
   const ChangeLogsScreen({super.key});
@@ -70,7 +71,7 @@ class _ChangeLogsScreenState extends ConsumerState<ChangeLogsScreen> {
                 leadingIcon: FluentIcons.slide_text_20_regular,
                 titleText: context.locale.full_changelog_tile_title,
                 subtitleText: context.locale.redirected_to_github_subtitle,
-                trailing: const Icon(FluentIcons.chevron_right_20_regular),
+                trailing: const DirectionalChevronIcon(),
                 onPressed: () => MethodChannelService.instance.launchUrl(
                   AppConstants.githubChangeLogUrl(
                       MethodChannelService.instance.deviceInfo.mindfulVersion),

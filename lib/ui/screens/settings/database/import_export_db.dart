@@ -30,6 +30,7 @@ import 'package:mindful/ui/common/default_list_tile.dart';
 import 'package:mindful/ui/dialogs/time_countdown_dialog.dart';
 import 'package:mindful/ui/transitions/default_hero.dart';
 import 'package:sliver_tools/sliver_tools.dart';
+import 'package:mindful/ui/common/directional_chevron_icon.dart';
 
 class ImportExportDb extends ConsumerStatefulWidget {
   const ImportExportDb({super.key});
@@ -62,7 +63,7 @@ class _ImportExportDbState extends ConsumerState<ImportExportDb> {
                     child:
                         CircularProgressIndicator(strokeCap: StrokeCap.round),
                   )
-                : const Icon(FluentIcons.chevron_right_20_regular),
+                : const DirectionalChevronIcon(),
             onPressed: _importDatabase,
           ),
         ).sliver,
@@ -78,7 +79,7 @@ class _ImportExportDbState extends ConsumerState<ImportExportDb> {
                   dimension: 24,
                   child: CircularProgressIndicator(strokeCap: StrokeCap.round),
                 )
-              : const Icon(FluentIcons.chevron_right_20_regular),
+              : const DirectionalChevronIcon(),
           onPressed: _exportDatabase,
         ).sliver,
       ],

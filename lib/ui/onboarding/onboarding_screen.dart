@@ -215,7 +215,10 @@ class _OnboardingState extends ConsumerState<OnboardingScreen> {
                                   ),
                                 ).animate(target: isLastPage ? 1 : 0).scale(
                                     duration: 250.ms,
-                                    alignment: Alignment.centerRight,
+                                    alignment: Directionality.of(context) ==
+                                            TextDirection.rtl
+                                        ? Alignment.centerLeft
+                                        : Alignment.centerRight,
                                   )
 
                               /// Go to next page
@@ -225,8 +228,12 @@ class _OnboardingState extends ConsumerState<OnboardingScreen> {
                                     curve: _animCurve,
                                     duration: _animDuration,
                                   ),
-                                  icon: const Icon(
-                                      FluentIcons.caret_right_20_filled),
+                                  icon: Icon(
+                                    Directionality.of(context) ==
+                                            TextDirection.rtl
+                                        ? FluentIcons.caret_left_20_filled
+                                        : FluentIcons.caret_right_20_filled,
+                                  ),
                                 )
                                   .animate(target: isLastPage ? 0 : 1)
                                   .scale(duration: 150.ms),

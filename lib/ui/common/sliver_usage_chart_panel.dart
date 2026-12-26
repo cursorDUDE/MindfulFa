@@ -72,7 +72,11 @@ class SliverUsageChartPanel extends StatelessWidget {
             children: [
               /// Previous week
               IconButton(
-                icon: const Icon(FluentIcons.chevron_left_20_filled),
+                icon: Icon(
+                  Directionality.of(context) == TextDirection.rtl
+                      ? FluentIcons.chevron_right_20_filled
+                      : FluentIcons.chevron_left_20_filled,
+                ),
                 onPressed: () => _changeWeek(-1),
               ),
 
@@ -103,7 +107,11 @@ class SliverUsageChartPanel extends StatelessWidget {
               /// Next week
               selectedWeek.end.isBefore(dateToday.endOfWeek)
                   ? IconButton(
-                      icon: const Icon(FluentIcons.chevron_right_20_filled),
+                      icon: Icon(
+                        Directionality.of(context) == TextDirection.rtl
+                            ? FluentIcons.chevron_left_20_filled
+                            : FluentIcons.chevron_right_20_filled,
+                      ),
                       onPressed: () => _changeWeek(1),
                     )
                   : 48.hBox,

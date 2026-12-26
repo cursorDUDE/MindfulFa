@@ -182,7 +182,7 @@ class RestrictionGroupCard extends ConsumerWidget {
                         final appInfo = groupedAppsInfo?.elementAtOrNull(index);
 
                         return Padding(
-                          padding: const EdgeInsets.only(right: 4),
+                          padding: const EdgeInsetsDirectional.only(end: 4),
                           child: appInfo == null
                               ? const Bone.icon(size: 28)
                               : ApplicationIcon(

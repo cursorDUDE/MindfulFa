@@ -73,7 +73,7 @@ class TimeCard extends StatelessWidget {
             /// Icon
             if (icon != null)
               Padding(
-                padding: const EdgeInsets.only(right: 16),
+                padding: const EdgeInsetsDirectional.only(end: 16),
                 child: Icon(
                   icon,
                   size: iconSize,

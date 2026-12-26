@@ -32,6 +32,7 @@ import 'package:mindful/ui/dialogs/modal_bottom_sheet.dart';
 import 'package:mindful/ui/screens/settings/database/sliver_crash_logs_list.dart';
 import 'package:mindful/ui/transitions/default_hero.dart';
 import 'package:sliver_tools/sliver_tools.dart';
+import 'package:mindful/ui/common/directional_chevron_icon.dart';
 
 class ExportClearCrashLogs extends ConsumerStatefulWidget {
   const ExportClearCrashLogs({super.key});
@@ -69,7 +70,7 @@ class _ExportClearCrashLogsState extends ConsumerState<ExportClearCrashLogs> {
                   dimension: 24,
                   child: CircularProgressIndicator(strokeCap: StrokeCap.round),
                 )
-              : const Icon(FluentIcons.chevron_right_20_regular),
+              : const DirectionalChevronIcon(),
           onPressed: _exportLogs,
         ).sliver,
 
@@ -79,7 +80,7 @@ class _ExportClearCrashLogsState extends ConsumerState<ExportClearCrashLogs> {
           titleText: context.locale.crash_logs_view_tile_title,
           subtitleText: context.locale.crash_logs_view_tile_subtitle,
           leadingIcon: FluentIcons.notepad_20_regular,
-          trailing: const Icon(FluentIcons.chevron_right_20_regular),
+          trailing: const DirectionalChevronIcon(),
           onPressed: () => showDefaultBottomSheet(
             context: context,
             headerTitle: context.locale.crash_logs_heading,

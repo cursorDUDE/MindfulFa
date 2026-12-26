@@ -24,8 +24,18 @@ extension ExtDuration on Duration {
         seconds: inSeconds - other.inSeconds,
       );
 
-  /// Formats the duration into time like '5h 45m' or '54m'
+  /// Formats the duration into time like '5h 45m' or '54m' (localized for Persian)
   String toTimeShort(BuildContext context) {
+    final isFa = Localizations.localeOf(context).languageCode == 'fa';
+    if (isFa) {
+      return inMinutes >= 60
+          ? inMinutes % 60 == 0
+              ? "$inHours س"
+              : "$inHours س ${inMinutes % 60} د"
+          : inMinutes >= 1
+              ? "$inMinutes د"
+              : "$inSeconds ث";
+    }
     return inMinutes >= 60
         ? inMinutes % 60 == 0
             ? "${inHours}h"
@@ -37,6 +47,7 @@ extension ExtDuration on Duration {
 
   /// Formats the duration into time like '5 hours, 45 minutes'
   String toTimeFull(BuildContext context, {bool replaceCommaWithAnd = false}) {
+    final isFa = Localizations.localeOf(context).languageCode == 'fa';
     final hours = inHours;
     final minutes = inMinutes % 60;
     final seconds = inSeconds % 60;
@@ -51,7 +62,7 @@ extension ExtDuration on Duration {
       if (buffer.isNotEmpty) {
         buffer.write(replaceCommaWithAnd
             ? ' ${context.locale.time_separator_and} '
-            : ', ');
+            : (isFa ? '، ' : ', '));
       }
       buffer.write(context.locale.nMinutes(minutes));
     }

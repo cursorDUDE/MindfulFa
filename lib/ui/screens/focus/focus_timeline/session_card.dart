@@ -128,7 +128,7 @@ class SessionCard extends ConsumerWidget {
               RoundedContainer(
                 color: stateColor.withAlpha(20),
                 margin: const EdgeInsets.all(0),
-                alignment: Alignment.topLeft,
+                alignment: AlignmentDirectional.topStart,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 6,

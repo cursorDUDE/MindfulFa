@@ -29,6 +29,7 @@ import 'package:mindful/ui/common/sliver_primary_action_container.dart';
 import 'package:mindful/ui/common/sliver_app_version_info.dart';
 import 'package:mindful/ui/common/styled_text.dart';
 import 'package:mindful/ui/common/sliver_tabs_bottom_padding.dart';
+import 'package:mindful/ui/common/directional_chevron_icon.dart';
 
 class TabAbout extends ConsumerWidget {
   const TabAbout({super.key});
@@ -88,7 +89,7 @@ class TabAbout extends ConsumerWidget {
           leadingIcon: FluentIcons.slide_text_20_regular,
           titleText: context.locale.changelog_tile_title,
           subtitleText: context.locale.changelog_tile_subtitle,
-          trailing: const Icon(FluentIcons.chevron_right_20_regular),
+          trailing: const DirectionalChevronIcon(),
           onPressed: () =>
               Navigator.of(context).pushNamed(AppRoutes.changeLogsPath),
         ).sliver,

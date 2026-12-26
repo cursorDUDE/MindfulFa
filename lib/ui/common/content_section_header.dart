@@ -17,7 +17,7 @@ class ContentSectionHeader extends StatelessWidget {
     super.key,
     required this.title,
     this.padding = const EdgeInsets.only(top: 18, bottom: 12),
-    this.alignment = Alignment.centerLeft,
+    this.alignment = AlignmentDirectional.centerStart,
   });
 
   final String title;

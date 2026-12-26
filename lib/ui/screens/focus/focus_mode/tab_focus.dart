@@ -50,40 +50,47 @@ class TabFocus extends StatelessWidget {
         Consumer(
           builder: (_, WidgetRef ref, __) {
             final thumbWidth = MediaQuery.of(context).size.width * 0.25;
+            final outerDirection = Directionality.of(context);
 
-            return SlideAction(
-              trackHeight: 64,
-              actionSnapThreshold: 0.6,
-              stretchThumb: true,
-              thumbWidth: thumbWidth,
-              thumbDragStartBehavior: DragStartBehavior.down,
-              trackBuilder: (context, currentState) => DefaultListTile(
-                margin: EdgeInsets.zero,
-                color: Theme.of(context).colorScheme.primary,
-                position: ItemPosition.bottom,
-                title: Padding(
-                  padding: EdgeInsetsGeometry.only(left: thumbWidth),
-                  child: StyledText(
-                    context.locale.focus_session_start_button,
-                    color: Theme.of(context).colorScheme.onPrimary,
-                    fontSize: 16,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    fontWeight: FontWeight.w500,
+            return Directionality(
+              textDirection: TextDirection.ltr,
+              child: SlideAction(
+                trackHeight: 64,
+                actionSnapThreshold: 0.6,
+                stretchThumb: true,
+                thumbWidth: thumbWidth,
+                thumbDragStartBehavior: DragStartBehavior.down,
+                trackBuilder: (context, currentState) => DefaultListTile(
+                  margin: EdgeInsets.zero,
+                  color: Theme.of(context).colorScheme.primary,
+                  position: ItemPosition.bottom,
+                  title: Padding(
+                    padding: EdgeInsets.only(left: thumbWidth),
+                    child: Directionality(
+                      textDirection: outerDirection,
+                      child: StyledText(
+                        context.locale.focus_session_start_button,
+                        color: Theme.of(context).colorScheme.onPrimary,
+                        fontSize: 16,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
                   ),
                 ),
-              ),
-              thumbBuilder: (context, currentState) => RoundedContainer(
-                color: Theme.of(context).colorScheme.primaryContainer,
-                margin: EdgeInsets.all(0),
-                borderRadius:
-                    BorderRadius.only(bottomLeft: Radius.circular(24)),
-                child: Icon(
-                  FluentIcons.chevron_right_20_filled,
-                  color: Theme.of(context).colorScheme.onPrimaryContainer,
+                thumbBuilder: (context, currentState) => RoundedContainer(
+                  color: Theme.of(context).colorScheme.primaryContainer,
+                  margin: const EdgeInsets.all(0),
+                  borderRadius:
+                      const BorderRadius.only(bottomLeft: Radius.circular(24)),
+                  child: Icon(
+                    FluentIcons.chevron_right_20_filled,
+                    color: Theme.of(context).colorScheme.onPrimaryContainer,
+                  ),
                 ),
+                action: () => _startFocusSession(context, ref),
               ),
-              action: () => _startFocusSession(context, ref),
             );
           },
         ).sliver,

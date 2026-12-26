@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:mindful/core/extensions/ext_date_time.dart';
 import 'package:mindful/core/extensions/ext_num.dart';
 import 'package:mindful/core/extensions/ext_widget.dart';
@@ -52,7 +52,11 @@ class SliverHeatMapCalendarState extends State<SliverHeatMapCalendar> {
           children: [
             /// Previous
             IconButton(
-              icon: const Icon(FluentIcons.chevron_left_20_filled),
+              icon: Icon(
+                Directionality.of(context) == TextDirection.rtl
+                    ? FluentIcons.chevron_right_20_filled
+                    : FluentIcons.chevron_left_20_filled,
+              ),
               onPressed: () => _changeMonth(-1),
             ),
             const Spacer(),
@@ -80,7 +84,11 @@ class SliverHeatMapCalendarState extends State<SliverHeatMapCalendar> {
 
             /// Next
             IconButton(
-              icon: const Icon(FluentIcons.chevron_right_20_filled),
+              icon: Icon(
+                Directionality.of(context) == TextDirection.rtl
+                    ? FluentIcons.chevron_left_20_filled
+                    : FluentIcons.chevron_right_20_filled,
+              ),
               onPressed: () => _changeMonth(1),
             ),
           ],

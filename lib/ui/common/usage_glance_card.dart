@@ -76,7 +76,7 @@ class UsageGlanceCard extends StatelessWidget {
 
           /// Badge
           Align(
-            alignment: Alignment.topRight,
+            alignment: AlignmentDirectional.topEnd,
             child: badge ?? 0.hBox,
           )
         ],

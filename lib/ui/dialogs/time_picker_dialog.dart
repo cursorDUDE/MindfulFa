@@ -85,7 +85,7 @@ class _CustomTimePickerDialogState extends State<_CustomTimePickerDialog> {
                       backgroundColor: Colors.transparent,
                     ),
                     child: Stack(
-                      alignment: Alignment.topRight,
+                      alignment: AlignmentDirectional.topEnd,
                       children: [
                         /// Time picker
                         MediaQuery(
@@ -103,7 +103,8 @@ class _CustomTimePickerDialogState extends State<_CustomTimePickerDialog> {
 
                         /// Hour format toggler
                         Padding(
-                          padding: const EdgeInsets.only(right: 12, top: 8),
+                          padding:
+                              const EdgeInsetsDirectional.only(end: 12, top: 8),
                           child: _use24HourFormat
                               ? IconButton.filledTonal(
                                   iconSize: 32,

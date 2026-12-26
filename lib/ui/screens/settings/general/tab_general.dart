@@ -29,6 +29,7 @@ import 'package:mindful/ui/common/default_dropdown_tile.dart';
 import 'package:mindful/ui/common/sliver_tabs_bottom_padding.dart';
 import 'package:mindful/ui/common/styled_text.dart';
 import 'package:mindful/ui/permissions/battery_permission_tile.dart';
+import 'package:mindful/ui/common/directional_chevron_icon.dart';
 
 class TabGeneral extends ConsumerWidget {
   const TabGeneral({super.key});
@@ -222,7 +223,7 @@ class TabGeneral extends ConsumerWidget {
           leadingIcon: FluentIcons.leaf_three_20_regular,
           titleText: context.locale.whitelist_app_tile_title,
           subtitleText: context.locale.whitelist_app_tile_subtitle,
-          trailing: const Icon(FluentIcons.chevron_right_20_regular),
+          trailing: const DirectionalChevronIcon(),
           onPressed: () => _openAutoStartSettings(context),
         ).sliver,
 

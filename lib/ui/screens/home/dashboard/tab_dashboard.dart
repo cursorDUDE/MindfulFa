@@ -33,6 +33,7 @@ import 'package:mindful/ui/screens/home/dashboard/sliver_tips_and_tricks.dart';
 import 'package:mindful/ui/transitions/default_effects.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:sliver_tools/sliver_tools.dart';
+import 'package:mindful/ui/common/directional_chevron_icon.dart';
 
 class TabDashboard extends ConsumerWidget {
   const TabDashboard({super.key});
@@ -91,7 +92,7 @@ class TabDashboard extends ConsumerWidget {
                 titleText: context.locale.parental_controls_tab_title,
                 subtitleText: context.locale.parental_controls_tile_subtitle,
                 color: Theme.of(context).colorScheme.secondaryContainer,
-                trailing: const Icon(FluentIcons.chevron_right_20_regular),
+                trailing: const DirectionalChevronIcon(),
                 onPressed: () => Navigator.of(context)
                     .pushNamed(AppRoutes.parentalControlsPath),
               ),
@@ -142,7 +143,7 @@ class TabDashboard extends ConsumerWidget {
           leadingIcon: FluentIcons.app_recent_20_regular,
           titleText: context.locale.grouped_apps_blocking_tile_title,
           subtitleText: context.locale.grouped_apps_blocking_tile_subtitle,
-          trailing: const Icon(FluentIcons.chevron_right_20_regular),
+          trailing: const DirectionalChevronIcon(),
           onPressed: () =>
               Navigator.of(context).pushNamed(AppRoutes.restrictionGroupsPath),
         ),
@@ -153,7 +154,7 @@ class TabDashboard extends ConsumerWidget {
           leadingIcon: FluentIcons.resize_video_20_regular,
           titleText: context.locale.shorts_blocking_tab_title,
           subtitleText: context.locale.shorts_blocking_tile_subtitle,
-          trailing: const Icon(FluentIcons.chevron_right_20_regular),
+          trailing: const DirectionalChevronIcon(),
           onPressed: () =>
               Navigator.of(context).pushNamed(AppRoutes.shortsBlockingPath),
         ),
@@ -164,7 +165,7 @@ class TabDashboard extends ConsumerWidget {
           leadingIcon: FluentIcons.earth_20_regular,
           titleText: context.locale.websites_blocking_tab_title,
           subtitleText: context.locale.websites_blocking_tile_subtitle,
-          trailing: const Icon(FluentIcons.chevron_right_20_regular),
+          trailing: const DirectionalChevronIcon(),
           onPressed: () =>
               Navigator.of(context).pushNamed(AppRoutes.websitesBlockingPath),
         ),
@@ -180,7 +181,7 @@ class TabDashboard extends ConsumerWidget {
           leadingIcon: FluentIcons.drink_coffee_20_regular,
           titleText: "Habits",
           subtitleText: "Build better habits and track them.",
-          trailing: const Icon(FluentIcons.chevron_right_20_regular),
+          trailing: const DirectionalChevronIcon(),
           onPressed: () => context.showSnackAlert(
             "Coming soon...",
             icon: FluentIcons.info_20_filled,
@@ -193,7 +194,7 @@ class TabDashboard extends ConsumerWidget {
           leadingIcon: FluentIcons.reading_list_20_regular,
           titleText: "Tasks and todos",
           subtitleText: "Plan your future with tasks and todos.",
-          trailing: const Icon(FluentIcons.chevron_right_20_regular),
+          trailing: const DirectionalChevronIcon(),
           onPressed: () => context.showSnackAlert(
             "Coming soon...",
             icon: FluentIcons.info_20_filled,
@@ -206,7 +207,7 @@ class TabDashboard extends ConsumerWidget {
           leadingIcon: FluentIcons.note_20_regular,
           titleText: "Notes and lists",
           subtitleText: "Capture thoughts, checklists, or ideas.",
-          trailing: const Icon(FluentIcons.chevron_right_20_regular),
+          trailing: const DirectionalChevronIcon(),
           onPressed: () => context.showSnackAlert(
             "Coming soon...",
             icon: FluentIcons.info_20_filled,

@@ -29,16 +29,24 @@ class TimeTextShort extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isFa = Localizations.localeOf(context).languageCode == 'fa';
+    final hUnit = isFa ? " ساعت" : "H";
+    final hUnitSpaced = isFa ? " ساعت " : "H ";
+    final mUnit = isFa ? " دقیقه" : "M";
+    final sUnit = isFa ? " ثانیه" : "S";
+
     final numericStyle = TextStyle(
       fontSize: fontSize,
       fontWeight: fontWeight,
-      height: 1,
+      color: color,
+      height: 1.1,
     );
 
     final alphaStyle = TextStyle(
-      fontSize: fontSize / 2,
+      fontSize: isFa ? (fontSize * 0.52) : (fontSize / 2),
       fontWeight: secondaryFontWeight,
-      height: 1,
+      color: color,
+      height: 1.1,
     );
 
     return Text.rich(
@@ -54,7 +62,7 @@ class TimeTextShort extends StatelessWidget {
                       text: (timeDuration.inMinutes ~/ 60).toString(),
                       style: numericStyle,
                     ),
-                    TextSpan(text: "H", style: alphaStyle),
+                    TextSpan(text: hUnit, style: alphaStyle),
                   ]
 
                 /// If have both hours and minutes
@@ -63,12 +71,12 @@ class TimeTextShort extends StatelessWidget {
                       text: (timeDuration.inMinutes ~/ 60).toString(),
                       style: numericStyle,
                     ),
-                    TextSpan(text: "H ", style: alphaStyle),
+                    TextSpan(text: hUnitSpaced, style: alphaStyle),
                     TextSpan(
                       text: (timeDuration.inMinutes % 60).toString(),
                       style: numericStyle,
                     ),
-                    TextSpan(text: "M", style: alphaStyle),
+                    TextSpan(text: mUnit, style: alphaStyle),
                   ]
 
             /// Less than an hour but greater than equal to 1 minute
@@ -78,7 +86,7 @@ class TimeTextShort extends StatelessWidget {
                       text: (timeDuration.inMinutes).toString(),
                       style: numericStyle,
                     ),
-                    TextSpan(text: "M", style: alphaStyle),
+                    TextSpan(text: mUnit, style: alphaStyle),
                   ]
 
                 /// Less then a minute
@@ -87,7 +95,7 @@ class TimeTextShort extends StatelessWidget {
                       text: (timeDuration.inSeconds).toString(),
                       style: numericStyle,
                     ),
-                    TextSpan(text: "S", style: alphaStyle),
+                    TextSpan(text: sUnit, style: alphaStyle),
                   ],
       ),
     );

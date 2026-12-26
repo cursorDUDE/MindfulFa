@@ -15,10 +15,14 @@ class GoToBadgeIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Icon(
-      FluentIcons.arrow_up_right_20_filled,
-      color: Theme.of(context).hintColor,
-      size: 12,
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    return Transform.flip(
+      flipX: isRtl,
+      child: Icon(
+        FluentIcons.arrow_up_right_20_filled,
+        color: Theme.of(context).hintColor,
+        size: 12,
+      ),
     );
   }
 }

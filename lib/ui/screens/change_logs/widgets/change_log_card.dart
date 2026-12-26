@@ -27,7 +27,7 @@ class ChangeLogCard extends StatelessWidget {
       onPressed:
           changeLog.onTap == null ? null : () => changeLog.onTap?.call(context),
       child: Stack(
-        alignment: Alignment.topRight,
+        alignment: AlignmentDirectional.topEnd,
         children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,

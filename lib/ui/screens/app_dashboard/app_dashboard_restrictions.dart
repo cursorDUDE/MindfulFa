@@ -34,6 +34,7 @@ import 'package:mindful/ui/screens/app_dashboard/app_internet_tile.dart';
 import 'package:mindful/ui/screens/app_dashboard/app_timer_tile.dart';
 import 'package:mindful/ui/transitions/default_hero.dart';
 import 'package:sliver_tools/sliver_tools.dart';
+import 'package:mindful/ui/common/directional_chevron_icon.dart';
 
 /// Displays available restriction actions for the app in [AppDashboard]
 class AppDashboardRestrictions extends ConsumerWidget {
@@ -215,8 +216,7 @@ class AppDashboardRestrictions extends ConsumerWidget {
           subtitleText:
               restrictionGroupName ?? context.locale.app_limit_status_not_set,
           leadingIcon: FluentIcons.app_title_20_regular,
-          trailing: Icon(
-            FluentIcons.chevron_right_20_regular,
+          trailing: DirectionalChevronIcon(
             color: appInfo.isImpSysApp ? Theme.of(context).disabledColor : null,
           ),
           onPressed: () =>

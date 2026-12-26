@@ -180,7 +180,15 @@ class DefaultBarChart extends StatelessWidget {
   }
 
   String _generateSideLabels(BuildContext context, int yData) {
+    final isFa = Localizations.localeOf(context).languageCode == 'fa';
     if (usageType == UsageType.screenUsage) {
+      if (isFa) {
+        return (yData.inHours > 1)
+            ? "${yData.inHours.round()}س"
+            : yData.inMinutes >= 1
+                ? "${yData.inMinutes}د"
+                : "$yDataث";
+      }
       return (yData.inHours > 1)
           ? "${yData.inHours.round()}h"
           : yData.inMinutes >= 1
