@@ -17,6 +17,33 @@ subprojects {
     project.evaluationDependsOn(':app')
 }
 
+subprojects { subproject ->
+    if (subproject.name != 'app') {
+        subproject.afterEvaluate {
+            if (subproject.plugins.hasPlugin('com.android.library')) {
+                def androidExt = subproject.extensions.findByName('android')
+                if (androidExt != null) {
+                    def currentSdk = androidExt.compileSdk
+                    if (currentSdk == null || currentSdk < 36) {
+                        androidExt.compileSdk = 36
+                    }
+                }
+            }
+        }
+    }
+    subproject.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach { task ->
+        if (subproject.name != 'app') {
+            def androidExt = subproject.extensions.findByName('android')
+            if (androidExt != null) {
+                def javaTarget = androidExt.compileOptions.targetCompatibility.toString()
+                task.compilerOptions {
+                    jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.fromTarget(javaTarget))
+                }
+            }
+        }
+    }
+}
+
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }
